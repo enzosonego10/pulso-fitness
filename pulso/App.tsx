@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { SafeAreaView, View, Text, TextInput, Pressable, ScrollView, StatusBar, Alert } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, StatusBar, Alert } from 'react-native';
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Activity, Dumbbell, House, ListChecks, UserRound, Plus, Check } from 'lucide-react-native';
 import exercises from './assets/exercicios.json';
@@ -10,7 +11,8 @@ type Workout={name:string;items:string[]};
 type Session={start:number;name:string;sets:{exercise:string;weight:string;reps:string;done:boolean}[]};
 const library=exercises as Ex[];
 const groups=['Todos',...Array.from(new Set(library.map(x=>x.grupo_muscular)))];
-export default function App(){
+function PulsoApp(){
+ const insets=useSafeAreaInsets();
  const [tab,T]=useState('Início'),[q,Q]=useState(''),[group,G]=useState('Todos'),[workouts,W]=useState<Workout[]>([]),[session,S]=useState<Session|null>(null),[elapsed,E]=useState(0),[name,N]=useState('Treino novo'),[picked,P]=useState<string[]>([]);
  useEffect(()=>{AsyncStorage.getItem('pulso:v1').then(v=>{if(v){const x=JSON.parse(v);W(x.workouts||[]);S(x.session||null)}}).catch(()=>{})},[]);
  useEffect(()=>{AsyncStorage.setItem('pulso:v1',JSON.stringify({workouts,session})).catch(()=>{})},[workouts,session]);
@@ -31,5 +33,6 @@ export default function App(){
  else if(tab==='Perfil'){body=<>{heading('Perfil','PULSO · Seu treino no seu ritmo')}{box(text('Treinos e fichas são salvos neste aparelho.',{color:C.muted}))}</>}
  else {body=<>{heading('Olá, atleta.','Pronto para treinar no seu ritmo?')}{box(<>{text('SEU PRÓXIMO TREINO',{fontSize:11,color:C.muted})}{text(workouts[0]?.name||'Crie sua primeira ficha',{fontSize:19,fontWeight:'700',marginVertical:8})}{btn(session?'Continuar treino':'Iniciar treino',()=>session?T('Treino'):workouts[0]?(S({start:Date.now(),name:workouts[0].name,sets:workouts[0].items.map(id=>({exercise:id,weight:'',reps:'',done:false}))}),T('Treino')):T('Criar treino'))}</>)}{btn('Explorar exercícios',()=>T('Exercícios'),true)}</>}
  const nav=[['Início',House],['Minhas fichas',ListChecks],['Criar treino',Plus],['Exercícios',Dumbbell],['Perfil',UserRound]] as const;
- return <SafeAreaView style={{flex:1,backgroundColor:C.bg}}><StatusBar barStyle="light-content"/><View style={{paddingHorizontal:18,paddingTop:10,flex:1}}><View style={{flexDirection:'row',alignItems:'center',marginBottom:16}}><View style={{backgroundColor:C.purple,padding:8,borderRadius:11,marginRight:9}}><Activity color="white" size={18}/></View>{text('PULSO',{fontWeight:'800',letterSpacing:2,fontSize:19})}<View style={{flex:1}}/>{session&&text(fmt(elapsed),{color:C.lav,fontWeight:'700'})}</View><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:20}}>{body}</ScrollView></View><View style={{backgroundColor:C.panel,borderTopWidth:1,borderColor:C.border,paddingVertical:9,flexDirection:'row',justifyContent:'space-around'}}>{nav.map(([label,Icon])=><Pressable key={label} onPress={()=>T(label)} style={{alignItems:'center'}}><Icon size={20} color={tab===label?C.lav:C.disabled}/><Text style={{fontSize:9,color:tab===label?C.lav:C.disabled,marginTop:3}}>{label==='Minhas fichas'?'Fichas':label==='Criar treino'?'Criar':label}</Text></Pressable>)}</View></SafeAreaView>
+ return <SafeAreaView edges={['top','left','right']} style={{flex:1,backgroundColor:C.bg}}><StatusBar barStyle="light-content"/><View style={{paddingHorizontal:18,paddingTop:10,flex:1}}><View style={{flexDirection:'row',alignItems:'center',marginBottom:16}}><View style={{backgroundColor:C.purple,padding:8,borderRadius:11,marginRight:9}}><Activity color="white" size={18}/></View>{text('PULSO',{fontWeight:'800',letterSpacing:2,fontSize:19})}<View style={{flex:1}}/>{session&&text(fmt(elapsed),{color:C.lav,fontWeight:'700'})}</View><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:20}}>{body}</ScrollView></View><View style={{backgroundColor:C.panel,borderTopWidth:1,borderColor:C.border,paddingTop:9,paddingBottom:Math.max(insets.bottom,9),flexDirection:'row',justifyContent:'space-around'}}>{nav.map(([label,Icon])=><Pressable key={label} onPress={()=>T(label)} style={{alignItems:'center',minWidth:56,minHeight:44,justifyContent:'center'}}><Icon size={20} color={tab===label?C.lav:C.disabled}/><Text style={{fontSize:9,color:tab===label?C.lav:C.disabled,marginTop:3}}>{label==='Minhas fichas'?'Fichas':label==='Criar treino'?'Criar':label}</Text></Pressable>)}</View></SafeAreaView>
 }
+export default function App(){return <SafeAreaProvider><PulsoApp/></SafeAreaProvider>}
