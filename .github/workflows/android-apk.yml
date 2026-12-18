@@ -1,0 +1,37 @@
+name: Build PULSO Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'pulso/**'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: pulso
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pulso/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: npm ci
+      - run: npx expo prebuild --platform android --non-interactive
+      - name: Build release APK
+        run: cd android && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pulso-android-apk
+          path: pulso/android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

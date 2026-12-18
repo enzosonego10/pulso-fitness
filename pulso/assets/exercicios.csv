@@ -1,0 +1,501 @@
+id,nome,grupo_muscular,subgrupo,grupos_secundarios,musculo_alvo,grupo_original
+1,Supino reto com barra,Peitoral,Médio,,Peitoral maior (porção esternal/média),Peitoral
+2,Supino reto com halteres,Peitoral,Médio,,Peitoral maior (porção esternal),Peitoral
+3,Supino reto no Smith,Peitoral,Médio,,Peitoral maior (porção esternal),Peitoral
+4,Supino reto na máquina articulada (convergente),Peitoral,Médio,,Peitoral maior (porção esternal),Peitoral
+5,Supino reto na máquina vertical (sentado),Peitoral,Médio,,Peitoral maior (porção esternal),Peitoral
+6,Supino reto com pegada fechada,Peitoral,Interno,Tríceps,Peitoral maior (fibras internas) e tríceps,Peitoral
+7,Supino reto com pegada aberta,Peitoral,Externo,,Peitoral maior (fibras externas),Peitoral
+8,Supino reto com pegada invertida (supinada),Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+9,Supino reto com pausa no peito (Spoto Press),Peitoral,Médio,,Peitoral maior (porção esternal),Peitoral
+10,Supino reto com halteres em pegada neutra,Peitoral,Médio,,Peitoral maior (porção média),Peitoral
+11,Supino inclinado com barra (30° ou 45°),Peitoral,Superior,,Peitoral maior (porção clavicular/superior),Peitoral
+12,Supino inclinado com halteres,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+13,Supino inclinado no Smith,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+14,Supino inclinado na máquina articulada,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+15,Supino inclinado com pegada neutra (halteres),Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+16,Supino inclinado com pegada invertida,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+17,Supino declinado com barra,Peitoral,Inferior,,Peitoral maior (porção abdominal/inferior),Peitoral
+18,Supino declinado com halteres,Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+19,Supino declinado no Smith,Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+20,Supino declinado na máquina articulada,Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+21,Supino guilhotina com barra,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+22,Supino no chão (Floor Press com barra),Peitoral,Geral,,Peitoral maior (arco reduzido),Peitoral
+23,Supino no chão com halteres,Peitoral,Geral,,Peitoral maior,Peitoral
+24,Supino unilateral com halter no banco reto,Peitoral,Geral,Abdômen e Core,Peitoral maior e core,Peitoral
+25,Supino unilateral com halter no banco inclinado,Peitoral,Superior,,Peitoral maior (porção clavicular),Peitoral
+26,Supino alternado com halteres,Peitoral,Geral,,Peitoral maior,Peitoral
+27,Supino na polia (banco reto no cross),Peitoral,Médio,,Peitoral maior (porção média),Peitoral
+28,Supino inclinado na polia (banco no cross),Peitoral,Superior,,Peitoral maior (porção superior),Peitoral
+29,Hex Press (supino com halteres pressionados juntos),Peitoral,Interno,,Peitoral maior (fibras internas),Peitoral
+30,Squeeze Press inclinado com halteres,Peitoral,Superior,,Peitoral maior (porção superior e interna),Peitoral
+31,Crucifixo reto com halteres,Peitoral,Médio,,Peitoral maior (adução horizontal média),Peitoral
+32,Crucifixo inclinado com halteres,Peitoral,Superior,,Peitoral maior (porção superior),Peitoral
+33,Crucifixo declinado com halteres,Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+34,Crucifixo na polia baixa (banco inclinado),Peitoral,Superior,,Peitoral maior (porção superior),Peitoral
+35,Crucifixo na polia média (banco reto),Peitoral,Médio,,Peitoral maior (porção média),Peitoral
+36,Crucifixo na polia alta (banco declinado),Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+37,Voador (Peck Deck tradicional),Peitoral,Geral,,Peitoral maior (adução horizontal),Peitoral
+38,Voador unilateral (Peck Deck),Peitoral,Geral,,Peitoral maior,Peitoral
+39,Crossover na polia alta (em pé),Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+40,Crossover na polia média (em pé),Peitoral,Médio,,Peitoral maior (porção média),Peitoral
+41,Crossover na polia baixa (de baixo para cima),Peitoral,Superior,,Peitoral maior (porção superior),Peitoral
+42,Crossover unilateral na polia média,Peitoral,Interno,,Peitoral maior (fibras internas),Peitoral
+43,Pullover com halter no banco reto,Peitoral,Geral,Costas,Peitoral maior e latíssimo do dorso,Peitoral
+44,Pullover com barra W,Peitoral,Geral,Costas,Peitoral maior e latíssimo do dorso,Peitoral
+45,Pullover na polia baixa (deitado no banco),Peitoral,Geral,,Peitoral maior,Peitoral
+46,Mergulho nas paralelas (tronco inclinado à frente),Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+47,Mergulho no Graviton (tronco inclinado),Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+48,Flexão de braço tradicional no solo,Peitoral,Geral,,Peitoral maior,Peitoral
+49,Flexão de braço inclinada (mãos no banco),Peitoral,Inferior,,Peitoral maior (porção inferior),Peitoral
+50,Flexão de braço declinada (pés no banco),Peitoral,Superior,,Peitoral maior (porção superior),Peitoral
+51,Barra fixa pegada pronada aberta,Costas,Dorsais,,Latíssimo do dorso (largura),Costas
+52,Barra fixa pegada pronada na largura dos ombros,Costas,Dorsais,,Latíssimo do dorso,Costas
+53,Barra fixa pegada supinada (Chin-up),Costas,Dorsais,Bíceps,Latíssimo do dorso (porção inferior) e bíceps,Costas
+54,Barra fixa pegada neutra (paralela),Costas,Dorsais,,Latíssimo do dorso e redondo maior,Costas
+55,Barra fixa comando (mãos alternadas na barra),Costas,Dorsais,,Latíssimo do dorso,Costas
+56,Barra fixa no Graviton (pegada aberta),Costas,Dorsais,,Latíssimo do dorso,Costas
+57,Barra fixa no Graviton (pegada neutra),Costas,Dorsais,,Latíssimo do dorso,Costas
+58,Puxada frontal aberta (pulley frente),Costas,Dorsais,,Latíssimo do dorso,Costas
+59,Puxada frontal pegada supinada,Costas,Dorsais,,Latíssimo do dorso (porção inferior),Costas
+60,Puxada frontal com triângulo,Costas,Dorsais,,Latíssimo do dorso e redondo maior,Costas
+61,Puxada frontal com barra romana (pegada neutra aberta),Costas,Dorsais,,Latíssimo do dorso,Costas
+62,Puxada frontal unilateral na polia alta,Costas,Dorsais,,Latíssimo do dorso,Costas
+63,Puxada unilateral ajoelhado na polia alta (Iliac Pulldown),Costas,Dorsais,,Latíssimo do dorso (fibras ilíacas),Costas
+64,Puxada articulada na máquina (Hammer),Costas,Dorsais,,Latíssimo do dorso,Costas
+65,Puxada articulada unilateral na máquina,Costas,Dorsais,,Latíssimo do dorso,Costas
+66,Pulldown na polia alta com barra reta (braços estendidos),Costas,Dorsais,,Latíssimo do dorso e redondo maior,Costas
+67,Pulldown na polia alta com corda,Costas,Dorsais,,Latíssimo do dorso,Costas
+68,Pulldown unilateral na polia alta,Costas,Dorsais,,Latíssimo do dorso,Costas
+69,Remada curvada com barra (pegada pronada),Costas,Dorsais,,"Latíssimo do dorso, romboides e trapézio médio",Costas
+70,Remada curvada com barra (pegada supinada / Yates),Costas,Dorsais,,Latíssimo do dorso (porção inferior),Costas
+71,Remada curvada no Smith,Costas,Dorsais,,Latíssimo do dorso e romboides,Costas
+72,Remada Pendlay (barra partindo do solo a cada rep),Costas,Dorsais,,"Latíssimo do dorso, romboides e eretores",Costas
+73,Remada cavalinho (Barra T livre),Costas,Dorsais,,"Latíssimo do dorso, romboides e trapézio médio",Costas
+74,Remada cavalinho na máquina (peito apoiado),Costas,Meio das costas,,Romboides e trapézio médio,Costas
+75,Remada unilateral com halter (Serrote no banco),Costas,Dorsais,,Latíssimo do dorso e redondo maior,Costas
+76,Remada unilateral com halter (estilo Kroc Row),Costas,Dorsais,,Latíssimo do dorso e trapézio,Costas
+77,Remada bilateral com halteres curvado,Costas,Dorsais,,Latíssimo do dorso e romboides,Costas
+78,Remada bilateral no banco inclinado (Chest-Supported Row),Costas,Meio das costas,,Romboides e trapézio médio,Costas
+79,Remada Seal Row (deitado no banco elevado com barra),Costas,Meio das costas,,Romboides e latíssimo do dorso,Costas
+80,Remada baixa na polia com triângulo,Costas,Dorsais,,Latíssimo do dorso e romboides,Costas
+81,Remada baixa na polia com barra aberta (pegada pronada),Costas,Meio das costas,,Trapézio médio e romboides,Costas
+82,Remada baixa na polia com barra aberta (pegada neutra),Costas,Dorsais,,Latíssimo do dorso e trapézio médio,Costas
+83,Remada baixa na polia com corda,Costas,Meio das costas,Ombros,Trapézio médio e deltoide posterior,Costas
+84,Remada baixa unilateral na polia,Costas,Dorsais,,Latíssimo do dorso,Costas
+85,"Remada alta na polia (sentado no banco, puxando no peito)",Costas,Meio das costas,,Trapézio médio e romboides,Costas
+86,Remada articulada na máquina (pegada neutra),Costas,Dorsais,,Latíssimo do dorso,Costas
+87,Remada articulada na máquina (pegada pronada alta),Costas,Meio das costas,,Trapézio médio e romboides,Costas
+88,Remada articulada unilateral na máquina,Costas,Dorsais,,Latíssimo do dorso,Costas
+89,Remada Meadows (unilateral na ponta da barra T),Costas,Dorsais,Ombros,Latíssimo do dorso e deltoide posterior,Costas
+90,Remada invertida na barra baixa ou Smith (Australian Pull-up),Costas,Meio das costas,,Romboides e trapézio médio,Costas
+91,Remada invertida no TRX / argolas,Costas,Meio das costas,,Romboides e latíssimo do dorso,Costas
+92,Encolhimento de ombros com barra pela frente,Costas,Trapézio superior,,Trapézio superior,Costas
+93,Encolhimento de ombros com barra por trás,Costas,Trapézio superior,,Trapézio superior,Costas
+94,Encolhimento de ombros com halteres (em pé),Costas,Trapézio superior,,Trapézio superior,Costas
+95,Encolhimento de ombros no banco inclinado com halteres,Costas,Trapézio,,Trapézio médio e superior,Costas
+96,Encolhimento de ombros no Smith,Costas,Trapézio superior,,Trapézio superior,Costas
+97,Levantamento terra convencional,Costas,Lombar,Glúteos; Posteriores de Coxa,"Eretores da espinha, trapézio, glúteos e posteriores",Costas
+98,Levantamento terra parcial no rack (Rack Pull),Costas,Lombar,,Eretores da espinha e trapézio,Costas
+99,Hiperextensão lombar no banco 45°,Costas,Lombar,,Eretores da espinha,Costas
+100,Superman isométrico ou dinâmico no solo,Costas,Lombar,,Eretores da espinha,Costas
+101,Desenvolvimento militar em pé com barra,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+102,Desenvolvimento sentado com barra pela frente,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+103,Desenvolvimento sentado com barra atrás da nuca,Ombros,Deltoide anterior e lateral,,Deltoide anterior e lateral,Ombros
+104,Desenvolvimento no Smith (sentado),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+105,Desenvolvimento sentado com halteres (pegada pronada),Ombros,Deltoide anterior e lateral,,Deltoide anterior e lateral,Ombros
+106,Desenvolvimento sentado com halteres (pegada neutra),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+107,Desenvolvimento em pé bilateral com halteres,Ombros,Deltoide anterior,Abdômen e Core,Deltoide anterior e core,Ombros
+108,Desenvolvimento em pé unilateral com halter,Ombros,Deltoide anterior,,Deltoide anterior e estabilizadores,Ombros
+109,Desenvolvimento alternado com halteres,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+110,Desenvolvimento Arnold (com rotação),Ombros,Deltoide anterior e lateral,,Deltoide anterior e lateral,Ombros
+111,Desenvolvimento na máquina articulada (pegada aberta),Ombros,Deltoide anterior e lateral,,Deltoide anterior e lateral,Ombros
+112,Desenvolvimento na máquina articulada (pegada neutra),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+113,Desenvolvimento Landmine (unilateral ajoelhado ou em pé),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+114,Push Press com barra (com impulso de pernas),Ombros,Deltoide anterior,,Deltoide anterior e potência,Ombros
+115,Elevação lateral em pé com halteres (simultânea),Ombros,Deltoide lateral,,Deltoide lateral (medial),Ombros
+116,Elevação lateral sentada com halteres,Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+117,Elevação lateral unilateral com halter (tronco inclinado),Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+118,Elevação lateral com halteres no banco inclinado (peito apoiado),Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+119,Elevação lateral deitado de lado no banco inclinado,Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+120,Elevação lateral na polia baixa (cabo por trás do corpo),Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+121,Elevação lateral na polia baixa (cabo pela frente do corpo),Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+122,Elevação lateral bilateral cruzada na polia baixa,Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+123,Elevação lateral na máquina (braços apoiados),Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+124,Elevação lateral com anilhas,Ombros,Deltoide lateral,,Deltoide lateral,Ombros
+125,Elevação lateral estilo Lu Xiaojun (até acima da cabeça),Ombros,Deltoide lateral,Costas,Deltoide lateral e trapézio,Ombros
+126,Elevação frontal alternada com halteres (pegada pronada),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+127,Elevação frontal simultânea com halteres (pegada neutra),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+128,Elevação frontal com barra reta,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+129,Elevação frontal com barra W,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+130,Elevação frontal com anilha (segurando nas laterais),Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+131,Elevação frontal na polia baixa com barra reta,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+132,Elevação frontal na polia baixa com corda,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+133,Elevação frontal unilateral na polia baixa,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+134,Elevação frontal no banco inclinado com halteres,Ombros,Deltoide anterior,,Deltoide anterior,Ombros
+135,Crucifixo inverso na máquina (Voador invertido),Ombros,Deltoide posterior,Costas,Deltoide posterior e romboides,Ombros
+136,Crucifixo inverso unilateral na máquina,Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+137,Crucifixo inverso inclinado em pé com halteres,Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+138,Crucifixo inverso sentado (tronco sobre as coxas) com halteres,Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+139,Crucifixo inverso no banco inclinado (peito apoiado),Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+140,Crucifixo inverso cruzado na polia alta,Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+141,Crucifixo inverso unilateral na polia média,Ombros,Deltoide posterior,,Deltoide posterior,Ombros
+142,Face pull na polia alta com corda,Ombros,Deltoide posterior,Costas,"Deltoide posterior, trapézio médio e manguito",Ombros
+143,Face pull sentado na polia baixa com corda,Ombros,Deltoide posterior,Costas,Deltoide posterior e trapézio médio,Ombros
+144,Remada alta com barra reta (pegada aberta),Ombros,Deltoide lateral,Costas,Deltoide lateral e trapézio superior,Ombros
+145,Remada alta com barra W,Ombros,Deltoide lateral,Costas,Deltoide lateral e trapézio superior,Ombros
+146,Remada alta com halteres,Ombros,Deltoide lateral,Costas,Deltoide lateral e trapézio,Ombros
+147,Remada alta na polia baixa (barra reta ou corda),Ombros,Deltoide lateral,Costas,Deltoide lateral e trapézio,Ombros
+148,Elevação em Y no banco inclinado com halteres,Ombros,Deltoide posterior,Costas,Deltoide posterior e trapézio inferior,Ombros
+149,Rotação externa de ombro na polia (cotovelo junto ao corpo),Ombros,Manguito rotador,,Manguito rotador (infraespinal e redondo menor),Ombros
+150,Rotação externa de ombro deitado de lado com halter,Ombros,Manguito rotador,,Manguito rotador,Ombros
+151,Rosca direta em pé com barra reta,Bíceps,Cabeça longa e curta,,Bíceps braquial (cabeça longa e curta),Bíceps e Antebraço
+152,Rosca direta em pé com barra W,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+153,Rosca direta com barra reta (pegada aberta),Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+154,Rosca direta com barra reta (pegada fechada),Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+155,Rosca direta na polia baixa com barra reta,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+156,Rosca direta na polia baixa com barra W,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+157,Rosca direta unilateral na polia baixa,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+158,Rosca direta simultânea com halteres em pé,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+159,Rosca direta na máquina articulada,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+160,Rosca alternada em pé com halteres (com supinação),Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+161,Rosca alternada sentada com halteres,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+162,Rosca inclinada no banco 45° simultânea com halteres,Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+163,Rosca inclinada no banco 45° alternada com halteres,Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+164,Rosca Scott com barra W,Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+165,Rosca Scott com barra reta,Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+166,Rosca Scott unilateral com halter,Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+167,Rosca Scott bilateral com halteres,Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+168,Rosca Scott na máquina,Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+169,Rosca Scott na polia baixa (barra reta ou W),Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+170,Rosca concentrada sentada com halter,Bíceps,Geral,,Bíceps braquial (pico de contração),Bíceps e Antebraço
+171,Rosca concentrada na polia baixa,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+172,"Rosca Spider (banco inclinado, peito apoiado) com barra W",Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+173,Rosca Spider com halteres simultânea,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+174,Rosca Spider na polia baixa,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+175,"Rosca Bayesian (na polia baixa, de costas para a máquina)",Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+176,Rosca dupla na polia alta (pose de duplo bíceps),Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+177,Rosca unilateral na polia alta,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+178,Rosca 21 com barra reta ou W,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+179,Rosca 21 na polia baixa,Bíceps,Geral,,Bíceps braquial,Bíceps e Antebraço
+180,Rosca Drag Curl com barra (cotovelos para trás),Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+181,Rosca Drag Curl com halteres,Bíceps,Cabeça longa,,Bíceps braquial (cabeça longa),Bíceps e Antebraço
+182,Rosca Waiter Curl (segurando um halter com as duas mãos),Bíceps,Cabeça curta,,Bíceps braquial (cabeça curta),Bíceps e Antebraço
+183,Rosca martelo em pé simultânea com halteres,Bíceps,Braquial,Antebraço,Braquial e braquiorradial,Bíceps e Antebraço
+184,Rosca martelo em pé alternada com halteres,Bíceps,Braquial,Antebraço,Braquial e braquiorradial,Bíceps e Antebraço
+185,Rosca martelo cruzada (Cross-body Hammer Curl),Bíceps,Braquial,,Braquial e cabeça longa do bíceps,Bíceps e Antebraço
+186,Rosca martelo no banco inclinado 45°,Bíceps,Braquial,,Braquial,Bíceps e Antebraço
+187,Rosca martelo no banco Scott,Bíceps,Braquial,,Braquial,Bíceps e Antebraço
+188,Rosca martelo na polia baixa com corda,Bíceps,Braquial,Antebraço,Braquial e braquiorradial,Bíceps e Antebraço
+189,"Rosca Zottman (sobe supinado, desce pronado)",Bíceps,Geral,Antebraço,Bíceps braquial e braquiorradial,Bíceps e Antebraço
+190,Rosca inversa em pé com barra reta,Antebraço,Braquiorradial,,Braquiorradial e extensores do punho,Bíceps e Antebraço
+191,Rosca inversa em pé com barra W,Antebraço,Braquiorradial,,Braquiorradial,Bíceps e Antebraço
+192,Rosca inversa na polia baixa,Antebraço,Braquiorradial,,Braquiorradial,Bíceps e Antebraço
+193,Rosca inversa no banco Scott,Antebraço,Braquiorradial,,Braquiorradial,Bíceps e Antebraço
+194,Flexão de punho com barra (antebraços apoiados no banco),Antebraço,Flexores do punho,,Flexores do antebraço,Bíceps e Antebraço
+195,Flexão de punho unilateral com halter,Antebraço,Flexores do punho,,Flexores do antebraço,Bíceps e Antebraço
+196,Flexão de punho na polia baixa,Antebraço,Flexores do punho,,Flexores do antebraço,Bíceps e Antebraço
+197,Flexão de punho com barra atrás das costas,Antebraço,Flexores do punho,,Flexores do antebraço,Bíceps e Antebraço
+198,Extensão de punho com barra (antebraços apoiados no banco),Antebraço,Extensores do punho,,Extensores do antebraço,Bíceps e Antebraço
+199,Extensão de punho unilateral com halter,Antebraço,Extensores do punho,,Extensores do antebraço,Bíceps e Antebraço
+200,Caminhada do fazendeiro (Farmer's Walk) ou suspensão na barra,Antebraço,Pegada e flexores dos dedos,,Flexores dos dedos e antebraço,Bíceps e Antebraço
+201,Tríceps pulley com barra reta,Tríceps,Cabeça lateral e medial,,Tríceps braquial (cabeça lateral e medial),Tríceps
+202,Tríceps pulley com barra V,Tríceps,Cabeça lateral,,Tríceps braquial (cabeça lateral),Tríceps
+203,Tríceps pulley com barra W,Tríceps,Geral,,Tríceps braquial,Tríceps
+204,Tríceps pulley com corda,Tríceps,Cabeça lateral,,Tríceps braquial (cabeça lateral),Tríceps
+205,Tríceps pulley pegada supinada (inversa),Tríceps,Cabeça medial,,Tríceps braquial (cabeça medial),Tríceps
+206,Tríceps pulley unilateral (pegada pronada),Tríceps,Geral,,Tríceps braquial,Tríceps
+207,Tríceps pulley unilateral (pegada supinada),Tríceps,Cabeça medial,,Tríceps braquial (cabeça medial),Tríceps
+208,Tríceps pulley unilateral sem pegador (segurando na bola do cabo),Tríceps,Geral,,Tríceps braquial,Tríceps
+209,Tríceps pulley cruzado na polia alta (duas mãos sem pegador),Tríceps,Geral,,Tríceps braquial,Tríceps
+210,Tríceps testa deitado no banco reto com barra W,Tríceps,Cabeça longa e lateral,,Tríceps braquial (cabeça longa e lateral),Tríceps
+211,Tríceps testa deitado no banco reto com barra reta,Tríceps,Geral,,Tríceps braquial,Tríceps
+212,Tríceps testa deitado com barra H (pegada neutra),Tríceps,Geral,,Tríceps braquial,Tríceps
+213,Tríceps testa deitado com halteres (pegada neutra),Tríceps,Geral,,Tríceps braquial,Tríceps
+214,Tríceps testa unilateral deitado com halter,Tríceps,Geral,,Tríceps braquial,Tríceps
+215,Tríceps testa no banco inclinado com barra W,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+216,Tríceps testa no banco inclinado com halteres,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+217,Tríceps testa no banco declinado com barra W,Tríceps,Geral,,Tríceps braquial,Tríceps
+218,Tríceps testa na polia baixa (banco reto no cross),Tríceps,Geral,,Tríceps braquial,Tríceps
+219,"Tríceps testa na polia alta (em pé, inclinado à frente)",Tríceps,Geral,,Tríceps braquial,Tríceps
+220,Tríceps francês bilateral sentado com halter,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+221,Tríceps francês unilateral sentado com halter,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+222,Tríceps francês unilateral em pé com halter,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+223,Tríceps francês sentado com barra W,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+224,Tríceps francês bilateral com dois halteres,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+225,Tríceps francês na polia baixa com corda (em pé ou sentado),Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+226,"Tríceps francês na polia alta (em pé, de costas para o aparelho)",Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+227,Tríceps francês unilateral na polia baixa,Tríceps,Cabeça longa,,Tríceps braquial (cabeça longa),Tríceps
+228,Tríceps coice unilateral com halter (apoiado no banco),Tríceps,Cabeça longa e lateral,,Tríceps braquial (cabeça lateral e longa),Tríceps
+229,Tríceps coice bilateral inclinado com halteres,Tríceps,Geral,,Tríceps braquial,Tríceps
+230,Tríceps coice bilateral no banco inclinado (peito apoiado),Tríceps,Geral,,Tríceps braquial,Tríceps
+231,Tríceps coice unilateral na polia baixa,Tríceps,Geral,,Tríceps braquial,Tríceps
+232,Supino fechado no banco reto com barra reta,Tríceps,Todas as cabeças,,Tríceps braquial (todas as cabeças),Tríceps
+233,Supino fechado no banco reto com barra W,Tríceps,Geral,,Tríceps braquial,Tríceps
+234,Supino fechado no Smith,Tríceps,Geral,,Tríceps braquial,Tríceps
+235,Supino fechado no banco inclinado,Tríceps,Geral,,Tríceps braquial,Tríceps
+236,Supino fechado no banco declinado,Tríceps,Geral,,Tríceps braquial,Tríceps
+237,Supino no chão (Floor Press) pegada fechada,Tríceps,Geral,,Tríceps braquial,Tríceps
+238,Mergulho nas paralelas (tronco reto/vertical),Tríceps,Geral,,Tríceps braquial,Tríceps
+239,Mergulho nas paralelas com carga (cinto de peso),Tríceps,Geral,,Tríceps braquial,Tríceps
+240,Mergulho no Graviton (tronco vertical),Tríceps,Geral,,Tríceps braquial,Tríceps
+241,Mergulho entre bancos (pés no chão),Tríceps,Geral,,Tríceps braquial,Tríceps
+242,Mergulho entre bancos (pés elevados e anilha no colo),Tríceps,Geral,,Tríceps braquial,Tríceps
+243,Mergulho na máquina articulada (Seated Dip),Tríceps,Geral,,Tríceps braquial,Tríceps
+244,Tríceps JM Press com barra livre,Tríceps,Geral,,Tríceps braquial,Tríceps
+245,Tríceps JM Press no Smith,Tríceps,Geral,,Tríceps braquial,Tríceps
+246,Tríceps Tate Press deitado no banco reto com halteres,Tríceps,Cabeça lateral e medial,,Tríceps braquial (cabeça medial e lateral),Tríceps
+247,Tríceps Tate Press no banco inclinado,Tríceps,Geral,,Tríceps braquial,Tríceps
+248,Extensão de tríceps na máquina (apoio de cotovelos),Tríceps,Geral,,Tríceps braquial,Tríceps
+249,Flexão de braço fechada (mãos juntas / diamante),Tríceps,Geral,,Tríceps braquial,Tríceps
+250,Flexão de braço com cotovelos fechados (Tricep Push-up),Tríceps,Geral,,Tríceps braquial,Tríceps
+251,Agachamento livre com barra (High Bar),Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+252,Agachamento livre com barra (Low Bar),Quadríceps,Geral,Glúteos; Posteriores de Coxa,"Quadríceps, glúteos e posteriores",Quadríceps
+253,Agachamento livre com pausa no fundo (Pause Squat),Quadríceps,Geral,,Quadríceps,Quadríceps
+254,Agachamento livre com calcanhares elevados (calço/anilha),Quadríceps,Vasto lateral e medial,,Quadríceps (vasto lateral e medial),Quadríceps
+255,Agachamento frontal com barra (pegada olímpica),Quadríceps,Reto femoral e vastos,,Quadríceps (reto femoral e vastos),Quadríceps
+256,Agachamento frontal com barra (braços cruzados),Quadríceps,Geral,,Quadríceps,Quadríceps
+257,Agachamento frontal no Smith,Quadríceps,Geral,,Quadríceps,Quadríceps
+258,Agachamento Goblet com halter,Quadríceps,Geral,,Quadríceps,Quadríceps
+259,Agachamento Goblet com kettlebell,Quadríceps,Geral,,Quadríceps,Quadríceps
+260,Agachamento Zercher (barra na dobra dos cotovelos),Quadríceps,Geral,Abdômen e Core,Quadríceps e core,Quadríceps
+261,Agachamento no Smith (pés alinhados sob a barra),Quadríceps,Geral,,Quadríceps,Quadríceps
+262,Agachamento no Smith (pés à frente),Quadríceps,Geral,Glúteos,Quadríceps e glúteos,Quadríceps
+263,Agachamento no Smith com pés juntos,Quadríceps,Vasto lateral,,Quadríceps (vasto lateral),Quadríceps
+264,Agachamento Hack na máquina (pés na base),Quadríceps,Geral,,Quadríceps,Quadríceps
+265,Agachamento Hack na máquina (pés juntos),Quadríceps,Vasto lateral,,Quadríceps (vasto lateral),Quadríceps
+266,Agachamento Hack unilateral,Quadríceps,Geral,,Quadríceps,Quadríceps
+267,Agachamento Hack invertido (de frente para o encosto),Quadríceps,Geral,Glúteos,Quadríceps e glúteos,Quadríceps
+268,Agachamento Sissy livre (peso corporal ou anilha),Quadríceps,Reto femoral,,Quadríceps (reto femoral),Quadríceps
+269,Agachamento Sissy no suporte (Sissy Squat Bench),Quadríceps,Reto femoral,,Quadríceps (reto femoral),Quadríceps
+270,Agachamento articulado (Pendulum Squat),Quadríceps,Geral,,Quadríceps,Quadríceps
+271,Agachamento no cinto (Belt Squat),Quadríceps,Geral,,Quadríceps (sem carga axial),Quadríceps
+272,Agachamento V-Squat na máquina,Quadríceps,Geral,,Quadríceps,Quadríceps
+273,Agachamento com barra hexagonal (Trap Bar Squat),Quadríceps,Geral,Glúteos,Quadríceps e glúteos,Quadríceps
+274,Leg press 45° (pés na base da plataforma),Quadríceps,Geral,,Quadríceps,Quadríceps
+275,Leg press 45° (pés juntos),Quadríceps,Vasto lateral,,Quadríceps (vasto lateral),Quadríceps
+276,Leg press 45° unilateral,Quadríceps,Geral,,Quadríceps,Quadríceps
+277,Leg press horizontal na máquina,Quadríceps,Geral,,Quadríceps,Quadríceps
+278,Leg press horizontal unilateral,Quadríceps,Geral,,Quadríceps,Quadríceps
+279,Leg press vertical,Quadríceps,Geral,Glúteos,Quadríceps e glúteos,Quadríceps
+280,Cadeira extensora bilateral,Quadríceps,Todos os feixes,,Quadríceps (todos os 4 feixes),Quadríceps
+281,Cadeira extensora unilateral,Quadríceps,Geral,,Quadríceps,Quadríceps
+282,Cadeira extensora com pico de contração (isometria 2s),Quadríceps,Geral,,Quadríceps,Quadríceps
+283,Cadeira extensora com pontas dos pés para dentro,Quadríceps,Vasto lateral,,Quadríceps (ênfase no vasto lateral),Quadríceps
+284,Cadeira extensora com pontas dos pés para fora,Quadríceps,Vasto medial,,Quadríceps (ênfase no vasto medial),Quadríceps
+285,Afundo estático com barra nas costas,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+286,Afundo estático com halteres,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+287,Afundo estático no Smith,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+288,Afundo com déficit (pé da frente elevado no step),Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+289,Avanço / Passada caminhando com halteres,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+290,Avanço / Passada caminhando com barra nas costas,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+291,Afundo reverso (passada para trás) com barra,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+292,Afundo reverso com halteres,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+293,Afundo reverso no Smith,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+294,Agachamento búlgaro com halteres (tronco reto),Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+295,Agachamento búlgaro com barra nas costas,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+296,Agachamento búlgaro no Smith,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+297,Subida no caixote (Step-up frontal com halteres),Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+298,Subida no caixote com barra nas costas,Quadríceps,Geral,Glúteos,Quadríceps e glúteo máximo,Quadríceps
+299,Agachamento Pistol (unilateral livre ou no TRX),Quadríceps,Geral,Glúteos,Quadríceps e glúteos,Quadríceps
+300,Cadeirinha isométrica na parede (Wall Sit com ou sem carga),Quadríceps,Geral,,Quadríceps,Quadríceps
+301,Mesa flexora (deitado) bilateral,Posteriores de Coxa,Geral,,"Isquiotibiais (bíceps femoral, semitendíneo e semimembranáceo)",Posteriores de Coxa e Adutores
+302,Mesa flexora unilateral,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+303,Mesa flexora com pontas dos pés para fora,Posteriores de Coxa,Bíceps femoral,,Isquiotibiais (ênfase no bíceps femoral),Posteriores de Coxa e Adutores
+304,Mesa flexora com pontas dos pés para dentro,Posteriores de Coxa,Semitendíneo e semimembranáceo,,Isquiotibiais (ênfase no semitendíneo/semimembranáceo),Posteriores de Coxa e Adutores
+305,Mesa flexora com pico de contração isométrica,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+306,Flexão de joelhos deitado no banco com halter entre os pés,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+307,Cadeira flexora bilateral,Posteriores de Coxa,Geral,,Isquiotibiais (maior alongamento proximal),Posteriores de Coxa e Adutores
+308,Cadeira flexora unilateral,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+309,Cadeira flexora inclinada à frente (aumentando alongamento),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+310,Flexora vertical (em pé unilateral na máquina),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+311,Flexora ajoelhada unilateral na máquina,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+312,Flexão de joelhos em pé na polia baixa (caneleira),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+313,Flexão de joelhos deitado no banco na polia baixa,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+314,Flexão de joelhos na bola suíça (bilateral),Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteos,Posteriores de Coxa e Adutores
+315,Flexão de joelhos na bola suíça (unilateral),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+316,Deslizamento de calcanhares no solo (Slider Curl),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+317,Flexão nórdica (Nordic Hamstring Curl livre),Posteriores de Coxa,Geral,,Isquiotibiais (força excêntrica),Posteriores de Coxa e Adutores
+318,Flexão nórdica assistida com elástico ou polia,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+319,Glute Ham Raise (GHR) no aparelho específico,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteos,Posteriores de Coxa e Adutores
+320,Stiff com barra livre,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+321,Stiff com halteres,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+322,Stiff no Smith,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+323,Stiff em cima do step (déficit para maior amplitude),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+324,Stiff unilateral com halter,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo médio,Posteriores de Coxa e Adutores
+325,Stiff unilateral na polia baixa,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+326,Levantamento terra romeno (RDL) com barra,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+327,Levantamento terra romeno (RDL) com halteres,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+328,Levantamento terra romeno no Smith,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+329,Levantamento terra romeno B-Stance (apoio assimétrico),Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteo máximo,Posteriores de Coxa e Adutores
+330,Levantamento terra com pernas semirrígidas na polia baixa,Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+331,Bom dia (Good Morning) em pé com barra livre,Posteriores de Coxa,Geral,Costas,Isquiotibiais e eretores da espinha,Posteriores de Coxa e Adutores
+332,Bom dia (Good Morning) no Smith,Posteriores de Coxa,Geral,Costas,Isquiotibiais e eretores da espinha,Posteriores de Coxa e Adutores
+333,Bom dia (Good Morning) sentado com barra,Posteriores de Coxa,Geral,Costas,Isquiotibiais e eretores da espinha,Posteriores de Coxa e Adutores
+334,Hiperextensão no banco 45° (foco em posteriores),Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteos,Posteriores de Coxa e Adutores
+335,Hiperextensão inversa (Reverse Hyperextension),Posteriores de Coxa,Geral,Glúteos; Costas,"Isquiotibiais, glúteos e lombar",Posteriores de Coxa e Adutores
+336,Ponte de glúteos com pés distantes (Hamstring Bridge),Posteriores de Coxa,Geral,,Isquiotibiais,Posteriores de Coxa e Adutores
+337,Leg press 45° com pés no topo da plataforma,Posteriores de Coxa,Geral,Glúteos,Isquiotibiais e glúteos,Posteriores de Coxa e Adutores
+338,Cadeira adutora bilateral,Adutores,Geral,,"Adutores da coxa (magno, longo, curto, grácil e pectíneo)",Posteriores de Coxa e Adutores
+339,Cadeira adutora unilateral,Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+340,Cadeira adutora com tronco inclinado à frente,Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+341,Adução de quadril em pé na polia baixa (caneleira),Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+342,Adução de quadril deitado no solo com caneleira,Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+343,Adução de quadril isométrica pressionando bola entre os joelhos,Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+344,Prancha lateral de Copenhagen (perna de cima apoiada no banco),Adutores,Geral,Abdômen e Core,Adutores da coxa e core,Posteriores de Coxa e Adutores
+345,Prancha lateral de Copenhagen com elevação de quadril,Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+346,Agachamento lateral (Cossack Squat com peso corporal ou halter),Adutores,Geral,Quadríceps,Adutores da coxa e quadríceps,Posteriores de Coxa e Adutores
+347,Afundo lateral (Side Lunge) com halteres,Adutores,Geral,Quadríceps; Glúteos,"Adutores da coxa, quadríceps e glúteos",Posteriores de Coxa e Adutores
+348,Afundo lateral deslizante (Slider Side Lunge),Adutores,Geral,,Adutores da coxa,Posteriores de Coxa e Adutores
+349,Agachamento sumô com amplitude máxima (foco na descida),Adutores,Geral,Glúteos,Adutores da coxa e glúteos,Posteriores de Coxa e Adutores
+350,Leg press 45° com pés bem abertos e pontas para fora,Adutores,Geral,Glúteos,Adutores da coxa e glúteos,Posteriores de Coxa e Adutores
+351,Elevação pélvica (Hip Thrust) com barra,Glúteos,Máximo,,Glúteo máximo,Glúteos
+352,Elevação pélvica na máquina articulada,Glúteos,Máximo,,Glúteo máximo,Glúteos
+353,Elevação pélvica no Smith,Glúteos,Máximo,,Glúteo máximo,Glúteos
+354,Elevação pélvica com pausa isométrica de 3s no topo,Glúteos,Máximo,,Glúteo máximo,Glúteos
+355,Elevação pélvica com miniband acima dos joelhos,Glúteos,Máximo e médio,,Glúteo máximo e médio,Glúteos
+356,Elevação pélvica unilateral (peso corporal ou halter),Glúteos,Máximo,,Glúteo máximo,Glúteos
+357,"Elevação pélvica B-Stance (um pé de apoio, outro na ponta)",Glúteos,Máximo,,Glúteo máximo,Glúteos
+358,Elevação pélvica com pés elevados no step,Glúteos,Máximo,,Glúteo máximo,Glúteos
+359,Ponte de glúteos no solo (Glute Bridge) com barra,Glúteos,Máximo,,Glúteo máximo,Glúteos
+360,Ponte de glúteos no solo com halter no quadril,Glúteos,Máximo,,Glúteo máximo,Glúteos
+361,Ponte de glúteos unilateral no solo,Glúteos,Máximo,,Glúteo máximo,Glúteos
+362,Ponte de glúteos estilo borboleta (solas dos pés unidas),Glúteos,Máximo e médio,,Glúteo máximo e médio,Glúteos
+363,Coice na polia baixa com perna estendida,Glúteos,Máximo,,Glúteo máximo,Glúteos
+364,Coice na polia baixa com joelho flexionado,Glúteos,Máximo,,Glúteo máximo,Glúteos
+365,Coice cruzado / diagonal na polia baixa (30° para fora),Glúteos,Máximo e médio,,Glúteo máximo e médio,Glúteos
+366,Coice na polia baixa com tronco apoiado no banco,Glúteos,Máximo,,Glúteo máximo,Glúteos
+367,Coice na máquina (Glute Kickback em pé),Glúteos,Máximo,,Glúteo máximo,Glúteos
+368,Coice na máquina (quatro apoios / ajoelhado),Glúteos,Máximo,,Glúteo máximo,Glúteos
+369,Coice no Smith (empurrando a barra com a sola do pé),Glúteos,Máximo,,Glúteo máximo,Glúteos
+370,Coice quatro apoios no solo com caneleira (perna estendida),Glúteos,Máximo,,Glúteo máximo,Glúteos
+371,Coice quatro apoios no solo com caneleira (joelho a 90°),Glúteos,Máximo,,Glúteo máximo,Glúteos
+372,Pull-through na polia baixa com corda,Glúteos,Máximo,Posteriores de Coxa,Glúteo máximo e isquiotibiais,Glúteos
+373,Agachamento sumô com barra livre,Glúteos,Máximo,Adutores,Glúteo máximo e adutores,Glúteos
+374,Agachamento sumô com halter ou kettlebell (entre dois steps),Glúteos,Máximo,Adutores,Glúteo máximo e adutores,Glúteos
+375,Agachamento sumô no Smith,Glúteos,Máximo,Adutores,Glúteo máximo e adutores,Glúteos
+376,Levantamento terra sumô com barra,Glúteos,Máximo,Adutores; Quadríceps,"Glúteo máximo, adutores e quadríceps",Glúteos
+377,Agachamento búlgaro com tronco inclinado à frente,Glúteos,Máximo,Quadríceps,Glúteo máximo e quadríceps,Glúteos
+378,Afundo reverso longo (passada ampla para trás),Glúteos,Máximo,,Glúteo máximo,Glúteos
+379,Step-up alto no caixote (sem impulsionar com a perna de trás),Glúteos,Máximo,,Glúteo máximo,Glúteos
+380,Step-up lateral no caixote,Glúteos,Médio,,Glúteo médio e máximo,Glúteos
+381,Cadeira abdutora (tronco encostado/ereto),Glúteos,Médio e mínimo,,Glúteo médio e mínimo,Glúteos
+382,Cadeira abdutora (tronco inclinado à frente),Glúteos,Máximo e médio,,Glúteo máximo (fibras superiores) e médio,Glúteos
+383,Cadeira abdutora com isometria no ponto máximo,Glúteos,Médio e mínimo,,Glúteo médio e mínimo,Glúteos
+384,Abdução de quadril em pé na polia baixa (caneleira),Glúteos,Médio e mínimo,,Glúteo médio e mínimo,Glúteos
+385,Abdução de quadril com tronco inclinado na polia baixa,Glúteos,Médio,,Glúteo médio e máximo,Glúteos
+386,Abdução lateral deitado no solo com caneleira,Glúteos,Médio e mínimo,,Glúteo médio e mínimo,Glúteos
+387,Abdução lateral com miniband no tornozelo (em pé),Glúteos,Médio,,Glúteo médio,Glúteos
+388,Ostra (Clamshell) deitado de lado com miniband,Glúteos,Médio,,Glúteo médio e rotadores externos,Glúteos
+389,Ostra (Clamshell) em prancha lateral,Glúteos,Médio,Abdômen e Core,Glúteo médio e core,Glúteos
+390,Hidrante (abdução de quadril em quatro apoios com caneleira),Glúteos,Médio,,Glúteo médio e máximo,Glúteos
+391,Caminhada lateral com miniband (Monster Walk),Glúteos,Médio,,Glúteo médio,Glúteos
+392,Caminhada diagonal para frente/trás com miniband,Glúteos,Médio,,Glúteo médio e máximo,Glúteos
+393,Agachamento com abdução usando miniband,Glúteos,Máximo e médio,,Glúteo máximo e médio,Glúteos
+394,Hiperextensão no banco 45° (pés rodados para fora e coluna arredondada),Glúteos,Máximo,,Glúteo máximo,Glúteos
+395,Swing bilateral com kettlebell,Glúteos,Máximo,Posteriores de Coxa,Glúteo máximo e isquiotibiais,Glúteos
+396,Swing unilateral com kettlebell,Glúteos,Máximo,Abdômen e Core,Glúteo máximo e core,Glúteos
+397,Agachamento ajoelhado (Kneeling Squat) no Smith ou com barra,Glúteos,Máximo,,Glúteo máximo,Glúteos
+398,Agachamento Curtsy (afundo cruzado por trás),Glúteos,Médio,,Glúteo médio e máximo,Glúteos
+399,Leg press 45° unilateral com pé alto e rodado para fora,Glúteos,Máximo,,Glúteo máximo,Glúteos
+400,Abdução de quadril deitado no banco inclinado (perna de cima),Glúteos,Médio,,Glúteo médio,Glúteos
+401,Panturrilha em pé na máquina (pés paralelos),Panturrilha,Gastrocnêmio,,Gastrocnêmio (cabeças medial e lateral),Panturrilhas
+402,Panturrilha em pé na máquina (pontas dos pés para fora),Panturrilha,Gastrocnêmio (cabeça medial),,Gastrocnêmio (ênfase na cabeça medial),Panturrilhas
+403,Panturrilha em pé na máquina (pontas dos pés para dentro),Panturrilha,Gastrocnêmio (cabeça lateral),,Gastrocnêmio (ênfase na cabeça lateral),Panturrilhas
+404,Panturrilha em pé unilateral na máquina,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+405,Panturrilha em pé no Smith (pés no step),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+406,Panturrilha em pé unilateral no Smith,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+407,Panturrilha em pé com barra livre nas costas,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+408,Panturrilha em pé unilateral com halter no step,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+409,Panturrilha em pé bilateral com halteres no step,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+410,Panturrilha em pé no aparelho Hack (de frente),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+411,Panturrilha em pé no aparelho Hack (de costas),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+412,Panturrilha unilateral no aparelho Hack,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+413,Panturrilha no Leg Press 45° (pés paralelos),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+414,Panturrilha no Leg Press 45° (pontas dos pés para fora),Panturrilha,Gastrocnêmio (cabeça medial),,Gastrocnêmio (cabeça medial),Panturrilhas
+415,Panturrilha no Leg Press 45° (pontas dos pés para dentro),Panturrilha,Gastrocnêmio (cabeça lateral),,Gastrocnêmio (cabeça lateral),Panturrilhas
+416,Panturrilha unilateral no Leg Press 45°,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+417,Panturrilha no Leg Press horizontal (máquina),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+418,Panturrilha unilateral no Leg Press horizontal,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+419,Panturrilha no Leg Press vertical,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+420,Panturrilha tipo burro (Donkey Calf Raise na máquina),Panturrilha,Gastrocnêmio,,Gastrocnêmio (alongamento máximo),Panturrilhas
+421,Panturrilha tipo burro com cinto de carga,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+422,Panturrilha tipo burro no Smith,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+423,Panturrilha no step com peso corporal (alta repetição),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+424,Panturrilha unilateral no step com peso corporal,Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+425,"Panturrilha sentado na máquina (Banco Soleo, pés paralelos)",Panturrilha,Sóleo,,Sóleo,Panturrilhas
+426,Panturrilha sentado na máquina (pontas dos pés para fora),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+427,Panturrilha sentado na máquina (pontas dos pés para dentro),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+428,Panturrilha sentado unilateral na máquina,Panturrilha,Sóleo,,Sóleo,Panturrilhas
+429,Panturrilha sentado com barra livre sobre os joelhos,Panturrilha,Sóleo,,Sóleo,Panturrilhas
+430,Panturrilha sentado com halteres sobre os joelhos,Panturrilha,Sóleo,,Sóleo,Panturrilhas
+431,Panturrilha sentado unilateral com halter sobre o joelho,Panturrilha,Sóleo,,Sóleo,Panturrilhas
+432,Panturrilha sentado no Smith (barra apoiada nos joelhos),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+433,Panturrilha sentado com anilhas sobre os joelhos,Panturrilha,Sóleo,,Sóleo,Panturrilhas
+434,Panturrilha sentado na cadeira extensora (empurrando o rolo com a ponta dos pés),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+435,Panturrilha agachada livre ou no Smith (Squat Calf Raise),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+436,Panturrilha com pausa de 3 segundos no ponto de alongamento,Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio / Sóleo,Panturrilhas
+437,Panturrilha com pico de contração de 2 segundos no topo,Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio / Sóleo,Panturrilhas
+438,Panturrilha excêntrica lenta (descida em 4 segundos),Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio / Sóleo,Panturrilhas
+439,"Panturrilha explosiva (subida rápida, descida controlada)",Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+440,"Panturrilha método 1 e 1/2 (sobe tudo, desce metade, sobe tudo, desce tudo)",Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio / Sóleo,Panturrilhas
+441,Panturrilha na polia baixa (em pé com cinto ou barra),Panturrilha,Gastrocnêmio,,Gastrocnêmio,Panturrilhas
+442,Panturrilha sentado na polia baixa (puxando a barra com a ponta dos pés),Panturrilha,Sóleo,,Sóleo,Panturrilhas
+443,Caminhada na ponta dos pés com halteres (Tip-Toe Farmer Walk),Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio e sóleo,Panturrilhas
+444,Salto na ponta dos pés (Pogo Jumps),Panturrilha,Gastrocnêmio,,Gastrocnêmio e tendão calcâneo,Panturrilhas
+445,Salto na corda (Jump Rope),Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio e sóleo,Panturrilhas
+446,Isometria na ponta dos pés (segurando carga),Panturrilha,Gastrocnêmio e sóleo,,Gastrocnêmio e sóleo,Panturrilhas
+447,"Tibial anterior em pé (encostado na parede, elevando a ponta dos pés)",Tibial anterior,Geral,,Tibial anterior,Panturrilhas
+448,Tibial anterior unilateral no step (calcanhar apoiado),Tibial anterior,Geral,,Tibial anterior,Panturrilhas
+449,Tibial anterior na polia baixa (puxando o cabo com o dorso do pé),Tibial anterior,Geral,,Tibial anterior,Panturrilhas
+450,Tibial anterior sentado com halter preso entre os pés,Tibial anterior,Geral,,Tibial anterior,Panturrilhas
+451,Abdominal supra no solo (Crunch tradicional),Abdômen e Core,Reto abdominal superior,,Reto abdominal (porção superior),Abdômen e Core
+452,Abdominal supra com pernas elevadas a 90°,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+453,Abdominal supra com pés apoiados no banco,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+454,Abdominal supra com braços estendidos acima da cabeça,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+455,Abdominal supra com anilha no peito ou atrás da cabeça,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+456,Abdominal supra no banco declinado,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+457,Abdominal supra no banco declinado com carga,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+458,Abdominal na máquina articulada (sentado),Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+459,Abdominal na máquina (deitado / crunch),Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+460,Abdominal na polia alta ajoelhado com corda (Cable Crunch),Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+461,Abdominal na polia alta em pé com corda,Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+462,Abdominal na bola suíça (Swiss Ball Crunch),Abdômen e Core,Reto abdominal,,Reto abdominal,Abdômen e Core
+463,Abdominal remador (abraçando os joelhos),Abdômen e Core,Reto abdominal,,Reto abdominal e flexores do quadril,Abdômen e Core
+464,Abdominal canivete simultâneo (V-Up),Abdômen e Core,Reto abdominal completo,,Reto abdominal (superior e inferior),Abdômen e Core
+465,Abdominal canivete alternado (tocando um pé de cada vez),Abdômen e Core,Reto abdominal,,Reto abdominal e oblíquos,Abdômen e Core
+466,Abdominal infra no solo (elevação de pernas estendidas),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior) e iliopsoas,Abdômen e Core
+467,Abdominal infra no solo (elevação de joelhos flexionados),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+468,Abdominal infra tesoura (alternando pernas estendidas),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+469,Abdominal infra no banco reto (quadril na borda),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+470,Abdominal infra no banco declinado,Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+471,Elevação de pernas estendidas na barra fixa,Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior) e iliopsoas,Abdômen e Core
+472,Elevação de joelhos na barra fixa,Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+473,Elevação de pernas até a barra (Toes to Bar),Abdômen e Core,Reto abdominal completo,,Reto abdominal completo,Abdômen e Core
+474,Elevação de pernas na cadeira do capitão (paralelas),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+475,Elevação de joelhos na cadeira do capitão,Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+476,Abdominal infra invertido no solo (Reverse Crunch),Abdômen e Core,Reto abdominal inferior,,Reto abdominal (porção inferior),Abdômen e Core
+477,Abdominal vela (Dragon Flag completo ou regressão),Abdômen e Core,Reto abdominal,,Reto abdominal e core,Abdômen e Core
+478,Abdominal bicicleta no solo,Abdômen e Core,Oblíquos,,"Oblíquos internos, externos e reto abdominal",Abdômen e Core
+479,Abdominal oblíquo no solo (cotovelo no joelho oposto),Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+480,Abdominal oblíquo tocando os calcanhares (Heel Touches),Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+481,Abdominal oblíquo no banco declinado (com rotação),Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+482,Abdominal oblíquo no banco romano (flexão lateral),Abdômen e Core,Oblíquos,,Oblíquos e quadrado lombar,Abdômen e Core
+483,Elevação de joelhos oblíqua na barra fixa ou paralelas,Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+484,Limpa para-brisa na barra fixa ou no solo (Windshield Wipers),Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+485,Flexão lateral de tronco em pé com halter,Abdômen e Core,Oblíquos,,Oblíquos e quadrado lombar,Abdômen e Core
+486,Flexão lateral de tronco na polia baixa,Abdômen e Core,Oblíquos,,Oblíquos e quadrado lombar,Abdômen e Core
+487,Giro russo (Russian Twist) com peso corporal,Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+488,Giro russo (Russian Twist) com anilha ou medicine ball,Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+489,Woodchopper (lenhador) na polia alta para baixa,Abdômen e Core,Oblíquos,,Oblíquos e transverso,Abdômen e Core
+490,Woodchopper (lenhador) na polia baixa para alta,Abdômen e Core,Oblíquos,,Oblíquos e transverso,Abdômen e Core
+491,Woodchopper horizontal na polia média,Abdômen e Core,Oblíquos,,Oblíquos e transverso,Abdômen e Core
+492,Prancha isométrica frontal nos antebraços,Abdômen e Core,Transverso e core,,Transverso do abdômen e reto abdominal,Abdômen e Core
+493,Prancha isométrica alta (apoio nas mãos),Abdômen e Core,Transverso e core,,Transverso do abdômen,Abdômen e Core
+494,Prancha RKC (contração máxima de glúteos e abdômen),Abdômen e Core,Transverso e core,,Transverso do abdômen,Abdômen e Core
+495,Prancha com toque nos ombros (Shoulder Taps),Abdômen e Core,Transverso e core,,Transverso do abdômen e oblíquos,Abdômen e Core
+496,Prancha lateral isométrica,Abdômen e Core,Oblíquos,,Oblíquos e quadrado lombar,Abdômen e Core
+497,Prancha lateral com elevação de quadril (Hip Dips),Abdômen e Core,Oblíquos,,Oblíquos,Abdômen e Core
+498,Roda abdominal (Ab Wheel ajoelhado ou em pé),Abdômen e Core,Reto abdominal,,Reto abdominal e transverso,Abdômen e Core
+499,Pallof Press na polia (isometria ou dinâmico anti-rotação),Abdômen e Core,Transverso e core,,Transverso do abdômen e oblíquos,Abdômen e Core
+500,Dead Bug (inseto morto no solo) e Bird Dog (perdigueiro),Abdômen e Core,Transverso e core,,Transverso do abdômen e multífidos,Abdômen e Core
