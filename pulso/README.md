@@ -10,8 +10,13 @@ Aplicativo Expo / React Native para Android e iOS.
 - Registro de carga, repetições e séries.
 - Cronômetro calculado por timestamps, retomado após reabrir o app.
 - Paleta PULSO e navegação inferior com cinco áreas.
+- Biblioteca geral de exercícios em modo consulta e seletor independente dentro da criação de fichas.
+- Atalho de retorno no seletor, botão Voltar Android com histórico de telas e saída ao pressionar duas vezes na tela inicial.
+- Criação por prompt com revisão da sugestão, apoiada por Edge Function que valida IDs contra o catálogo.
 
-Este corte funciona localmente no aparelho. Login, sincronização Supabase, IA, importação de ficha textual, notificações e histórico persistido ainda não estão conectados. A tela não deve ser tratada como versão completa de produção.
+O endpoint de IA está implementado em `../supabase/functions/generate-workout/index.ts`. Para habilitar geração real, publique a função, configure o segredo `OPENAI_API_KEY`, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_ANON_KEY` no build e integre autenticação que salve a sessão em `pulso:auth-session`. Sem essas configurações, o app explica que a geração ainda não está disponível; não mostra uma ficha inventada.
+
+Login e sincronização Supabase no app, importação de ficha textual, notificações e histórico persistido ainda não estão conectados. A tela de treino e fichas deste corte usa armazenamento local; ainda não é a versão completa de produção.
 
 ## Executar
 
