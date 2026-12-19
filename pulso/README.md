@@ -14,9 +14,9 @@ Aplicativo Expo / React Native para Android e iOS.
 - Atalho de retorno no seletor, botão Voltar Android com histórico de telas e saída ao pressionar duas vezes na tela inicial.
 - Criação por prompt com revisão da sugestão, apoiada por Edge Function que valida IDs contra o catálogo.
 
-O endpoint de IA está implementado em `../supabase/functions/generate-workout/index.ts`. Para habilitar geração real, publique a função, configure o segredo `OPENAI_API_KEY`, defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_ANON_KEY` no build e integre autenticação que salve a sessão em `pulso:auth-session`. Sem essas configurações, o app explica que a geração ainda não está disponível; não mostra uma ficha inventada.
+O app usa Supabase Auth com sessão persistida pelo SDK e permite criar conta/entrar pela aba Perfil. A Edge Function `generate-workout` valida a sessão, consulta apenas exercícios existentes no catálogo e valida os IDs antes de responder. A IA só fica operacional depois de configurar `OPENAI_API_KEY` em Edge Function Secrets no Supabase. O build recebe `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` via ambiente; a chave publicável tem RLS e não é uma chave de servidor.
 
-Login e sincronização Supabase no app, importação de ficha textual, notificações e histórico persistido ainda não estão conectados. A tela de treino e fichas deste corte usa armazenamento local; ainda não é a versão completa de produção.
+Login e sessão Supabase estão conectados. Fichas e sessões deste corte ainda usam armazenamento local; sincronização dessas informações, importação de ficha textual, notificações e histórico persistido seguem pendentes.
 
 ## Executar
 
@@ -29,8 +29,8 @@ npx expo start
 
 O workflow `.github/workflows/android-apk.yml` faz build de release sem assinatura de loja e publica o arquivo como artifact `pulso-android-apk`. Envie o repositório ao GitHub e execute o workflow em **Actions → Build PULSO Android APK → Run workflow** (ou faça push de alterações em `pulso/`). Baixe o APK na página da execução.
 
-O APK não foi gerado nesta máquina: não há remoto Git configurado nem Android SDK local. A geração exige uma execução do workflow no GitHub.
+O APK é compilado pelo GitHub Actions em `.github/workflows/android-apk.yml`; o workflow publica `app-release.apk` como artefato da execução.
 
 ## Banco Supabase
 
-`supabase-schema.sql` e `supabase-seed.sql` são cópias do esquema e carga iniciais em `../supabase/`. Ainda precisam ser aplicados em um projeto Supabase real e conectados ao app por configuração de ambiente.
+`supabase-schema.sql` e `supabase-seed.sql` são cópias do esquema e carga iniciais em `../supabase/`. Eles foram aplicados no projeto Supabase PULSO; o seed carregou os 500 exercícios originais.
