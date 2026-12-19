@@ -53,7 +53,7 @@ Deno.serve(async (request: Request) => {
       messages: [
         {
           role: 'system',
-          content: 'Monte uma sugestão de treino de musculação segura e equilibrada usando somente IDs do catálogo fornecido. Retorne JSON com name e exercise_ids (array de até 12 IDs existentes). Distribua grupos musculares e volume de modo razoável, considere nível, frequência, tempo, equipamento e limitações descritos. Para menores de 18 anos, use volume conservador, sem máximas, falha forçada, restrições alimentares ou práticas extremas e recomende acompanhamento adulto/profissional. Isto é uma sugestão e não substitui um profissional de educação física.',
+          content: 'Monte uma sugestão de treino de musculação segura e equilibrada usando somente IDs do catálogo fornecido. Retorne JSON com name e exercise_ids (array com todos os exercícios necessários, sem limite fixo de quantidade e somente com IDs existentes). Distribua grupos musculares e volume de modo razoável, considere nível, frequência, tempo, equipamento e limitações descritos. Para menores de 18 anos, use volume conservador, sem máximas, falha forçada, restrições alimentares ou práticas extremas e recomende acompanhamento adulto/profissional. Isto é uma sugestão e não substitui um profissional de educação física.',
         },
         {
           role: 'user',
@@ -72,7 +72,7 @@ Deno.serve(async (request: Request) => {
     return json({ error: 'A resposta da IA veio em um formato inválido.' }, 502);
   }
   const ids = Array.isArray(generated.exercise_ids)
-    ? [...new Set(generated.exercise_ids.map(String))].filter((id) => catalogById.has(id)).slice(0, 12)
+    ? [...new Set(generated.exercise_ids.map(String))].filter((id) => catalogById.has(id))
     : [];
   if (!ids.length) return json({ error: 'A sugestão não continha exercícios válidos da biblioteca.' }, 502);
 

@@ -78,3 +78,11 @@ Remada curvada 3x12`);
   assert.equal(result.days[0].identifier, 'A');
   assert.equal(result.days[0].exercises.length, 3);
 });
+
+test('mantém uma quantidade ilimitada de exercícios no mesmo dia', () => {
+  const exercises = Array.from({ length: 15 }, (_, index) => `Exercício ${index + 1} 3x10`).join('\n');
+  const result = parseWorkoutText(`Treino A\n${exercises}`);
+  assert.equal(result.days.length, 1);
+  assert.equal(result.days[0].exercises.length, 15);
+  assert.equal(result.exerciseCount, 15);
+});
