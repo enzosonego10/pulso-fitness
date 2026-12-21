@@ -3,6 +3,11 @@ const STORAGE_KEY = 'pulso-web:v1';
 const IMG_CDN = './images/';
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
+const supabaseClient = window.PULSO_SUPABASE_CONFIG && window.supabase?.createClient
+  ? window.supabase.createClient(window.PULSO_SUPABASE_CONFIG.url, window.PULSO_SUPABASE_CONFIG.key, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    })
+  : null;
 
 const state = {
   view: 'home',
@@ -28,8 +33,28 @@ const state = {
   importText: '',
   importName: 'Ficha importada',
   modal: null,
+  authUser: null,
+  authEmail: '',
+  authPassword: '',
+  authMode: 'login',
+  authMessage: '',
+  authLoading: false,
+  cloudReady: false,
+  cloudSyncing: false,
   toastTimer: null
 };
+
+let cloudSyncTimer = null;
+
+function cloudConfigured() {
+  return Boolean(supabaseClient);
+}
+
+function queueCloudSync() {
+  if (!supabaseClient || !state.authUser || !state.cloudReady) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => { void syncWorkoutsToCloud(); }, 700);
+}
 
 const icons = {
   activity: '<path d="M4 12h3l2-7 4 14 2-7h5"/>',
@@ -189,6 +214,7 @@ function photoBackdrop(imgUrl, group, alt = '') {
   return `
     <div class="visual-card-art" style="background:linear-gradient(135deg, ${theme.c1}, ${theme.c2})">
       <img class="media-photo" src="${esc(imgUrl)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+      ${accountCard()}
     </div>
   `;
 }
@@ -237,6 +263,101 @@ function save() {
     profile: state.profile,
     session: state.session
   }));
+  queueCloudSync();
+}
+
+function cloudWorkoutFromRow(row) {
+  const days = (row.workout_days || []).sort((a, b) => a.sort_order - b.sort_order).map(day => {
+    const exercises = (day.workout_exercises || []).sort((a, b) => a.sort_order - b.sort_order).map(item => ({
+      exerciseId: String(item.exercise_id),
+      name: item.exercises?.name || exerciseById(String(item.exercise_id))?.nome || 'Exercício',
+      sets: Number(item.sets) || 3,
+      reps: item.reps || '8-12'
+    }));
+    return { label: day.label, identifier: day.label, title: day.label, exercises };
+  });
+  return { cloudId: row.id, name: row.name, items: days.flatMap(day => day.exercises.map(item => item.exerciseId)), days };
+}
+
+async function readCloudWorkouts() {
+  const { data, error } = await supabaseClient
+    .from('workouts')
+    .select('id,name,created_at,workout_days(id,label,sort_order,workout_exercises(id,exercise_id,sort_order,sets,reps,exercises(id,name,muscle_group,subgroup)))')
+    .order('created_at', { ascending: true });
+  if (error) throw error;
+  return (data || []).map(cloudWorkoutFromRow).filter(workout => workout.days.some(day => day.exercises.length));
+}
+
+async function syncWorkoutToCloud(workout) {
+  const payload = { user_id: state.authUser.id, name: workout.name || 'Minha ficha', source: 'manual' };
+  let query = workout.cloudId
+    ? supabaseClient.from('workouts').upsert({ id: workout.cloudId, ...payload }, { onConflict: 'id' })
+    : supabaseClient.from('workouts').insert(payload);
+  const result = await query.select('id').single();
+  if (result.error) throw result.error;
+  const cloudId = result.data.id;
+  const removed = await supabaseClient.from('workout_days').delete().eq('workout_id', cloudId);
+  if (removed.error) throw removed.error;
+  for (const [dayIndex, day] of allDays(workout).entries()) {
+    const dayResult = await supabaseClient.from('workout_days').insert({
+      workout_id: cloudId,
+      label: day.label || `Treino ${dayIndex + 1}`,
+      sort_order: dayIndex
+    }).select('id').single();
+    if (dayResult.error) throw dayResult.error;
+    const rows = day.exercises.map((exercise, exerciseIndex) => ({
+      workout_day_id: dayResult.data.id,
+      exercise_id: Number(exercise.exerciseId),
+      sort_order: exerciseIndex,
+      sets: Math.max(1, Number(exercise.sets) || 3),
+      reps: String(exercise.reps || '8-12')
+    })).filter(row => Number.isFinite(row.exercise_id));
+    if (rows.length) {
+      const inserted = await supabaseClient.from('workout_exercises').insert(rows);
+      if (inserted.error) throw inserted.error;
+    }
+  }
+  return { ...workout, cloudId };
+}
+
+async function syncWorkoutsToCloud() {
+  if (!supabaseClient || !state.authUser || !state.cloudReady || state.cloudSyncing) return;
+  state.cloudSyncing = true;
+  try {
+    const synced = [];
+    for (const workout of state.workouts) synced.push(await syncWorkoutToCloud(workout));
+    state.workouts = synced;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ workouts: state.workouts, history: state.history, profile: state.profile, session: state.session }));
+  } catch (error) {
+    notify(`Não foi possível sincronizar: ${error.message || 'erro no banco'}`);
+  } finally {
+    state.cloudSyncing = false;
+  }
+}
+
+async function hydrateCloudWorkouts() {
+  if (!supabaseClient || !state.authUser) return;
+  try {
+    const remote = await readCloudWorkouts();
+    if (remote.length) {
+      state.workouts = remote;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ workouts: state.workouts, history: state.history, profile: state.profile, session: state.session }));
+    } else if (state.workouts.length) {
+      await syncWorkoutsToCloud();
+    }
+    state.cloudReady = true;
+    render();
+  } catch (error) {
+    state.authMessage = `Login realizado, mas a sincronização falhou: ${error.message || 'erro no banco'}`;
+    state.cloudReady = true;
+    render();
+  }
+}
+
+function accountCard() {
+  if (!supabaseClient) return `<div class="card"><strong>Conta</strong><p class="muted">A autenticação do site ainda não foi configurada neste deploy.</p></div>`;
+  if (state.authUser) return `<div class="card"><div class="section-head"><h2>Conta conectada</h2><span class="pill">Sincronizada</span></div><p class="muted">${esc(state.authUser.email || '')}</p>${button('Sair da conta', 'auth-logout', 'secondary')}</div>`;
+  return `<div class="card"><div class="section-head"><h2>Conta</h2><span class="pill">Site + app</span></div><p class="muted">Entre para acessar suas fichas nos dois dispositivos.</p>${button('Entrar ou criar conta', 'open-auth', 'primary')}</div>`;
 }
 
 function notify(message) {
@@ -344,7 +465,7 @@ function brandLogo(compact = false) {
 }
 
 function downloadAppCard() {
-  return `<a class="download-app-card" href="./downloads/pulso.apk" download><span class="download-app-icon">${icon('download', 18)}</span><span><strong>Baixar o app Android</strong><small>Instale o PULSO no seu celular</small></span><span class="download-app-arrow">${icon('arrow', 16)}</span></a>`;
+  return `<a class="download-app-card" href="https://github.com/enzosonego10/pulso-fitness/releases/download/v1.0.3/app-release.apk" download><span class="download-app-icon">${icon('download', 18)}</span><span><strong>Baixar o app Android</strong><small>Instale o PULSO no seu celular</small></span><span class="download-app-arrow">${icon('arrow', 16)}</span></a>`;
 }
 
 function shell(content) {
