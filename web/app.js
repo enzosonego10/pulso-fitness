@@ -142,7 +142,10 @@ function imagePathToFile(path) {
   return IMG_CDN + String(path).replace(/\/0\.jpg$/, '.jpg');
 }
 
-function imageForExercise(name, group) {
+function imageForExercise(name, group, explicitImg = null) {
+  if (explicitImg) return explicitImg;
+  const match = state.library.find(item => item.nome === name && item.imagem);
+  if (match?.imagem) return match.imagem;
   const lower = String(name || '').toLowerCase();
   for (const [keyword, path] of EXERCISE_PHOTO_RULES) {
     if (lower.includes(keyword)) return imagePathToFile(path);
@@ -155,7 +158,7 @@ function workoutImage(workout) {
   const firstEx = days[0]?.exercises?.[0];
   if (firstEx) {
     const info = exerciseById(firstEx.exerciseId);
-    return imageForExercise(firstEx.name || info?.nome, info?.grupo_muscular);
+    return imageForExercise(firstEx.name || info?.nome, info?.grupo_muscular, info?.imagem);
   }
   return imagePathToFile(themeForGroup(workoutPrimaryGroup(workout)).img);
 }
@@ -182,9 +185,9 @@ function photoBackdrop(imgUrl, group, alt = '') {
   `;
 }
 
-function exerciseBadge(group, name = '') {
+function exerciseBadge(group, name = '', explicitImg = null) {
   const theme = themeForGroup(group);
-  const imgUrl = imageForExercise(name, group);
+  const imgUrl = imageForExercise(name, group, explicitImg);
   return `
     <span class="exercise-thumb" style="background:linear-gradient(145deg, ${theme.c1}, ${theme.c2}); color:${theme.accent}">
       ${icon(theme.icon, 18)}
@@ -621,7 +624,7 @@ function exercisePickerHtml() {
     const selected = state.selected.includes(exercise.id);
     return `
       <div class="exercise-row">
-        ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
+        ${exerciseBadge(exercise.grupo_muscular, exercise.nome, exercise.imagem)}
         <div class="exercise-main">
           <span class="exercise-name">${esc(exercise.nome)}</span>
           <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}${exercise.subgrupo ? ` · ${esc(exercise.subgrupo)}` : ''}</span>
@@ -1020,7 +1023,7 @@ function exercisesListHtml() {
   const list = filteredExercises();
   return list.slice(0, 220).map((exercise, idx) => `
     <div class="exercise-row ${idx < 12 ? 'stagger-item' : ''}" style="--i:${Math.min(idx, 10)}">
-      ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
+      ${exerciseBadge(exercise.grupo_muscular, exercise.nome, exercise.imagem)}
       <div class="exercise-main">
         <span class="exercise-name">${esc(exercise.nome)}</span>
         <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}${exercise.subgrupo ? ` · ${esc(exercise.subgrupo)}` : ''}</span>
@@ -1066,7 +1069,7 @@ function importModal() {
 function addEditListHtml() {
   return filteredExercises().slice(0, 160).map(exercise => `
     <div class="exercise-row">
-      ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
+      ${exerciseBadge(exercise.grupo_muscular, exercise.nome, exercise.imagem)}
       <div class="exercise-main">
         <span class="exercise-name">${esc(exercise.nome)}</span>
         <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}</span>
@@ -1294,25 +1297,74 @@ function saveEdit() {
   go('workouts');
 }
 
+function normalizeText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function findCatalogExercise(rawName) {
+  const clean = rawName.trim();
+  const withoutParens = clean.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const nClean = normalizeText(clean);
+  const nBase = normalizeText(withoutParens);
+
+  return (
+    state.library.find(item => item.nome.toLowerCase() === clean.toLowerCase()) ||
+    state.library.find(item => normalizeText(item.nome) === nClean) ||
+    (nBase && state.library.find(item => normalizeText(item.nome).includes(nBase) || nBase.includes(normalizeText(item.nome)))) ||
+    (() => {
+      const tokens = nClean.split(' ').filter(t => t.length > 2 && !['com', 'sem', 'para', 'por', 'na', 'no', 'de', 'da', 'do'].includes(t));
+      if (!tokens.length) return null;
+      let best = null;
+      let bestScore = 0;
+      for (const item of state.library) {
+        const iTokens = new Set(normalizeText(item.nome).split(' '));
+        const hits = tokens.filter(t => iTokens.has(t)).length;
+        const score = hits / tokens.length;
+        if (hits >= 2 && score > bestScore && score >= 0.5) {
+          bestScore = score;
+          best = item;
+        }
+      }
+      return best;
+    })()
+  );
+}
+
 function importWorkout() {
   const lines = state.importText.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
   const exercises = [];
   for (const line of lines) {
-    const match = line.match(/(?:^|\s)(\d+)\s*[x×]\s*(\d+(?:\s*[-–]\s*\d+)?)/i);
-    const name = line
+    const match = line.match(/(\d+)\s*[x×]\s*(\d+(?:\s*[-–—]\s*\d+)?)/i);
+    if (!match) continue;
+    const rawName = line
       .replace(/^[-*•\d.\s]+/, '')
-      .replace(/\s*[–—-]?\s*\d+\s*(?:séries?\s*(?:de|x|×)?\s*)?\d+(?:\s*[-–]\s*\d+)?\s*(?:repetições?|reps?)?\s*$/i, '')
+      .replace(/\s*[–—\-:|]?\s*\d+\s*(?:s[eé]ries?\s*(?:de|x|×)?|[x×])\s*\d+(?:\s*[-–—]\s*\d+)?\s*(?:repeti[cç][oõ]es?|reps?)?\s*$/i, '')
+      .replace(/\s*[–—\-:|]\s*$/, '')
       .trim();
-    if (!name || !match) continue;
-    const found =
-      state.library.find(item => item.nome.toLowerCase() === name.toLowerCase()) ||
-      state.library.find(item => item.nome.toLowerCase().includes(name.toLowerCase()) || name.toLowerCase().includes(item.nome.toLowerCase()));
+    if (!rawName) continue;
+    const found = findCatalogExercise(rawName);
+    const sets = Number(match[1]);
+    const reps = match[2].replace(/\s/g, '');
     if (found) {
       exercises.push({
         exerciseId: found.id,
-        name: found.nome,
-        sets: Number(match[1]),
-        reps: match[2].replace(/\s/g, '')
+        name: rawName.includes('(') ? rawName : found.nome,
+        sets,
+        reps
+      });
+    } else {
+      const slug = normalizeText(rawName).replace(/\s+/g, '-') || `ex-${Date.now()}-${exercises.length}`;
+      exercises.push({
+        exerciseId: `custom-${slug}`,
+        name: rawName,
+        sets,
+        reps
       });
     }
   }
@@ -1328,7 +1380,7 @@ function importWorkout() {
   state.importText = '';
   state.modal = null;
   save();
-  notify('Ficha importada.');
+  notify(`Ficha importada com ${exercises.length} exercício(s).`);
   go('workouts');
 }
 
