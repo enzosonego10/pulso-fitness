@@ -339,7 +339,7 @@ function navButton(view, label, iconName) {
 }
 
 function brandLogo(compact = false) {
-  return `<img class="brand-logo ${compact ? 'compact' : ''}" src="./assets/pulso-logo.png" alt="PULSO Fitness" />`;
+  return `<img class="brand-logo ${compact ? 'compact' : ''}" src="./assets/pulso-logo.png?v=2" alt="PULSO Fitness" />`;
 }
 
 function shell(content) {
