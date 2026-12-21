@@ -27,17 +27,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure public Supabase client
-        env:
-          SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
-        run: |
-          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_KEY" ]; then
-            jq -n --arg url "$SUPABASE_URL" --arg key "$SUPABASE_KEY" \
-              '"window.PULSO_SUPABASE_CONFIG = { url: "\($url)", key: "\($key)" };"' > web/supabase-config.js
-          else
-            echo 'window.PULSO_SUPABASE_CONFIG = null;' > web/supabase-config.js
-          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:

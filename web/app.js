@@ -3,12 +3,6 @@ const STORAGE_KEY = 'pulso-web:v1';
 const IMG_CDN = './images/';
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
-const supabaseClient = window.PULSO_SUPABASE_CONFIG && window.supabase?.createClient
-  ? window.supabase.createClient(window.PULSO_SUPABASE_CONFIG.url, window.PULSO_SUPABASE_CONFIG.key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    })
-  : null;
-
 const state = {
   view: 'home',
   query: '',
@@ -33,28 +27,8 @@ const state = {
   importText: '',
   importName: 'Ficha importada',
   modal: null,
-  authUser: null,
-  authEmail: '',
-  authPassword: '',
-  authMode: 'login',
-  authMessage: '',
-  authLoading: false,
-  cloudReady: false,
-  cloudSyncing: false,
   toastTimer: null
 };
-
-let cloudSyncTimer = null;
-
-function cloudConfigured() {
-  return Boolean(supabaseClient);
-}
-
-function queueCloudSync() {
-  if (!supabaseClient || !state.authUser || !state.cloudReady) return;
-  clearTimeout(cloudSyncTimer);
-  cloudSyncTimer = setTimeout(() => { void syncWorkoutsToCloud(); }, 700);
-}
 
 const icons = {
   activity: '<path d="M4 12h3l2-7 4 14 2-7h5"/>',
@@ -262,129 +236,6 @@ function save() {
     profile: state.profile,
     session: state.session
   }));
-  queueCloudSync();
-}
-
-function cloudWorkoutFromRow(row) {
-  const days = (row.workout_days || []).sort((a, b) => a.sort_order - b.sort_order).map(day => {
-    const exercises = (day.workout_exercises || []).sort((a, b) => a.sort_order - b.sort_order).map(item => ({
-      exerciseId: String(item.exercise_id),
-      name: item.exercises?.name || exerciseById(String(item.exercise_id))?.nome || 'Exercício',
-      sets: Number(item.sets) || 3,
-      reps: item.reps || '8-12'
-    }));
-    return { label: day.label, identifier: day.label, title: day.label, exercises };
-  });
-  return { cloudId: row.id, name: row.name, items: days.flatMap(day => day.exercises.map(item => item.exerciseId)), days };
-}
-
-async function readCloudWorkouts() {
-  const { data, error } = await supabaseClient
-    .from('workouts')
-    .select('id,name,created_at,workout_days(id,label,sort_order,workout_exercises(id,exercise_id,sort_order,sets,reps,exercises(id,name,muscle_group,subgroup)))')
-    .order('created_at', { ascending: true });
-  if (error) throw error;
-  return (data || []).map(cloudWorkoutFromRow).filter(workout => workout.days.some(day => day.exercises.length));
-}
-
-async function syncWorkoutToCloud(workout) {
-  const payload = { user_id: state.authUser.id, name: workout.name || 'Minha ficha', source: 'manual' };
-  let query = workout.cloudId
-    ? supabaseClient.from('workouts').upsert({ id: workout.cloudId, ...payload }, { onConflict: 'id' })
-    : supabaseClient.from('workouts').insert(payload);
-  const result = await query.select('id').single();
-  if (result.error) throw result.error;
-  const cloudId = result.data.id;
-  const removed = await supabaseClient.from('workout_days').delete().eq('workout_id', cloudId);
-  if (removed.error) throw removed.error;
-  for (const [dayIndex, day] of allDays(workout).entries()) {
-    const dayResult = await supabaseClient.from('workout_days').insert({
-      workout_id: cloudId,
-      label: day.label || `Treino ${dayIndex + 1}`,
-      sort_order: dayIndex
-    }).select('id').single();
-    if (dayResult.error) throw dayResult.error;
-    const rows = day.exercises.map((exercise, exerciseIndex) => ({
-      workout_day_id: dayResult.data.id,
-      exercise_id: Number(exercise.exerciseId),
-      sort_order: exerciseIndex,
-      sets: Math.max(1, Number(exercise.sets) || 3),
-      reps: String(exercise.reps || '8-12')
-    })).filter(row => Number.isFinite(row.exercise_id));
-    if (rows.length) {
-      const inserted = await supabaseClient.from('workout_exercises').insert(rows);
-      if (inserted.error) throw inserted.error;
-    }
-  }
-  return { ...workout, cloudId };
-}
-
-async function syncWorkoutsToCloud() {
-  if (!supabaseClient || !state.authUser || !state.cloudReady || state.cloudSyncing) return;
-  state.cloudSyncing = true;
-  try {
-    const snapshot = { workouts: state.workouts, history: state.history, profile: state.profile, session: state.session };
-    const { error } = await supabaseClient.from('user_app_state').upsert({
-      user_id: state.authUser.id,
-      state: snapshot,
-      updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id' });
-    if (error) throw error;
-  } catch (error) {
-    notify('Não foi possível sincronizar seus dados agora.');
-  } finally {
-    state.cloudSyncing = false;
-  }
-}
-
-async function hydrateCloudWorkouts() {
-  if (!supabaseClient || !state.authUser) return;
-  try {
-    const { data, error } = await supabaseClient.from('user_app_state').select('state').eq('user_id', state.authUser.id).maybeSingle();
-    if (error) throw error;
-    const remote = data?.state && typeof data.state === 'object' ? data.state : null;
-    if (remote && (Array.isArray(remote.workouts) || Array.isArray(remote.history))) {
-      state.workouts = Array.isArray(remote.workouts) ? remote.workouts : [];
-      state.history = Array.isArray(remote.history) ? remote.history : [];
-      state.profile = remote.profile || state.profile;
-      state.session = remote.session || null;
-    }
-    state.cloudReady = true;
-    if (!remote) await syncWorkoutsToCloud();
-    render();
-  } catch (error) {
-    state.authMessage = 'Login realizado, mas a sincronização ainda não está disponível. Execute a migração do Supabase.';
-    state.cloudReady = true;
-    render();
-  }
-}
-
-function accountCard() {
-  if (!supabaseClient) return `<div class="card"><strong>Conta</strong><p class="muted">A autenticação do site ainda não foi configurada neste deploy.</p></div>`;
-  if (state.authUser) return `<div class="card"><div class="section-head"><h2>Conta conectada</h2><span class="pill">Sincronizada</span></div><p class="muted">${esc(state.authUser.email || '')}</p>${button('Sair da conta', 'auth-logout', 'secondary')}</div>`;
-  return `<div class="card"><div class="section-head"><h2>Conta</h2><span class="pill">Site + app</span></div><p class="muted">Entre para acessar suas fichas nos dois dispositivos.</p>${button('Entrar ou criar conta', 'open-auth', 'primary')}</div>`;
-}
-
-function authModal() {
-  const signup = state.authMode === 'signup';
-  return `
-    <div class="modal-backdrop" data-action="auth-close">
-      <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-        <div class="modal-head">
-          <div><h2 id="auth-title">${signup ? 'Criar conta' : 'Entrar no PULSO'}</h2><p>Suas fichas e seu histórico ficam sincronizados no site e no app.</p></div>
-          <button type="button" class="icon-button" data-action="auth-close" aria-label="Fechar">${icon('close', 18)}</button>
-        </div>
-        <label class="field-wrap"><span class="label">E-mail</span><input class="field" type="email" data-input="auth-email" value="${esc(state.authEmail)}" autocomplete="email" /></label>
-        <label class="field-wrap"><span class="label">Senha</span><input class="field" type="password" data-input="auth-password" value="${esc(state.authPassword)}" autocomplete="${signup ? 'new-password' : 'current-password'}" /></label>
-        ${state.authMessage ? `<p class="auth-message" role="alert">${esc(state.authMessage)}</p>` : ''}
-        <div class="stack-sm">
-          ${button(state.authLoading ? 'Aguarde…' : signup ? 'Criar conta' : 'Entrar', 'auth-submit', 'primary', state.authLoading, 'full')}
-          ${button('Continuar com Google', 'auth-google', 'secondary', state.authLoading, 'full')}
-        </div>
-        <button type="button" class="text-link auth-switch" data-action="auth-switch">${signup ? 'Já tenho uma conta' : 'Criar uma conta'}</button>
-      </div>
-    </div>
-  `;
 }
 
 function notify(message) {
@@ -1142,7 +993,6 @@ function profileView() {
   return `
     ${topbar('Perfil', 'Seu ritmo e histórico de treinos')}
     <div class="stack-lg">
-      ${accountCard()}
       <div class="card stagger-item" style="--i:0">
         <div class="profile-header">
           <div class="avatar-circle" aria-hidden="true">${esc(initials)}</div>
@@ -1298,7 +1148,6 @@ function render() {
     exercisesView();
 
   app.innerHTML = shell(content) + (
-    state.modal === 'auth' ? authModal() :
     state.modal === 'import' ? importModal() :
     state.modal === 'add-edit' ? addEditModal() : ''
   );
@@ -1331,8 +1180,6 @@ function setInputValue(action, value) {
   else if (action === 'profile-name') state.profile.name = value;
   else if (action === 'import-name') state.importName = value;
   else if (action === 'import-text') state.importText = value;
-  else if (action === 'auth-email') state.authEmail = value;
-  else if (action === 'auth-password') state.authPassword = value;
   else if (action.startsWith('manual:')) {
     const [, id, field] = action.split(':');
     state.manualConfig[id] = {
@@ -1718,77 +1565,6 @@ function bindEvents() {
   if (state.session && state.view === 'train') startTimer();
 }
 
-async function submitAuth() {
-  if (!supabaseClient) {
-    state.authMessage = 'O login ainda não foi configurado neste deploy.';
-    render();
-    return;
-  }
-  const email = state.authEmail.trim();
-  if (!email || state.authPassword.length < 8) {
-    state.authMessage = 'Informe um e-mail válido e uma senha com pelo menos 8 caracteres.';
-    render();
-    return;
-  }
-  state.authLoading = true;
-  state.authMessage = '';
-  render();
-  try {
-    const result = state.authMode === 'signup'
-      ? await supabaseClient.auth.signUp({ email, password: state.authPassword })
-      : await supabaseClient.auth.signInWithPassword({ email, password: state.authPassword });
-    if (result.error) throw result.error;
-    if (result.data.session) {
-      state.modal = null;
-      state.authPassword = '';
-      await hydrateCloudWorkouts();
-    } else {
-      state.authMessage = 'Conta criada. Se a confirmação de e-mail estiver ativa no Supabase, confirme o endereço antes de entrar.';
-    }
-  } catch (_) {
-    state.authMessage = 'Não foi possível autenticar com esses dados.';
-  } finally {
-    state.authLoading = false;
-    render();
-  }
-}
-
-async function signInWithGoogle() {
-  if (!supabaseClient) {
-    state.authMessage = 'O login ainda não foi configurado neste deploy.';
-    render();
-    return;
-  }
-  state.authLoading = true;
-  state.authMessage = '';
-  render();
-  const { error } = await supabaseClient.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: `${window.location.origin}${window.location.pathname}` }
-  });
-  if (error) {
-    state.authLoading = false;
-    state.authMessage = 'Não foi possível iniciar o login com Google.';
-    render();
-  }
-}
-
-function initAuth() {
-  if (!supabaseClient) return;
-  supabaseClient.auth.getSession().then(({ data }) => {
-    const user = data.session?.user || null;
-    state.authUser = user;
-    if (user) void hydrateCloudWorkouts();
-    else render();
-  }).catch(() => render());
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    state.authUser = session?.user || null;
-    state.cloudReady = false;
-    if (state.authUser) void hydrateCloudWorkouts();
-    else render();
-  });
-}
-
 function startTimer() {
   clearInterval(window.pulsoTimer);
   window.pulsoTimer = setInterval(() => {
@@ -1833,12 +1609,6 @@ function handleAction(action) {
   if (action === 'save-manual') return saveManual();
   if (action === 'clear-manual') { state.selected = []; state.manualConfig = {}; render(); return; }
   if (action === 'open-import') { state.modal = 'import'; render(); return; }
-  if (action === 'open-auth') { state.modal = 'auth'; state.authMessage = ''; render(); return; }
-  if (action === 'auth-close') { state.modal = null; render(); return; }
-  if (action === 'auth-switch') { state.authMode = state.authMode === 'login' ? 'signup' : 'login'; state.authMessage = ''; render(); return; }
-  if (action === 'auth-submit') { void submitAuth(); return; }
-  if (action === 'auth-google') { void signInWithGoogle(); return; }
-  if (action === 'auth-logout') { void supabaseClient?.auth.signOut(); state.authUser = null; state.cloudReady = false; render(); return; }
   if (action === 'import-workout') return importWorkout();
   if (action === 'close-modal') { state.modal = null; render(); return; }
   if (action === 'add-to-edit') { state.modal = 'add-edit'; render(); return; }
@@ -1947,4 +1717,3 @@ document.addEventListener('keydown', event => {
 
 restore();
 loadLibrary().then(() => render());
-initAuth();

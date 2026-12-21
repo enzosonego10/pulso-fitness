@@ -35,11 +35,11 @@ const generalTitle = (value) => {
     || /^(?:objetivo|nivel|plano)\s*:/i.test(value);
 };
 
-const prescriptionPattern = /(?:\d+\s*(?:x|×)\s*(?:AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(?:segundos?|s|metros?|m))?|\d+\s+s[eé]ries?(?:\s+de)?\s+(?:AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(?:segundos?|s|metros?|m))?)/i;
+const prescriptionPattern = /(?:\d+(?:\s*(?:-|a)\s*\d+)?\s*(?:x|×)\s*(?:AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(?:segundos?|s|metros?|m))?|\d+(?:\s*(?:-|a)\s*\d+)?\s+s[eé]ries?(?:\s+de)?\s+(?:AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(?:segundos?|s|metros?|m))?)/i;
 
 const parsePrescription = (value) => {
   const cleaned = value.replace(/[×–—]/g, (character) => character === '×' ? 'x' : '-');
-  const match = cleaned.match(/(\d+)\s*(?:x|s[eé]ries?)(?:\s+de)?\s*(AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(segundos?|s|metros?|m))?/i);
+  const match = cleaned.match(/(\d+)(?:\s*(?:-|a)\s*\d+)?\s*(?:x|s[eé]ries?)(?:\s+de)?\s*(AMRAP|até\s+a\s+falha|falha|\d+(?:\s*(?:-|a)\s*\d+)*)(?:\s*(segundos?|s|metros?|m))?/i);
   if (!match) return { sets: null, reps: null, durationSeconds: null, distanceMeters: null, method: null };
   const valueText = match[2].replace(/\s+/g, ' ').replace(/\s+a\s+/g, '-').trim();
   const unit = (match[3] || '').toLowerCase();
@@ -64,7 +64,7 @@ const parseExerciseSegment = (value) => {
 };
 
 const parseExercises = (value) => value
-  .split(/\s*,\s*(?=(?:\d+\s*[.)-]\s*)?[^,]+\s+(?:\d+\s*(?:x|×|s[eé]ries?)))/i)
+  .split(/\s*(?:,|•)\s*/)
   .map(parseExerciseSegment)
   .filter(Boolean);
 
@@ -85,12 +85,18 @@ const detectMarker = (rawValue) => {
   const weekday = weekdayMatch(value);
   if (weekday) {
     const rest = value.replace(new RegExp(`^${weekday.key}(?:-feira)?`, 'i'), '').replace(/^\s*[-–—:]\s*/, '').trim();
-    const workout = rest.match(/^(?:treino|ficha)\s*([A-F]|\d+)\b(?:\s*[-–—:]\s*(.*))?$/i);
+    const workout = rest.match(/^(?:treino|ficha)\s*([A-G]|\d+)\b(?:\s*[-–—:]\s*(.*))?$/i);
     if (workout) return { identifier: workout[1].toUpperCase(), weekday: weekday.label, title: cleanTitle(workout[2] || ''), remainder: '' };
     return { identifier: weekday.label, weekday: weekday.label, title: cleanTitle(rest), remainder: '' };
   }
 
-  let match = value.match(/^(?:treino|ficha|dia|sess[aã]o|day)\s*([A-F]|\d+)\b(?:\s*[-–—:)]\s*(.*))?$/i);
+  let match = value.match(/^(?:treino|ficha)\s*([A-G]|\d+)\s*(?:\(([^)]+)\))?\s*(?:[-–—:]\s*)?(.*)$/i);
+  if (match && (match[2] || match[3])) {
+    const weekdayInfo = match[2] ? weekdayMatch(match[2]) : null;
+    return { identifier: match[1].toUpperCase(), weekday: weekdayInfo?.label || cleanTitle(match[2] || ''), title: '', remainder: match[3] || '' };
+  }
+
+  match = value.match(/^(?:treino|ficha|dia|sess[aã]o|day)\s*([A-G]|\d+)\b(?:\s*[-–—:)]\s*(.*))?$/i);
   if (match) {
     const trailing = match[2] || '';
     const hasPrescription = parseExercises(trailing).length > 0;
@@ -100,10 +106,10 @@ const detectMarker = (rawValue) => {
   match = value.match(/^treino\s+de\s+(.+)$/i);
   if (match && !generalTitle(value)) return { identifier: cleanTitle(match[1]), weekday: null, title: cleanTitle(match[1]), remainder: '' };
 
-  match = value.match(/^(full\s*body|upper|lower|push|pull|legs)(?:\s*([A-F]|\d+))?(?:\s*[-–—:)]\s*(.*))?$/i);
+  match = value.match(/^(full\s*body|upper|lower|push|pull|legs)(?:\s*([A-G]|\d+))?(?:\s*[-–—:)]\s*(.*))?$/i);
   if (match) return { identifier: match[2] ? match[2].toUpperCase() : cleanTitle(match[1]), weekday: null, title: cleanTitle(match[3] || (match[2] ? match[1] : '')), remainder: '' };
 
-  match = value.match(/^([A-F]|\d+)\s*[:.)-]\s*(.+)$/i);
+  match = value.match(/^([A-G]|\d+)\s*[:.)-]\s*(.+)$/i);
   if (match && !parseExercises(value).length) return { identifier: match[1].toUpperCase(), weekday: null, title: cleanTitle(match[2]), remainder: '' };
 
   return null;
@@ -115,6 +121,19 @@ const looksLikeTitle = (value) => !parseExercises(value).length
 
 const parseWorkoutText = (input) => {
   const text = String(input || '').replace(/\r\n?/g, '\n');
+  if (/^\s*\{/.test(text)) {
+    try {
+      const data = JSON.parse(text);
+      const days = Object.entries(data).map(([key, entries], index) => ({
+        label: key, identifier: key.match(/[A-G]|\d+/i)?.[0]?.toUpperCase() || String.fromCharCode(65 + index), weekday: null, title: key, exercises: (Array.isArray(entries) ? entries : []).map(entry => ({
+          name: entry.exercicio || entry.exercise || entry.nome || '',
+          sets: Number(entry.series || entry.sets) || null,
+          reps: entry.reps || entry.repeticoes || null
+        })).filter(item => item.name && item.sets && item.reps)
+      })).filter(day => day.exercises.length);
+      if (days.length) return { days, markerCount: days.length, exerciseCount: days.reduce((sum, day) => sum + day.exercises.length, 0), warnings: [] };
+    } catch (_) { /* continua como texto */ }
+  }
   const lines = text.split('\n');
   const days = [];
   let current = null;
@@ -122,6 +141,36 @@ const parseWorkoutText = (input) => {
   for (const rawLine of lines) {
     const line = cleanLine(rawLine);
     if (!line) continue;
+    if (line.includes('|')) {
+      const columns = line.split('|').map(part => part.trim()).filter(Boolean);
+      if (columns.length >= 4 && !/^[-:]+$/.test(columns[0])) {
+        const marker = columns[0].match(/^[A-G0-9]$/i) ? columns[0].toUpperCase() : (current?.identifier || 'A');
+        if (!current || current.identifier !== marker) {
+          current = { label: marker, identifier: marker, weekday: null, title: '', exercises: [] };
+          days.push(current);
+          markerCount += 1;
+        }
+        const sets = Number(String(columns[columns.length - 2]).replace(/[^0-9]/g, ''));
+        const reps = columns[columns.length - 1];
+        const name = columns.length >= 6 ? columns[2] : columns[1] || columns[0];
+        if (name && sets && reps && !/^(exerc[ií]cio|nome)$/i.test(name)) current.exercises.push({ name, sets, reps });
+        continue;
+      }
+    }
+    if (line.includes(';')) {
+      const columns = line.split(';').map(part => part.trim());
+      if (columns.length >= 5 && /^[A-G0-9]$/i.test(columns[0])) {
+        const marker = columns[0].toUpperCase();
+        current = { label: marker, identifier: marker, weekday: columns[1] || null, title: '', exercises: [] };
+        days.push(current);
+        markerCount += 1;
+        const sets = Number(columns[columns.length - 2]);
+        const reps = columns[columns.length - 1];
+        const name = columns[2] ? `${columns[2]}${columns[3] && columns[3] !== '-' ? ` (${columns[3]})` : ''}` : '';
+        if (name && sets && reps) current.exercises.push({ name, sets, reps });
+        continue;
+      }
+    }
     const marker = detectMarker(line);
     if (marker) {
       markerCount += 1;
@@ -136,7 +185,8 @@ const parseWorkoutText = (input) => {
       if (marker.remainder) current.exercises.push(...parseExercises(marker.remainder));
       continue;
     }
-    const exercises = parseExercises(line);
+    const exerciseSource = line.includes('•') ? line.split(/\s+•\s+/).join('\n') : line;
+    const exercises = parseExercises(exerciseSource);
     if (exercises.length) {
       if (!current) {
         current = { label: 'A', identifier: 'A', weekday: null, title: '', exercises: [] };
