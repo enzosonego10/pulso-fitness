@@ -783,8 +783,8 @@ function chooseView() {
 
       <div class="toggle-line">
         <div>
-          <strong>Registrar séries e repetições</strong>
-          <span>Obrigatório para concluir o treino. A carga é opcional.</span>
+          <strong>Registrar séries</strong>
+          <span>Marque todas as séries. Carga e repetições são opcionais.</span>
         </div>
         <button type="button" class="toggle ${state.tracking ? 'on' : ''}" data-action="toggle-tracking" aria-label="Alternar registro de séries" aria-pressed="${state.tracking}"></button>
       </div>
@@ -847,7 +847,7 @@ function trainView() {
       </div>
       <div class="set-grid">
         <input class="field tabular" data-input="session:${activeIndex}:${index}:weight" value="${esc(set.weight)}" placeholder="Carga (kg) opcional" inputmode="decimal" aria-label="Carga opcional da série ${set.setNumber}" />
-        <input class="field tabular" data-input="session:${activeIndex}:${index}:reps" value="${esc(set.reps)}" placeholder="Reps obrigatórias" inputmode="numeric" aria-label="Repetições obrigatórias da série ${set.setNumber}" />
+        <input class="field tabular" data-input="session:${activeIndex}:${index}:reps" value="${esc(set.reps)}" placeholder="Reps (opcional)" inputmode="numeric" aria-label="Repetições opcionais da série ${set.setNumber}" />
         <button type="button" class="check-button" data-action="toggle-set:${activeIndex}:${index}" aria-label="${set.done ? 'Desmarcar' : 'Concluir'} série ${set.setNumber}">
           ${icon('check', 19)}
         </button>
@@ -1660,10 +1660,6 @@ function handleAction(action) {
   if (action.startsWith('toggle-set:')) {
     const [, exercise, set] = action.split(':');
     const current = state.session.exercises[Number(exercise)].sets[Number(set)];
-    if (!current.done && !String(current.reps || '').trim()) {
-      notify('Informe as repetições antes de concluir a série.');
-      return;
-    }
     current.done = !current.done;
     save();
     render();
