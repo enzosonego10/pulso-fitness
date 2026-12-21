@@ -464,10 +464,6 @@ function brandLogo(compact = false) {
   return `<img class="brand-logo ${compact ? 'compact' : ''}" src="./assets/pulso-logo.png?v=2" alt="PULSO Fitness" />`;
 }
 
-function downloadAppCard() {
-  return `<a class="download-app-card" href="https://github.com/enzosonego10/pulso-fitness/releases/download/v1.0.3/app-release.apk" download><span class="download-app-icon">${icon('download', 18)}</span><span><strong>Baixar o app Android</strong><small>Instale o PULSO no seu celular</small></span><span class="download-app-arrow">${icon('arrow', 16)}</span></a>`;
-}
-
 function shell(content) {
   return `
     <aside class="sidebar">
@@ -656,7 +652,6 @@ function homeView() {
   return `
     ${topbar(greeting, 'Pronto para treinar hoje?', topActions, true)}
     <div class="stack-lg">
-      ${downloadAppCard()}
       ${activeSessionBanner()}
 
       <section>
