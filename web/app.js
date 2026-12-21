@@ -214,7 +214,6 @@ function photoBackdrop(imgUrl, group, alt = '') {
   return `
     <div class="visual-card-art" style="background:linear-gradient(135deg, ${theme.c1}, ${theme.c2})">
       <img class="media-photo" src="${esc(imgUrl)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
-      ${accountCard()}
     </div>
   `;
 }
@@ -324,12 +323,15 @@ async function syncWorkoutsToCloud() {
   if (!supabaseClient || !state.authUser || !state.cloudReady || state.cloudSyncing) return;
   state.cloudSyncing = true;
   try {
-    const synced = [];
-    for (const workout of state.workouts) synced.push(await syncWorkoutToCloud(workout));
-    state.workouts = synced;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ workouts: state.workouts, history: state.history, profile: state.profile, session: state.session }));
+    const snapshot = { workouts: state.workouts, history: state.history, profile: state.profile, session: state.session };
+    const { error } = await supabaseClient.from('user_app_state').upsert({
+      user_id: state.authUser.id,
+      state: snapshot,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (error) throw error;
   } catch (error) {
-    notify(`Não foi possível sincronizar: ${error.message || 'erro no banco'}`);
+    notify('Não foi possível sincronizar seus dados agora.');
   } finally {
     state.cloudSyncing = false;
   }
@@ -338,17 +340,20 @@ async function syncWorkoutsToCloud() {
 async function hydrateCloudWorkouts() {
   if (!supabaseClient || !state.authUser) return;
   try {
-    const remote = await readCloudWorkouts();
-    if (remote.length) {
-      state.workouts = remote;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ workouts: state.workouts, history: state.history, profile: state.profile, session: state.session }));
-    } else if (state.workouts.length) {
-      await syncWorkoutsToCloud();
+    const { data, error } = await supabaseClient.from('user_app_state').select('state').eq('user_id', state.authUser.id).maybeSingle();
+    if (error) throw error;
+    const remote = data?.state && typeof data.state === 'object' ? data.state : null;
+    if (remote && (Array.isArray(remote.workouts) || Array.isArray(remote.history))) {
+      state.workouts = Array.isArray(remote.workouts) ? remote.workouts : [];
+      state.history = Array.isArray(remote.history) ? remote.history : [];
+      state.profile = remote.profile || state.profile;
+      state.session = remote.session || null;
     }
     state.cloudReady = true;
+    if (!remote) await syncWorkoutsToCloud();
     render();
   } catch (error) {
-    state.authMessage = `Login realizado, mas a sincronização falhou: ${error.message || 'erro no banco'}`;
+    state.authMessage = 'Login realizado, mas a sincronização ainda não está disponível. Execute a migração do Supabase.';
     state.cloudReady = true;
     render();
   }
@@ -358,6 +363,28 @@ function accountCard() {
   if (!supabaseClient) return `<div class="card"><strong>Conta</strong><p class="muted">A autenticação do site ainda não foi configurada neste deploy.</p></div>`;
   if (state.authUser) return `<div class="card"><div class="section-head"><h2>Conta conectada</h2><span class="pill">Sincronizada</span></div><p class="muted">${esc(state.authUser.email || '')}</p>${button('Sair da conta', 'auth-logout', 'secondary')}</div>`;
   return `<div class="card"><div class="section-head"><h2>Conta</h2><span class="pill">Site + app</span></div><p class="muted">Entre para acessar suas fichas nos dois dispositivos.</p>${button('Entrar ou criar conta', 'open-auth', 'primary')}</div>`;
+}
+
+function authModal() {
+  const signup = state.authMode === 'signup';
+  return `
+    <div class="modal-backdrop" data-action="auth-close">
+      <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="modal-head">
+          <div><h2 id="auth-title">${signup ? 'Criar conta' : 'Entrar no PULSO'}</h2><p>Suas fichas e seu histórico ficam sincronizados no site e no app.</p></div>
+          <button type="button" class="icon-button" data-action="auth-close" aria-label="Fechar">${icon('close', 18)}</button>
+        </div>
+        <label class="field-wrap"><span class="label">E-mail</span><input class="field" type="email" data-input="auth-email" value="${esc(state.authEmail)}" autocomplete="email" /></label>
+        <label class="field-wrap"><span class="label">Senha</span><input class="field" type="password" data-input="auth-password" value="${esc(state.authPassword)}" autocomplete="${signup ? 'new-password' : 'current-password'}" /></label>
+        ${state.authMessage ? `<p class="auth-message" role="alert">${esc(state.authMessage)}</p>` : ''}
+        <div class="stack-sm">
+          ${button(state.authLoading ? 'Aguarde…' : signup ? 'Criar conta' : 'Entrar', 'auth-submit', 'primary', state.authLoading, 'full')}
+          ${button('Continuar com Google', 'auth-google', 'secondary', state.authLoading, 'full')}
+        </div>
+        <button type="button" class="text-link auth-switch" data-action="auth-switch">${signup ? 'Já tenho uma conta' : 'Criar uma conta'}</button>
+      </div>
+    </div>
+  `;
 }
 
 function notify(message) {
@@ -1115,6 +1142,7 @@ function profileView() {
   return `
     ${topbar('Perfil', 'Seu ritmo e histórico de treinos')}
     <div class="stack-lg">
+      ${accountCard()}
       <div class="card stagger-item" style="--i:0">
         <div class="profile-header">
           <div class="avatar-circle" aria-hidden="true">${esc(initials)}</div>
@@ -1270,6 +1298,7 @@ function render() {
     exercisesView();
 
   app.innerHTML = shell(content) + (
+    state.modal === 'auth' ? authModal() :
     state.modal === 'import' ? importModal() :
     state.modal === 'add-edit' ? addEditModal() : ''
   );
@@ -1302,6 +1331,8 @@ function setInputValue(action, value) {
   else if (action === 'profile-name') state.profile.name = value;
   else if (action === 'import-name') state.importName = value;
   else if (action === 'import-text') state.importText = value;
+  else if (action === 'auth-email') state.authEmail = value;
+  else if (action === 'auth-password') state.authPassword = value;
   else if (action.startsWith('manual:')) {
     const [, id, field] = action.split(':');
     state.manualConfig[id] = {
@@ -1687,6 +1718,77 @@ function bindEvents() {
   if (state.session && state.view === 'train') startTimer();
 }
 
+async function submitAuth() {
+  if (!supabaseClient) {
+    state.authMessage = 'O login ainda não foi configurado neste deploy.';
+    render();
+    return;
+  }
+  const email = state.authEmail.trim();
+  if (!email || state.authPassword.length < 8) {
+    state.authMessage = 'Informe um e-mail válido e uma senha com pelo menos 8 caracteres.';
+    render();
+    return;
+  }
+  state.authLoading = true;
+  state.authMessage = '';
+  render();
+  try {
+    const result = state.authMode === 'signup'
+      ? await supabaseClient.auth.signUp({ email, password: state.authPassword })
+      : await supabaseClient.auth.signInWithPassword({ email, password: state.authPassword });
+    if (result.error) throw result.error;
+    if (result.data.session) {
+      state.modal = null;
+      state.authPassword = '';
+      await hydrateCloudWorkouts();
+    } else {
+      state.authMessage = 'Conta criada. Se a confirmação de e-mail estiver ativa no Supabase, confirme o endereço antes de entrar.';
+    }
+  } catch (_) {
+    state.authMessage = 'Não foi possível autenticar com esses dados.';
+  } finally {
+    state.authLoading = false;
+    render();
+  }
+}
+
+async function signInWithGoogle() {
+  if (!supabaseClient) {
+    state.authMessage = 'O login ainda não foi configurado neste deploy.';
+    render();
+    return;
+  }
+  state.authLoading = true;
+  state.authMessage = '';
+  render();
+  const { error } = await supabaseClient.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${window.location.origin}${window.location.pathname}` }
+  });
+  if (error) {
+    state.authLoading = false;
+    state.authMessage = 'Não foi possível iniciar o login com Google.';
+    render();
+  }
+}
+
+function initAuth() {
+  if (!supabaseClient) return;
+  supabaseClient.auth.getSession().then(({ data }) => {
+    const user = data.session?.user || null;
+    state.authUser = user;
+    if (user) void hydrateCloudWorkouts();
+    else render();
+  }).catch(() => render());
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    state.authUser = session?.user || null;
+    state.cloudReady = false;
+    if (state.authUser) void hydrateCloudWorkouts();
+    else render();
+  });
+}
+
 function startTimer() {
   clearInterval(window.pulsoTimer);
   window.pulsoTimer = setInterval(() => {
@@ -1731,6 +1833,12 @@ function handleAction(action) {
   if (action === 'save-manual') return saveManual();
   if (action === 'clear-manual') { state.selected = []; state.manualConfig = {}; render(); return; }
   if (action === 'open-import') { state.modal = 'import'; render(); return; }
+  if (action === 'open-auth') { state.modal = 'auth'; state.authMessage = ''; render(); return; }
+  if (action === 'auth-close') { state.modal = null; render(); return; }
+  if (action === 'auth-switch') { state.authMode = state.authMode === 'login' ? 'signup' : 'login'; state.authMessage = ''; render(); return; }
+  if (action === 'auth-submit') { void submitAuth(); return; }
+  if (action === 'auth-google') { void signInWithGoogle(); return; }
+  if (action === 'auth-logout') { void supabaseClient?.auth.signOut(); state.authUser = null; state.cloudReady = false; render(); return; }
   if (action === 'import-workout') return importWorkout();
   if (action === 'close-modal') { state.modal = null; render(); return; }
   if (action === 'add-to-edit') { state.modal = 'add-edit'; render(); return; }
@@ -1839,3 +1947,4 @@ document.addEventListener('keydown', event => {
 
 restore();
 loadLibrary().then(() => render());
+initAuth();

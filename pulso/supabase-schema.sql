@@ -114,6 +114,14 @@ create table public.notification_preferences (
   updated_at timestamptz not null default now()
 );
 
+-- Estado compartilhado entre o app Android e o site. O JSON contém apenas
+-- fichas, histórico, perfil e treino em andamento do próprio usuário.
+create table public.user_app_state (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  state jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
 create or replace function public.finish_workout_session(session_id uuid)
 returns public.workout_sessions
 language plpgsql security invoker set search_path = ''
@@ -145,6 +153,7 @@ alter table public.session_exercises enable row level security;
 alter table public.session_sets enable row level security;
 alter table public.user_streaks enable row level security;
 alter table public.notification_preferences enable row level security;
+alter table public.user_app_state enable row level security;
 
 create policy "profiles own rows" on public.profiles for all using (id=auth.uid()) with check (id=auth.uid());
 create policy "exercise catalog readable" on public.exercises for select to authenticated using (created_by is null or created_by=auth.uid());
@@ -159,3 +168,4 @@ create policy "session exercises owned through session" on public.session_exerci
 create policy "sets owned through session exercise" on public.session_sets for all using (exists(select 1 from public.session_exercises e join public.workout_sessions s on s.id=e.session_id where e.id=session_exercise_id and s.user_id=auth.uid())) with check (exists(select 1 from public.session_exercises e join public.workout_sessions s on s.id=e.session_id where e.id=session_exercise_id and s.user_id=auth.uid()));
 create policy "streak own row" on public.user_streaks for all using (user_id=auth.uid()) with check (user_id=auth.uid());
 create policy "notification prefs own row" on public.notification_preferences for all using (user_id=auth.uid()) with check (user_id=auth.uid());
+create policy "app state own row" on public.user_app_state for all using (user_id=auth.uid()) with check (user_id=auth.uid());
