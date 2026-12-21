@@ -11,7 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
     defaults:
       run:
         working-directory: pulso
@@ -35,3 +35,11 @@ jobs:
           name: pulso-android-apk
           path: pulso/android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.4
+          name: PULSO v1.0.4
+          body: APK atualizado sem login e com importação de fichas via prompt.
+          files: pulso/android/app/build/outputs/apk/release/app-release.apk
+          make_latest: true
