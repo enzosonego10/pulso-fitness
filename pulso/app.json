@@ -22,9 +22,6 @@
     "userInterfaceStyle": "dark",
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "plugins": [
-      "expo-web-browser"
-    ]
+    }
   }
 }
