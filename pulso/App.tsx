@@ -1,11 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, TextInput, Pressable, ScrollView, StatusBar, Alert, Animated, PanResponder, useWindowDimensions, BackHandler, ToastAndroid, Platform, Easing } from 'react-native';
+import { View, Text, TextInput, Pressable, ScrollView, StatusBar, Alert, Animated, PanResponder, useWindowDimensions, BackHandler, ToastAndroid, Platform, Easing, Image } from 'react-native';
 import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as WebBrowser from 'expo-web-browser';
+import * as Linking from 'expo-linking';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Activity, Dumbbell, House, ListChecks, UserRound, Plus, Check, ArrowLeft, Sparkles, FileText, Flame, CalendarDays, Pencil, Trash2 } from 'lucide-react-native';
+import { Dumbbell, House, ListChecks, UserRound, Plus, Check, ArrowLeft, Sparkles, FileText, Flame, CalendarDays, Pencil, Trash2 } from 'lucide-react-native';
 import exercises from './assets/exercicios.json';
 import { supabase } from './lib/supabase';
 import { parseWorkoutText } from './lib/workoutImporter';
+
+WebBrowser.maybeCompleteAuthSession();
 
 const C={bg:'#14151D',panel:'#1B1D27',card:'#20222D',raised:'#282B38',border:'#303341',purple:'#7549FF',lav:'#C2B4FF',white:'#F5F5FA',muted:'#A1A4B2',disabled:'#686C7B',green:'#40D6A0'};
 type Ex={id:string;nome:string;grupo_muscular:string;subgrupo:string|null};
@@ -168,7 +172,7 @@ function PulsoApp(){
      const {error:profileError}=await supabase.from('profiles').upsert({id:data.user.id},{onConflict:'id'});
      if(profileError)throw profileError;
      AuthMessage('Conta criada e conectada.');
-    }else AuthMessage('Conta criada. Confirme seu e-mail para entrar.');
+    }else AuthMessage('Conta criada. Se a confirmação de e-mail estiver ativa no Supabase, ela precisa ser desligada nas configurações do projeto.');
    }else{
     const {data,error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
     if(error)throw error;
@@ -178,6 +182,33 @@ function PulsoApp(){
   }catch(error){AuthMessage(error instanceof Error?error.message:'Não foi possível autenticar agora.')}
   finally{AuthLoading(false)}
  },[authMode,email,password]);
+ const createSessionFromUrl=useCallback(async(url:string)=>{
+  if(!supabase)throw new Error('A conexão com o Supabase ainda não está configurada.');
+  const normalized=url.includes('#')?url.replace('#','?'):url;
+  const params=new URL(normalized).searchParams;
+  const accessToken=params.get('access_token');
+  const refreshToken=params.get('refresh_token');
+  if(!accessToken||!refreshToken)throw new Error(params.get('error_description')||'Não foi possível concluir o login com o Google.');
+  const {error}=await supabase.auth.setSession({access_token:accessToken,refresh_token:refreshToken});
+  if(error)throw error;
+ },[]);
+ const authenticateWithGoogle=useCallback(async()=>{
+  AuthMessage('');
+  if(!supabase){AuthMessage('A conexão com o Supabase ainda não está configurada.');return}
+  AuthLoading(true);
+  try{
+   const redirectTo=Linking.createURL('auth/callback');
+   const {data,error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo,skipBrowserRedirect:true}});
+   if(error)throw error;
+   if(!data.url)throw new Error('O Google OAuth não retornou uma URL de login.');
+   const result=await WebBrowser.openAuthSessionAsync(data.url,redirectTo);
+   if(result.type==='success'){
+    await createSessionFromUrl(result.url);
+    AuthMessage('Login com Google realizado.');
+   }else if(result.type==='dismiss' || result.type==='cancel') AuthMessage('Login com Google cancelado.');
+  }catch(error){AuthMessage(error instanceof Error?error.message:'Não foi possível entrar com o Google agora.')}
+  finally{AuthLoading(false)}
+ },[createSessionFromUrl]);
  const filtered=useMemo(()=>library.filter(x=>(group==='Todos'||x.grupo_muscular===group)&&x.nome.toLowerCase().includes(q.toLowerCase())),[q,group]);
  const text=(s:string,style:any={})=><Text style={{color:C.white,...style}}>{s}</Text>;
  const btn=(s:string,f:()=>void,alt=false)=><Pressable onPress={f} style={{backgroundColor:alt?C.raised:C.purple,borderRadius:15,padding:15,alignItems:'center',marginVertical:6,borderWidth:1,borderColor:C.border}}>{text(s,{fontWeight:'700'})}</Pressable>;
@@ -189,7 +220,7 @@ function PulsoApp(){
  const prescriptionLabel=(exercise:WorkoutExercise)=>exercise.method||exercise.durationSeconds?`${exercise.sets??'—'} séries · ${exercise.method||exercise.durationSeconds+' s'}`:`${exercise.sets??'—'} séries · ${exercise.reps||'repetições não informadas'}`;
  const calendarCard=box(<><View style={{flexDirection:'row',alignItems:'center',marginBottom:10}}><CalendarDays color={C.lav} size={20}/>{text('Semana de treino',{fontWeight:'700',fontSize:17,marginLeft:8})}</View><View style={{flexDirection:'row',justifyContent:'space-between'}}>{weekDays.map(day=><View key={day.key} style={{alignItems:'center',flex:1}}>{text(day.label,{fontSize:11,color:C.muted,marginBottom:6})}<View style={{width:30,height:30,borderRadius:15,alignItems:'center',justifyContent:'center',backgroundColor:completedDates.includes(day.key)?C.purple:C.raised}}>{text(completedDates.includes(day.key)?'✓':day.date.getDate().toString(),{fontSize:11,fontWeight:'700'})}</View></View>)}</View><Text style={{color:C.muted,fontSize:12,marginTop:10}}>Os dias são marcados ao finalizar um treino.</Text></>);
  const profileCard=box(<>{text('Dados pessoais',{fontSize:18,fontWeight:'700'})}{input(profile.name,value=>SetProfile(current=>({...current,name:value})),'Nome')}{input(profile.age,value=>SetProfile(current=>({...current,age:value})),'Idade')}{input(profile.height,value=>SetProfile(current=>({...current,height:value})),'Altura em cm')}{input(profile.weight,value=>SetProfile(current=>({...current,weight:value})),'Peso em kg')}{input(profile.weeklyTrainings,value=>SetProfile(current=>({...current,weeklyTrainings:value})),'Treinos por semana')}{text('Essas informações ficam salvas neste aparelho e podem orientar suas próximas fichas.',{color:C.muted,fontSize:12,lineHeight:18})}</>);
- const accountCard=authUser?box(<>{text('Conta conectada',{fontWeight:'700',fontSize:17})}{text(authUser.email||'',{color:C.muted,marginVertical:8})}{btn('Sair da conta',()=>{void supabase?.auth.signOut()},true)}</>):box(<>{text(authMode==='login'?'Entrar na conta':'Criar conta',{fontWeight:'700',fontSize:17})}{input(email,Email,'E-mail')}{input(password,Password,'Senha',true)}{authMessage?text(authMessage,{color:C.lav,marginVertical:6}):null}{btn(authLoading?'Aguarde…':authMode==='login'?'Entrar':'Criar conta',()=>{void authenticate()},authLoading)}<Pressable onPress={()=>{AuthMode(authMode==='login'?'signup':'login');AuthMessage('')}} style={{paddingVertical:10,alignItems:'center'}}>{text(authMode==='login'?'Ainda não tem conta? Criar conta':'Já tem conta? Entrar',{color:C.lav})}</Pressable></>);
+ const accountCard=authUser?box(<>{text('Conta conectada',{fontWeight:'700',fontSize:17})}{text(authUser.email||'',{color:C.muted,marginVertical:8})}{btn('Sair da conta',()=>{void supabase?.auth.signOut()},true)}</>):box(<>{text(authMode==='login'?'Entrar na conta':'Criar conta',{fontWeight:'700',fontSize:17})}{input(email,Email,'E-mail')}{input(password,Password,'Senha',true)}{authMessage?text(authMessage,{color:C.lav,marginVertical:6}):null}{btn(authLoading?'Aguarde…':authMode==='login'?'Entrar':'Criar conta',()=>{void authenticate()},authLoading)}{btn('Continuar com Google',()=>{void authenticateWithGoogle()},true)}<Pressable onPress={()=>{AuthMode(authMode==='login'?'signup':'login');AuthMessage('')}} style={{paddingVertical:10,alignItems:'center'}}>{text(authMode==='login'?'Ainda não tem conta? Criar conta':'Já tem conta? Entrar',{color:C.lav})}</Pressable></>);
  let body:any;
  if(tab==='Exercícios'||tab==='Selecionar'){body=<>{tab==='Selecionar'&&<Pressable accessibilityRole="button" onPress={()=>goTo('Criar treino')} style={{flexDirection:'row',alignItems:'center',paddingVertical:10,marginBottom:8}}><ArrowLeft color={C.lav} size={20}/>{text('Voltar para criação da ficha',{color:C.lav,fontWeight:'600',marginLeft:8})}</Pressable>}{heading(tab==='Selecionar'?'Adicionar exercícios':'Exercícios',tab==='Selecionar'?'Toque nos movimentos para selecionar':'Biblioteca completa · '+library.length+' exercícios')}{input(q,Q,'Buscar exercício')}{groups.length>1&&<ScrollView horizontal style={{maxHeight:42,marginBottom:9}}>{groups.map(g=><Pressable key={g} onPress={()=>G(g)} style={{backgroundColor:g===group?C.purple:C.raised,padding:9,borderRadius:18,marginRight:7}}>{text(g,{fontSize:12})}</Pressable>)}</ScrollView>}{box(list)}{tab==='Selecionar'&&btn('Adicionar '+picked.length,()=>goTo('Criar treino'))}</>}
  else if(tab==='Criar treino'){
@@ -228,6 +259,6 @@ function PulsoApp(){
  else if(tab==='Resumo do treino'&&summary){const completed=summary.exercises.reduce((total,exercise)=>total+exercise.sets.filter(set=>set.done).length,0);const volume=summary.exercises.reduce((total,exercise)=>total+exercise.sets.reduce((sum,set)=>sum+(Number(set.weight.replace(',','.'))||0)*(Number(set.reps)||0),0),0);body=<>{heading('Treino finalizado!','Seu registro foi salvo no histórico')}{box(<>{text(summary.name,{fontSize:19,fontWeight:'800'})}{text(summary.dayLabel,{color:C.lav,fontWeight:'700',marginTop:5})}</>)}{box(<>{text('Duração',{color:C.muted,fontSize:12})}{text(fmt(summary.durationSeconds),{fontSize:30,fontWeight:'800',color:C.lav,marginTop:4})}{text('Exercícios concluídos: '+summary.exercises.length,{color:C.muted,marginTop:10})}{text('Séries concluídas: '+completed,{color:C.muted,marginTop:4})}{text('Volume registrado: '+volume.toFixed(2)+' kg',{color:C.muted,marginTop:4})}</>)}{btn('Voltar ao início',()=>goTo('Início'))}{btn('Ver perfil e histórico',()=>goTo('Perfil'),true)}</>}
  else if(tab==='Perfil'){body=<>{heading('Perfil','PULSO · Seu treino no seu ritmo')}{box(<>{text('Sequência atual',{color:C.muted,fontSize:12})}<View style={{flexDirection:'row',alignItems:'center',marginTop:5}}><Flame color="#F2BB58" size={30} fill="#F2BB58"/>{text(String(currentStreak),{fontSize:32,fontWeight:'800',marginLeft:8})}{text(currentStreak===1?' dia':' dias',{color:C.muted,marginLeft:5})}</View>{text('Finalize um treino para manter o foguinho aceso.',{color:C.muted,fontSize:12,marginTop:5})}</>)}{calendarCard}{history.length>0&&box(<>{text('Histórico de treinos',{fontSize:18,fontWeight:'700',marginBottom:8})}{history.slice(0,8).map(entry=><View key={entry.id} style={{paddingVertical:10,borderBottomWidth:1,borderBottomColor:C.border}}>{text(entry.name+' · '+entry.dayLabel,{fontWeight:'700'})}{text(new Date(entry.finishedAt).toLocaleDateString('pt-BR')+' · '+fmt(entry.durationSeconds),{color:C.muted,fontSize:12,marginTop:4})}{text(entry.exercises.length+' exercícios · '+entry.exercises.reduce((total,exercise)=>total+exercise.sets.filter(set=>set.done).length,0)+' séries',{color:C.muted,fontSize:12,marginTop:3})}</View>)}</>)}{profileCard}{accountCard}</>}
  else {body=<>{heading(profile.name?`Olá, ${profile.name}.`:'Olá, atleta.','Pronto para treinar no seu ritmo?')}{box(<>{text('SEU PRÓXIMO TREINO',{fontSize:11,color:C.muted})}{text(workouts[0]?.name||'Crie sua primeira ficha',{fontSize:19,fontWeight:'700',marginVertical:8})}{btn(session?'Continuar treino':'Iniciar treino',()=>session?goTo('Treino'):workouts[0]?startOrChoose(workouts[0]):goTo('Criar treino'))}</>)}{btn('Explorar exercícios',()=>goTo('Exercícios'),true)}</>}
- return <SafeAreaView edges={['top','left','right']} style={{flex:1,backgroundColor:C.bg}}><StatusBar barStyle="light-content"/><View style={{paddingHorizontal:18,paddingTop:10,flex:1}}><View style={{flexDirection:'row',alignItems:'center',marginBottom:16}}><View style={{backgroundColor:C.purple,padding:8,borderRadius:11,marginRight:9}}><Activity color="white" size={18}/></View>{text('PULSO',{fontWeight:'800',letterSpacing:2,fontSize:19})}<View style={{flex:1}}/>{session&&text(fmt(elapsed),{color:C.lav,fontWeight:'700'})}</View><Animated.View {...swipeResponder.panHandlers} style={{flex:1,transform:[{translateX:slideX}]}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:20}}>{body}</ScrollView></Animated.View></View><View style={{backgroundColor:C.panel,borderTopWidth:1,borderColor:C.border,paddingTop:9,paddingBottom:Math.max(insets.bottom,9),flexDirection:'row',justifyContent:'space-around'}}>{MAIN_TABS.map(([label,Icon])=><Pressable key={label} onPress={()=>navigate(label,MAIN_TABS.findIndex(([name])=>name===label)>tabIndex?-1:1)} style={{alignItems:'center',minWidth:56,minHeight:44,justifyContent:'center'}}><Icon size={20} color={tab===label?C.lav:C.disabled}/><Text style={{fontSize:9,color:tab===label?C.lav:C.disabled,marginTop:3}}>{label==='Minhas fichas'?'Fichas':label==='Criar treino'?'Criar':label}</Text></Pressable>)}</View></SafeAreaView>
+ return <SafeAreaView edges={['top','left','right']} style={{flex:1,backgroundColor:C.bg}}><StatusBar barStyle="light-content"/><View style={{paddingHorizontal:18,paddingTop:10,flex:1}}><View style={{flexDirection:'row',alignItems:'center',marginBottom:16}}><Image source={require('./assets/icon.png')} accessibilityLabel="Logo PULSO" style={{width:30,height:30,borderRadius:9,marginRight:9}}/>{text('PULSO',{fontWeight:'800',letterSpacing:2,fontSize:18})}<View style={{flex:1}}/>{session&&text(fmt(elapsed),{color:C.lav,fontWeight:'700'})}</View><Animated.View {...swipeResponder.panHandlers} style={{flex:1,transform:[{translateX:slideX}]}}><ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{paddingBottom:20}}>{body}</ScrollView></Animated.View></View><View style={{backgroundColor:C.panel,borderTopWidth:1,borderColor:C.border,paddingTop:9,paddingBottom:Math.max(insets.bottom,9),flexDirection:'row',justifyContent:'space-around'}}>{MAIN_TABS.map(([label,Icon])=><Pressable key={label} onPress={()=>navigate(label,MAIN_TABS.findIndex(([name])=>name===label)>tabIndex?-1:1)} style={{alignItems:'center',minWidth:56,minHeight:44,justifyContent:'center'}}><Icon size={20} color={tab===label?C.lav:C.disabled}/><Text style={{fontSize:9,color:tab===label?C.lav:C.disabled,marginTop:3}}>{label==='Minhas fichas'?'Fichas':label==='Criar treino'?'Criar':label}</Text></Pressable>)}</View></SafeAreaView>
 }
 export default function App(){return <SafeAreaProvider><PulsoApp/></SafeAreaProvider>}

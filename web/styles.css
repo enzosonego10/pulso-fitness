@@ -249,6 +249,44 @@ p {
   width: 112px;
 }
 
+.download-app-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 15px;
+  color: var(--text);
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(117, 73, 255, .16), rgba(31, 33, 47, .88));
+  border: 1px solid rgba(151, 126, 255, .34);
+  border-radius: var(--radius-lg);
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.download-app-card:hover,
+.download-app-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--lavender);
+  background: linear-gradient(135deg, rgba(117, 73, 255, .23), rgba(31, 33, 47, .96));
+}
+
+.download-app-icon {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: var(--lavender);
+  background: rgba(117, 73, 255, .2);
+  border-radius: 10px;
+}
+
+.download-app-card strong,
+.download-app-card small { display: block; }
+.download-app-card strong { font-size: 14px; }
+.download-app-card small { margin-top: 2px; color: var(--muted); font-size: 12px; }
+.download-app-arrow { margin-left: auto; color: var(--lavender); }
+
 .nav {
   display: grid;
   gap: 5px;

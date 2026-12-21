@@ -3,16 +3,6 @@
     "name": "PULSO",
     "slug": "pulso-fitness",
     "scheme": "pulso",
-    "android": { "package": "app.pulso.fitness" },
-    "ios": { "bundleIdentifier": "app.pulso.fitness" },
-    "version": "1.0.1",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
-    "ios": {
-      "bundleIdentifier": "app.pulso.fitness",
-      "supportsTablet": true
-    },
     "android": {
       "package": "app.pulso.fitness",
       "adaptiveIcon": {
@@ -23,8 +13,19 @@
       },
       "predictiveBackGestureEnabled": false
     },
+    "ios": {
+      "bundleIdentifier": "app.pulso.fitness",
+      "supportsTablet": true
+    },
+    "version": "1.0.2",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
   }
 }

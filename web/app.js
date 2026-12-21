@@ -48,7 +48,8 @@ const icons = {
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
   flame: '<path d="M12 22c4 0 7-2.6 7-6.8 0-3.1-1.6-5.4-4.4-8.2.1 2.3-1.1 3.5-2.2 4.2.2-3.5-1.7-6.2-4.2-8.2.2 3.3-3.2 5.5-3.2 9.5C5 18.9 8.1 22 12 22Z"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
-  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>'
+  zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>',
+  download: '<path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/>'
 };
 
 const GROUP_THEMES = {
@@ -342,6 +343,10 @@ function brandLogo(compact = false) {
   return `<img class="brand-logo ${compact ? 'compact' : ''}" src="./assets/pulso-logo.png?v=2" alt="PULSO Fitness" />`;
 }
 
+function downloadAppCard() {
+  return `<a class="download-app-card" href="./downloads/pulso.apk" download><span class="download-app-icon">${icon('download', 18)}</span><span><strong>Baixar o app Android</strong><small>Instale o PULSO no seu celular</small></span><span class="download-app-arrow">${icon('arrow', 16)}</span></a>`;
+}
+
 function shell(content) {
   return `
     <aside class="sidebar">
@@ -530,6 +535,7 @@ function homeView() {
   return `
     ${topbar(greeting, 'Pronto para treinar hoje?', topActions, true)}
     <div class="stack-lg">
+      ${downloadAppCard()}
       ${activeSessionBanner()}
 
       <section>
