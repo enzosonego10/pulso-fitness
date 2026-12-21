@@ -23,6 +23,7 @@ const state = {
   tracking: true,
   session: null,
   active: 0,
+  showGif: false,
   draftName: 'Treino novo',
   importText: '',
   importName: 'Ficha importada',
@@ -871,7 +872,7 @@ function trainView() {
         </div>
       </div>
 
-      <div class="exercise-hero">
+      <div class="exercise-hero gif-trigger" data-action="toggle-gif" role="button" tabindex="0" aria-label="${exGif ? `Mostrar GIF de auxílio de ${esc(exercise.name)}` : 'Imagem do exercício'}">
         ${photoBackdrop(exPhoto, group, exercise.name)}
         <div class="workout-banner-scrim"></div>
         <div class="exercise-hero-info">
@@ -881,6 +882,7 @@ function trainView() {
             ${exercise.plannedSets ? `${exercise.plannedSets} séries` : 'Séries livres'}
             ${exercise.reps ? ` · ${esc(exercise.reps)} repetições` : ''}
           </div>
+          ${exGif ? `<div class="gif-hint">${state.showGif ? 'Toque na foto para ocultar o GIF' : 'Toque na foto para ver o GIF de auxílio'}</div>` : ''}
         </div>
         <div class="ring-box">
           ${ringSvg(ringPercent, 90, 8, ringColor)}
@@ -891,7 +893,7 @@ function trainView() {
         </div>
       </div>
 
-      ${exerciseGuide(exGif, exercise.name)}
+      ${state.showGif ? exerciseGuide(exGif, exercise.name) : ''}
 
       <div class="toggle-line">
         <div>
@@ -1606,6 +1608,7 @@ function handleAction(action) {
     render();
     return;
   }
+  if (action === 'toggle-gif') { state.showGif = !state.showGif; render(); return; }
   if (action === 'save-manual') return saveManual();
   if (action === 'clear-manual') { state.selected = []; state.manualConfig = {}; render(); return; }
   if (action === 'open-import') { state.modal = 'import'; render(); return; }
@@ -1627,7 +1630,7 @@ function handleAction(action) {
   if (action.startsWith('choose-workout:')) { state.chooseWorkout = Number(action.split(':')[1]); state.chooseDay = 0; render(); return; }
   if (action.startsWith('choose-day:')) { state.chooseDay = Number(action.split(':')[1]); render(); return; }
   if (action.startsWith('begin-session:')) {
-    if (state.chooseDay !== null) startSession(state.chooseWorkout, Number(action.split(':')[1]), state.tracking);
+    if (state.chooseDay !== null) { state.showGif = false; startSession(state.chooseWorkout, Number(action.split(':')[1]), state.tracking); }
     return;
   }
   if (action.startsWith('edit-day:')) { state.editingDay = Number(action.split(':')[1]); render(); return; }
@@ -1657,6 +1660,10 @@ function handleAction(action) {
   if (action.startsWith('toggle-set:')) {
     const [, exercise, set] = action.split(':');
     const current = state.session.exercises[Number(exercise)].sets[Number(set)];
+    if (!current.done && !String(current.reps || '').trim()) {
+      notify('Informe as repetições antes de concluir a série.');
+      return;
+    }
     current.done = !current.done;
     save();
     render();
@@ -1690,12 +1697,14 @@ function handleAction(action) {
     return;
   }
   if (action === 'previous-exercise') {
+    state.showGif = false;
     state.active = Math.max(0, state.active - 1);
     state.session.activeExerciseIndex = state.active;
     render();
     return;
   }
   if (action === 'next-exercise') {
+    state.showGif = false;
     state.active = Math.min(state.session.exercises.length - 1, state.active + 1);
     state.session.activeExerciseIndex = state.active;
     render();

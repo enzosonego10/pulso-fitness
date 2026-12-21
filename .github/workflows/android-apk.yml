@@ -38,8 +38,8 @@ jobs:
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.4
-          name: PULSO v1.0.4
-          body: APK atualizado sem login e com importação de fichas via prompt.
+          tag_name: v1.0.5
+          name: PULSO v1.0.5
+          body: APK atualizado com paridade de fluxo, GIF de auxílio ao tocar na foto e validações de treino.
           files: pulso/android/app/build/outputs/apk/release/app-release.apk
           make_latest: true

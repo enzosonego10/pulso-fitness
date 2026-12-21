@@ -1235,6 +1235,21 @@ p {
   box-shadow: var(--shadow);
 }
 
+.exercise-hero.gif-trigger {
+  cursor: pointer;
+}
+
+.exercise-hero.gif-trigger:active {
+  transform: scale(0.992);
+}
+
+.gif-hint {
+  margin-top: 10px;
+  color: var(--lavender);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .exercise-hero .workout-banner-scrim {
   background: linear-gradient(180deg, rgba(19, 20, 28, 0.08) 0%, rgba(19, 20, 28, 0.56) 62%, rgba(19, 20, 28, 0.92) 100%);
 }
