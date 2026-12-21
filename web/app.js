@@ -656,15 +656,15 @@ function exercisePickerHtml() {
   const rows = list.slice(0, 160).map(exercise => {
     const selected = state.selected.includes(exercise.id);
     return `
-      <div class="exercise-row">
+      <div class="exercise-row exercise-picker-row ${selected ? 'selected' : ''}" data-action="toggle-pick:${exercise.id}" role="button" tabindex="0" aria-pressed="${selected}">
         ${exerciseBadge(exercise.grupo_muscular, exercise.nome, exercise.imagem)}
         <div class="exercise-main">
           <span class="exercise-name">${esc(exercise.nome)}</span>
           <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}${exercise.subgrupo ? ` · ${esc(exercise.subgrupo)}` : ''}</span>
         </div>
-        <button type="button" class="circle-btn ${selected ? 'done' : 'primary'}" data-action="toggle-pick:${exercise.id}" aria-label="${selected ? 'Remover' : 'Adicionar'} ${esc(exercise.nome)}">
+        <span class="circle-btn selection-indicator ${selected ? 'done' : 'primary'}" aria-hidden="true">
           ${icon(selected ? 'check' : 'plus', 17)}
-        </button>
+        </span>
       </div>
     `;
   }).join('');
@@ -1105,13 +1105,13 @@ function importModal() {
 
 function addEditListHtml() {
   return filteredExercises().slice(0, 160).map(exercise => `
-    <div class="exercise-row">
+    <div class="exercise-row exercise-picker-row" data-action="add-edit:${exercise.id}" role="button" tabindex="0">
       ${exerciseBadge(exercise.grupo_muscular, exercise.nome, exercise.imagem)}
       <div class="exercise-main">
         <span class="exercise-name">${esc(exercise.nome)}</span>
         <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}</span>
       </div>
-      <button type="button" class="circle-btn primary" data-action="add-edit:${exercise.id}" aria-label="Adicionar ${esc(exercise.nome)}">${icon('plus', 17)}</button>
+      <span class="circle-btn primary selection-indicator" aria-hidden="true">${icon('plus', 17)}</span>
     </div>
   `).join('') || '<div class="empty">Nenhum exercício encontrado.</div>';
 }

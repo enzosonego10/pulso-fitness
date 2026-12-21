@@ -196,6 +196,12 @@ p {
   }
 }
 
+@keyframes exerciseSelect {
+  0% { transform: scale(0.98); }
+  60% { transform: scale(1.012); }
+  100% { transform: scale(1); }
+}
+
 .view-animate {
   animation: viewEnter 0.36s var(--ease-out) both;
 }
@@ -884,6 +890,9 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
   padding: 9px 11px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -895,6 +904,26 @@ p {
   border-color: var(--border-strong);
   background: var(--surface);
   transform: translateX(2px);
+}
+
+.exercise-picker-row {
+  cursor: pointer;
+  user-select: none;
+}
+
+.exercise-picker-row.selected {
+  border-color: rgba(117, 73, 255, 0.72);
+  background: linear-gradient(90deg, rgba(117, 73, 255, 0.2), var(--panel));
+  box-shadow: 0 0 0 2px rgba(117, 73, 255, 0.12), 0 8px 22px rgba(117, 73, 255, 0.14);
+  animation: exerciseSelect 0.34s var(--ease-out);
+}
+
+.exercise-picker-row.selected .selection-indicator {
+  animation: checkBounce 0.34s var(--ease-out);
+}
+
+.selection-indicator {
+  pointer-events: none;
 }
 
 .exercise-thumb {
@@ -1774,6 +1803,11 @@ p {
     overflow: hidden;
   }
 
+  .featured-rail {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
   .workout-banner {
     min-height: 84px;
     padding: 12px;
@@ -1807,26 +1841,6 @@ p {
 }
 
 @media (max-width: 520px) {
-  .featured-rail {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 10px;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-  }
-
-  .featured-rail::-webkit-scrollbar {
-    display: none;
-  }
-
-  .featured-rail > * {
-    flex: 0 0 100%;
-    width: 100%;
-    min-width: 0;
-    scroll-snap-align: start;
-  }
-
   .exercise-hero {
     flex-direction: column;
     align-items: flex-start;
@@ -1835,10 +1849,6 @@ p {
   .topbar {
     align-items: flex-start;
     gap: 10px;
-  }
-
-  .topbar h1 {
-    font-size: clamp(22px, 7vw, 30px);
   }
 
   .topbar-subtitle {
@@ -1854,7 +1864,7 @@ p {
   }
 
   .brand-logo.compact {
-    width: 92px;
+    width: 78px;
   }
 
   .visual-card-title,
@@ -1865,6 +1875,10 @@ p {
   .workout-banner-meta {
     max-width: 100%;
     line-height: 1.35;
+  }
+
+  .topbar h1 {
+    font-size: clamp(20px, 5.8vw, 26px);
   }
 
   .ring-box {
