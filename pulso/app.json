@@ -7,9 +7,8 @@
       "package": "app.pulso.fitness",
       "adaptiveIcon": {
         "backgroundColor": "#7549FF",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#13141C"
       },
       "predictiveBackGestureEnabled": false
     },
