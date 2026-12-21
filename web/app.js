@@ -783,8 +783,8 @@ function chooseView() {
 
       <div class="toggle-line">
         <div>
-          <strong>Registrar séries e cargas</strong>
-          <span>${state.tracking ? 'Marque cada série com carga e repetições.' : 'Conclua apenas o exercício inteiro.'}</span>
+          <strong>Registrar séries e repetições</strong>
+          <span>Obrigatório para concluir o treino. A carga é opcional.</span>
         </div>
         <button type="button" class="toggle ${state.tracking ? 'on' : ''}" data-action="toggle-tracking" aria-label="Alternar registro de séries" aria-pressed="${state.tracking}"></button>
       </div>
@@ -846,8 +846,8 @@ function trainView() {
         <small>${exercise.reps ? `Meta: ${esc(exercise.reps)}` : 'Livre'}</small>
       </div>
       <div class="set-grid">
-        <input class="field tabular" data-input="session:${activeIndex}:${index}:weight" value="${esc(set.weight)}" placeholder="Carga (kg)" inputmode="decimal" aria-label="Carga da série ${set.setNumber}" />
-        <input class="field tabular" data-input="session:${activeIndex}:${index}:reps" value="${esc(set.reps)}" placeholder="Reps" inputmode="numeric" aria-label="Repetições da série ${set.setNumber}" />
+        <input class="field tabular" data-input="session:${activeIndex}:${index}:weight" value="${esc(set.weight)}" placeholder="Carga (kg) opcional" inputmode="decimal" aria-label="Carga opcional da série ${set.setNumber}" />
+        <input class="field tabular" data-input="session:${activeIndex}:${index}:reps" value="${esc(set.reps)}" placeholder="Reps obrigatórias" inputmode="numeric" aria-label="Repetições obrigatórias da série ${set.setNumber}" />
         <button type="button" class="check-button" data-action="toggle-set:${activeIndex}:${index}" aria-label="${set.done ? 'Desmarcar' : 'Concluir'} série ${set.setNumber}">
           ${icon('check', 19)}
         </button>
@@ -1240,12 +1240,12 @@ function startChoose(index) {
 function startSession(workoutIndex, dayIndex, tracking) {
   const day = allDays(state.workouts[workoutIndex])[dayIndex];
   if (!day) return;
-  state.tracking = tracking;
+  state.tracking = true;
   state.session = {
     start: Date.now(),
     name: state.workouts[workoutIndex].name,
     dayLabel: dayLabel(day),
-    trackingEnabled: tracking,
+    trackingEnabled: true,
     activeExerciseIndex: 0,
     completedExercises: [],
     exercises: day.exercises.map(exercise => ({
@@ -1600,10 +1600,10 @@ function handleAction(action) {
     document.querySelector('[data-input="query"]')?.focus();
     return;
   }
-  if (action === 'toggle-tracking') { state.tracking = !state.tracking; render(); return; }
+  if (action === 'toggle-tracking') { state.tracking = true; render(); return; }
   if (action === 'toggle-session-tracking') {
-    state.tracking = !state.tracking;
-    if (state.session) state.session.trackingEnabled = state.tracking;
+    state.tracking = true;
+    if (state.session) state.session.trackingEnabled = true;
     save();
     render();
     return;
