@@ -1048,7 +1048,7 @@ function importModal() {
         <div class="modal-head">
           <div>
             <h2 id="import-title">Importar ficha</h2>
-            <p>Cole linhas no formato “Supino reto — 3x8–12”.</p>
+            <p>Aceita fichas de 1 a 7 dias, texto, CSV, JSON, YAML, Markdown e formatos com parênteses.</p>
           </div>
           <button type="button" class="icon-button" data-action="close-modal" aria-label="Fechar">${icon('close', 18)}</button>
         </div>
@@ -1336,38 +1336,146 @@ function findCatalogExercise(rawName) {
   );
 }
 
-function importWorkout() {
-  const lines = state.importText.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const exercises = [];
-  for (const line of lines) {
-    const match = line.match(/(\d+)\s*[x×]\s*(\d+(?:\s*[-–—]\s*\d+)?)/i);
-    if (!match) continue;
-    const rawName = line
-      .replace(/^[-*•\d.\s]+/, '')
-      .replace(/\s*[–—\-:|]?\s*\d+\s*(?:s[eé]ries?\s*(?:de|x|×)?|[x×])\s*\d+(?:\s*[-–—]\s*\d+)?\s*(?:repeti[cç][oõ]es?|reps?)?\s*$/i, '')
-      .replace(/\s*[–—\-:|]\s*$/, '')
-      .trim();
-    if (!rawName) continue;
-    const found = findCatalogExercise(rawName);
-    const sets = Number(match[1]);
-    const reps = match[2].replace(/\s/g, '');
-    if (found) {
-      exercises.push({
-        exerciseId: found.id,
-        name: rawName.includes('(') ? rawName : found.nome,
-        sets,
-        reps
-      });
-    } else {
-      const slug = normalizeText(rawName).replace(/\s+/g, '-') || `ex-${Date.now()}-${exercises.length}`;
-      exercises.push({
-        exerciseId: `custom-${slug}`,
-        name: rawName,
-        sets,
-        reps
-      });
+function importedDay(raw) {
+  const text = String(raw || '').replace(/[_]/g, ' ').trim();
+  const letter = text.match(/(?:treino|ficha)\s*([a-g])\b/i)?.[1]?.toUpperCase() || text.match(/^\s*([a-g])\s*[-|]/i)?.[1]?.toUpperCase();
+  const weekday = text.match(/segunda|terça|terca|quinta|sábado|sabado|quarta|sexta|domingo/i)?.[0] || '';
+  const weekdayNames = { segunda: 'Segunda-feira', terça: 'Terça-feira', terca: 'Terça-feira', quarta: 'Quarta-feira', quinta: 'Quinta-feira', sexta: 'Sexta-feira', sábado: 'Sábado', sabado: 'Sábado', domingo: 'Domingo' };
+  return {
+    identifier: letter || '',
+    weekday: weekday ? weekdayNames[weekday.toLowerCase()] : '',
+    label: letter ? `Treino ${letter}` : (weekday || 'Treino A')
+  };
+}
+
+function importedDayHeader(line) {
+  const text = line.replace(/^[#\[\s]+|[\]{}]+$/g, '').trim();
+  if (!/(treino|ficha|segunda|terça|terca|quinta|sábado|sabado|domingo|quarta|sexta)|^[a-g]\s*[-|]/i.test(text)) return null;
+  if (/^(?:treino|ficha)[\s_]*[a-g]/i.test(text) || /^[a-g]\s*[-|]/i.test(text) || /^(?:segunda|terça|terca|quinta|sábado|sabado|quarta|sexta|domingo)/i.test(text) || /\b(?:treino|ficha)\s*[a-g]\b/i.test(text)) {
+    return importedDay(text);
+  }
+  return null;
+}
+
+function importedExerciseName(raw) {
+  return String(raw || '')
+    .replace(/^[-*•\d.\s]+/, '')
+    .replace(/^\[[^\]]+\]\s*/, '')
+    .replace(/\*\*/g, '')
+    .replace(/`/g, '')
+    .replace(/\s*[=:]\s*$/, '')
+    .trim();
+}
+
+function importedSetsReps(text) {
+  const source = String(text || '').replace(/–/g, '-').replace(/—/g, '-');
+  let match = source.match(/(\d+)(?:\s*(?:-|a)\s*(\d+))?\s*(?:s[eé]ries?\s*(?:de\s*)?)?[x×]\s*(\d+)(?:\s*(?:-|a)\s*(\d+))?\s*(?:reps?|repeti[cç][oõ]es?)?/i);
+  if (match) return { sets: Number(match[1]), reps: `${match[3]}${match[4] ? `-${match[4]}` : ''}` };
+  match = source.match(/(\d+)(?:\s*(?:-|a)\s*(\d+))?\s*s[eé]ries?\s*(?:\/|de)\s*(\d+)(?:\s*(?:-|a)\s*(\d+))?/i);
+  if (match) return { sets: Number(match[1]), reps: `${match[3]}${match[4] ? `-${match[4]}` : ''}` };
+  const brackets = [...source.matchAll(/\[(\d+\s*(?:-|–|—)\s*\d+\s*s?|\d+s?)\]/gi)].map(m => m[1].replace(/\s/g, '').replace(/[–—]/g, '-'));
+  if (brackets.length) return { sets: brackets.length, reps: brackets[0] };
+  return null;
+}
+
+function importedExerciseLine(line) {
+  const value = line.trim();
+  if (!value || /^[-+|\s:]+$/.test(value) || /^\|?\s*(treino|dia|exerc[ií]cio|equipamento|s[eé]ries)/i.test(value)) return null;
+  if (value.includes('|')) {
+    const cols = value.split('|').map(part => part.trim()).filter(Boolean);
+    if (cols.length >= 5 && !/^[-:]+$/.test(cols[0])) {
+      const parsed = importedSetsReps(`${cols[4]} ${cols[5] || ''}`) || { sets: Number(cols[4]), reps: cols[5] || '' };
+      if (parsed.sets && parsed.reps) return { name: cols[2], ...parsed };
     }
   }
+  if (value.includes(';')) {
+    const cols = value.split(';').map(part => part.trim());
+    if (cols.length >= 6 && /^\s*[abcd]\s*$/i.test(cols[0])) {
+      return { name: `${cols[2]}${cols[3] && cols[3] !== '-' ? ` (${cols[3]})` : ''}`, sets: Number(cols[4]), reps: cols[5] };
+    }
+  }
+  const parsed = importedSetsReps(value);
+  if (!parsed) return null;
+  const bracketPrefix = value.match(/^\[[^\]]+\]\s*/)?.[0] || '';
+  let name = value
+    .replace(/^\[[^\]]+\]\s*/, '')
+    .replace(/(?:=|:|\||→)\s*\d+(?:\s*(?:-|a)\s*\d+)?\s*(?:s[eé]ries?\s*(?:de\s*)?)?[x×]\s*\d+(?:\s*(?:-|a)\s*\d+)?\s*(?:reps?|repeti[cç][oõ]es?)?\s*$/i, '')
+    .replace(/\s*[-–—]\s*\d+\s*(?:s[eé]ries?\s*(?:de\s*)?)?[x×]\s*\d+(?:\s*[-–—]\s*\d+)?\s*(?:reps?|repeti[cç][oõ]es?)?\s*$/i, '')
+    .replace(/\s+\d+(?:\s*(?:-|a)\s*\d+)?\s*(?:s[eé]ries?\s*(?:de\s*)?)?[x×]\s*\d+(?:\s*(?:-|a)\s*\d+)?\s*(?:reps?|repeti[cç][oõ]es?)?\s*$/i, '')
+    .replace(/\s*\[[^\]]+\](?:\s*\(opcional:[^)]*\))?/gi, '')
+    .replace(/\s*\(opcional:[^)]*\)/gi, '')
+    .trim();
+  if (!name || name.length < 3 || /^ficha|^treino/i.test(name)) return null;
+  return { name: importedExerciseName(name), ...parsed };
+}
+
+function parseImportedWorkout(text) {
+  const source = String(text || '').trim();
+  const days = [];
+  const getDay = info => {
+    const existing = days.find(day => (info.identifier && day.identifier === info.identifier) || (!info.identifier && info.weekday && day.weekday === info.weekday));
+    if (existing) return existing;
+    const day = { label: info.label || `Treino ${String.fromCharCode(65 + days.length)}`, identifier: info.identifier || String.fromCharCode(65 + days.length), weekday: info.weekday || '', title: 'Importado', exercises: [] };
+    days.push(day);
+    return day;
+  };
+  const add = (info, item) => {
+    if (!item?.name || !item.sets || !item.reps) return;
+    const found = findCatalogExercise(item.name);
+    const name = item.name.includes('(') ? item.name : (found?.nome || item.name);
+    const exercise = found ? { exerciseId: found.id, name, sets: item.sets, reps: item.reps } : { exerciseId: `custom-${normalizeText(item.name).replace(/\s+/g, '-')}`, name, sets: item.sets, reps: item.reps };
+    getDay(info).exercises.push(exercise);
+  };
+
+  if (/^\s*\{/.test(source)) {
+    try {
+      const data = JSON.parse(source);
+      Object.entries(data).forEach(([key, entries]) => (Array.isArray(entries) ? entries : []).forEach(entry => {
+        const item = entry || {};
+        add(importedDay(key), { name: item.exercicio || item.exercise || '', sets: Number(String(item.series || item.sets || '').split('-')[0]), reps: item.reps || item.repeticoes || '' });
+      }));
+      return days;
+    } catch (_) { /* segue para o parser textual */ }
+  }
+
+  const lines = source.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  let current = importedDay('Treino A');
+  for (const line of lines) {
+    if (/^Treino;Dia;Exerc/i.test(line)) continue;
+    if (/^\|?\s*:?-{2,}/.test(line)) continue;
+    if (/^Treino;|^\s*[a-g]\s*;[^;]+;/i.test(line)) {
+      const cols = line.split(';');
+      current = importedDay(`${cols[0]} ${cols[1]}`);
+      const item = importedExerciseLine(line);
+      if (item) add(current, item);
+      continue;
+    }
+    const header = importedDayHeader(line);
+    if (header) {
+      current = header;
+      const rest = line.replace(/^.*?(?:\):|\]|\})\s*/i, '').trim();
+      if (rest && rest !== line) rest.split(/\s+•\s+/).forEach(part => add(current, importedExerciseLine(part)));
+      else if (/:\s+/.test(line)) line.split(/:\s+/, 2)[1].split(/\s+•\s+/).forEach(part => add(current, importedExerciseLine(part)));
+      continue;
+    }
+    if (/^\s*\|/.test(line) && line.split('|').length >= 5) {
+      const cols = line.split('|').map(part => part.trim()).filter(Boolean);
+      if (cols.length >= 5 && /^[a-g]$/i.test(cols[0])) current = importedDay(`${cols[0]} ${cols[1]}`);
+      add(current, importedExerciseLine(line));
+      continue;
+    }
+    if (/\s•\s/.test(line)) {
+      line.split(/\s+•\s+/).forEach(part => add(current, importedExerciseLine(part)));
+      continue;
+    }
+    add(current, importedExerciseLine(line));
+  }
+  return days.filter(day => day.exercises.length);
+}
+
+function importWorkout() {
+  const days = parseImportedWorkout(state.importText);
+  const exercises = days.flatMap(day => day.exercises);
   if (!exercises.length) {
     notify('Não encontrei linhas válidas. Use “Supino reto — 3x8–12”.');
     return;
@@ -1375,7 +1483,7 @@ function importWorkout() {
   state.workouts.push({
     name: state.importName.trim() || 'Ficha importada',
     items: exercises.map(ex => ex.exerciseId),
-    days: [{ label: 'Treino A', identifier: 'A', title: 'Importado', exercises }]
+    days
   });
   state.importText = '';
   state.modal = null;
