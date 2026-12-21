@@ -338,12 +338,15 @@ function navButton(view, label, iconName) {
   return `<button type="button" class="nav-button ${active ? 'active' : ''}" data-view="${view}" ${active ? 'aria-current="page"' : ''}>${icon(iconName, 19)}<span>${label}</span></button>`;
 }
 
+function brandLogo(compact = false) {
+  return `<img class="brand-logo ${compact ? 'compact' : ''}" src="./assets/pulso-logo.png" alt="PULSO Fitness" />`;
+}
+
 function shell(content) {
   return `
     <aside class="sidebar">
       <div class="brand">
-        <span class="brand-mark">${icon('activity', 20)}</span>
-        <div class="brand-name">PULSO</div>
+        ${brandLogo()}
       </div>
       <nav class="nav" aria-label="Navegação principal">
         ${navButton('home', 'Início', 'home')}
@@ -370,7 +373,7 @@ function topbar(title, subtitle = '', actions = '', showBrand = false) {
   return `
     <header class="topbar">
       <div class="topbar-left">
-        ${showBrand ? `<div class="topbar-brand"><span class="brand-mark">${icon('activity', 18)}</span></div>` : ''}
+        ${showBrand ? `<div class="topbar-brand">${brandLogo(true)}</div>` : ''}
         <div class="topbar-title-group">
           <h1>${esc(title)}</h1>
           ${subtitle ? `<p class="topbar-subtitle">${esc(subtitle)}</p>` : ''}
