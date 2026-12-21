@@ -1,6 +1,6 @@
 /* PULSO Web: fluxo descobrir -> escolher -> iniciar com imagens reais e persistência local. */
 const STORAGE_KEY = 'pulso-web:v1';
-const IMG_CDN = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
+const IMG_CDN = './images/';
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 
@@ -138,12 +138,16 @@ function themeForGroup(group) {
   };
 }
 
+function imagePathToFile(path) {
+  return IMG_CDN + String(path).replace(/\/0\.jpg$/, '.jpg');
+}
+
 function imageForExercise(name, group) {
   const lower = String(name || '').toLowerCase();
   for (const [keyword, path] of EXERCISE_PHOTO_RULES) {
-    if (lower.includes(keyword)) return IMG_CDN + path;
+    if (lower.includes(keyword)) return imagePathToFile(path);
   }
-  return IMG_CDN + themeForGroup(group).img;
+  return imagePathToFile(themeForGroup(group).img);
 }
 
 function workoutImage(workout) {
@@ -153,7 +157,7 @@ function workoutImage(workout) {
     const info = exerciseById(firstEx.exerciseId);
     return imageForExercise(firstEx.name || info?.nome, info?.grupo_muscular);
   }
-  return IMG_CDN + themeForGroup(workoutPrimaryGroup(workout)).img;
+  return imagePathToFile(themeForGroup(workoutPrimaryGroup(workout)).img);
 }
 
 function workoutPrimaryGroup(workout) {
@@ -451,7 +455,7 @@ function homeView() {
       }).join('')
     : `
       <div class="visual-card stagger-item" style="--i:0">
-        ${photoBackdrop(IMG_CDN + 'Barbell_Bench_Press_-_Medium_Grip/0.jpg', 'Peitoral', 'Supino reto com barra')}
+        ${photoBackdrop('./images/Barbell_Bench_Press_-_Medium_Grip.jpg', 'Peitoral', 'Supino reto com barra')}
         <div class="visual-card-scrim"></div>
         <span class="visual-card-tag">Comece agora</span>
         <div class="visual-card-body">
@@ -525,7 +529,7 @@ function homeView() {
               const count = state.library.filter(item => item.grupo_muscular === group).length;
               return `
                 <div class="workout-banner stagger-item" style="--i:${idx}">
-                  <div class="workout-banner-bg">${photoBackdrop(IMG_CDN + themeForGroup(group).img, group, group)}</div>
+                  <div class="workout-banner-bg">${photoBackdrop(imagePathToFile(themeForGroup(group).img), group, group)}</div>
                   <div class="workout-banner-scrim"></div>
                   <button type="button" class="workout-banner-main" data-action="explore-group:${esc(group)}">
                     <h3>${esc(group)}</h3>
