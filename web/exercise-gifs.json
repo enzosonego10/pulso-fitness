@@ -1,0 +1,2024 @@
+{
+  "3_4_Sit-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/3-4-sit-up.gif",
+    "name": "3 4 Sit Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "90_90_Hamstring.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/hamstring-stretch.gif",
+    "name": "Hamstring Stretch",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ab_Crunch_Machine.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-floor.gif",
+    "name": "Crunch Floor",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ab_Roller.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/roller-body-saw.gif",
+    "name": "Roller Body Saw",
+    "score": 0.325,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Adductor.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/adductors/assisted-side-lying-adductor-stretch.gif",
+    "name": "Assisted Side Lying Adductor Stretch",
+    "score": 0.26,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Adductor_Groin.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/groin-crunch.gif",
+    "name": "Groin Crunch",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "All_Fours_Quad_Stretch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/all-fours-squad-stretch.gif",
+    "name": "All Fours Squad Stretch",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternate_Hammer_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-alternate-hammer-preacher-curl.gif",
+    "name": "Dumbbell Alternate Hammer Preacher Curl",
+    "score": 0.54,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternate_Heel_Touchers.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/alternate-heel-touchers.gif",
+    "name": "Alternate Heel Touchers",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternate_Incline_Dumbbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-incline-curl.gif",
+    "name": "Dumbbell Incline Curl",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternating_Cable_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-shoulder-press.gif",
+    "name": "Cable Shoulder Press",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternating_Hang_Clean.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/kettlebell-alternating-hang-clean.gif",
+    "name": "Kettlebell Alternating Hang Clean",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Alternating_Kettlebell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/kettlebell-alternating-row.gif",
+    "name": "Kettlebell Alternating Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ankle_Circles.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/ankle-circles.gif",
+    "name": "Ankle Circles",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ankle_On_The_Knee.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/elbow-to-knee.gif",
+    "name": "Elbow To Knee",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Anterior_Tibialis-SMR.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/posterior-tibialis-stretch.gif",
+    "name": "Posterior Tibialis Stretch",
+    "score": 0.24,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Anti-Gravity_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/ez-barbell-anti-gravity-press.gif",
+    "name": "Ez Barbell Anti Gravity Press",
+    "score": 0.54,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Arnold_Dumbbell_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-arnold-press.gif",
+    "name": "Dumbbell Arnold Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Axle_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-deadlift.gif",
+    "name": "Barbell Deadlift",
+    "score": 0.293,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Balance_Board.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/balance-board.gif",
+    "name": "Balance Board",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ball_Leg_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-bicep-curl-on-exercise-ball-with-leg-raised.gif",
+    "name": "Dumbbell Bicep Curl On Exercise Ball With Leg Raised",
+    "score": 0.56,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Band_Good_Morning.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/barbell-good-morning.gif",
+    "name": "Barbell Good Morning",
+    "score": 0.37,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Band_Good_Morning_Pull_Through.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/band-pull-through.gif",
+    "name": "Band Pull Through",
+    "score": 0.6,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Band_Hip_Adductions.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/band-hip-lift.gif",
+    "name": "Band Hip Lift",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Band_Skull_Crusher.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/band-squat.gif",
+    "name": "Band Squat",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Bench_Press_-_Medium_Grip.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-bench-press.gif",
+    "name": "Barbell Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-curl.gif",
+    "name": "Barbell Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Curls_Lying_Against_An_Incline.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-prone-incline-curl.gif",
+    "name": "Barbell Prone Incline Curl",
+    "score": 0.44,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-deadlift.gif",
+    "name": "Barbell Deadlift",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Full_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-full-squat.gif",
+    "name": "Barbell Full Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Glute_Bridge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-glute-bridge.gif",
+    "name": "Barbell Glute Bridge",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Guillotine_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-guillotine-bench-press.gif",
+    "name": "Barbell Guillotine Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Hack_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-hack-squat.gif",
+    "name": "Barbell Hack Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Hip_Thrust.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-lying-lifting-on-hip.gif",
+    "name": "Barbell Lying Lifting On Hip",
+    "score": 0.39,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Incline_Bench_Press_-_Medium_Grip.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-incline-bench-press.gif",
+    "name": "Barbell Incline Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Lunge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-lunge.gif",
+    "name": "Barbell Lunge",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Seated_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/barbell-seated-calf-raise.gif",
+    "name": "Barbell Seated Calf Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/barbell-pullover-to-press.gif",
+    "name": "Barbell Pullover To Press",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Shrug.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/traps/barbell-shrug.gif",
+    "name": "Barbell Shrug",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Shrug_Behind_The_Back.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/traps/barbell-shrug.gif",
+    "name": "Barbell Shrug",
+    "score": 0.41,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Side_Split_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/barbell-side-split-squat.gif",
+    "name": "Barbell Side Split Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-full-squat.gif",
+    "name": "Barbell Full Squat",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Squat_To_A_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/barbell-bench-squat.gif",
+    "name": "Barbell Bench Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Barbell_Walking_Lunge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-lunge.gif",
+    "name": "Barbell Lunge",
+    "score": 0.667,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bench_Dips.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/bench-dip-on-floor.gif",
+    "name": "Bench Dip On Floor",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bench_Press_-_Powerlifting.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/band-bench-press.gif",
+    "name": "Band Bench Press",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bench_Press_-_With_Bands.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/band-bench-press.gif",
+    "name": "Band Bench Press",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bench_Press_with_Chains.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/band-bench-press.gif",
+    "name": "Band Bench Press",
+    "score": 0.37,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent-Arm_Dumbbell_Pullover.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-straight-arm-pullover.gif",
+    "name": "Dumbbell Straight Arm Pullover",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent_Over_Barbell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/barbell-bent-over-row.gif",
+    "name": "Barbell Bent Over Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent_Over_Low-Pulley_Side_Lateral.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/barbell-side-bent-v-2.gif",
+    "name": "Barbell Side Bent v2",
+    "score": 0.15,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent_Over_One-Arm_Long_Bar_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/barbell-one-arm-bent-over-row.gif",
+    "name": "Barbell One Arm Bent Over Row",
+    "score": 0.562,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent_Over_Two-Arm_Long_Bar_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/lever-bent-over-row-with-v-bar.gif",
+    "name": "Lever Bent Over Row With V Bar",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bent_Over_Two-Dumbbell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/dumbbell-bent-over-row.gif",
+    "name": "Dumbbell Bent Over Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Board_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/balance-board.gif",
+    "name": "Balance Board",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Body-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/body-up.gif",
+    "name": "Body Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bodyweight_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/bodyweight-drop-jump-squat.gif",
+    "name": "Bodyweight Drop Jump Squat",
+    "score": 0.65,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Bosu_Ball_Cable_Crunch_With_Side_Bends.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-side-bend-crunch-bosu-ball.gif",
+    "name": "Cable Side Bend Crunch Bosu Ball",
+    "score": 0.75,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Box_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/potty-squat.gif",
+    "name": "Potty Squat",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Box_Squat_with_Bands.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/potty-squat.gif",
+    "name": "Potty Squat",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Box_Squat_with_Chains.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/potty-squat.gif",
+    "name": "Potty Squat",
+    "score": 0.185,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Butt_Lift_Bridge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/butt-ups.gif",
+    "name": "Butt Ups",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Butterfly.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/adductors/butterfly-yoga-pose.gif",
+    "name": "Butterfly Yoga Pose",
+    "score": 0.533,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Chest_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-seated-chest-press.gif",
+    "name": "Cable Seated Chest Press",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Crossover.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-rope-crossover-seated-row.gif",
+    "name": "Cable Rope Crossover Seated Row",
+    "score": 0.49,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-kneeling-crunch.gif",
+    "name": "Cable Kneeling Crunch",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Hammer_Curls_-_Rope_Attachment.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-hammer-curl-with-rope.gif",
+    "name": "Cable Hammer Curl With Rope",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Hip_Adduction.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/adductors/cable-hip-adduction.gif",
+    "name": "Cable Hip Adduction",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Incline_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-incline-triceps-extension.gif",
+    "name": "Cable Incline Triceps Extension",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Iron_Cross.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-cross-over-variation.gif",
+    "name": "Cable Cross Over Variation",
+    "score": 0.48,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Judo_Flip.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-judo-flip.gif",
+    "name": "Cable Judo Flip",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Lying_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-lying-triceps-extension-v-2.gif",
+    "name": "Cable Lying Triceps Extension v2",
+    "score": 0.7,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_One_Arm_Tricep_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-one-arm-tricep-pushdown.gif",
+    "name": "Cable One Arm Tricep Pushdown",
+    "score": 0.707,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Preacher_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-preacher-curl.gif",
+    "name": "Cable Preacher Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Reverse_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-reverse-crunch.gif",
+    "name": "Cable Reverse Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Rope_Overhead_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-overhead-triceps-extension-rope-attachment.gif",
+    "name": "Cable Overhead Triceps Extension Rope Attachment",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Russian_Twists.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-russian-twists-on-stability-ball.gif",
+    "name": "Cable Russian Twists On Stability Ball",
+    "score": 0.72,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Seated_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-seated-crunch.gif",
+    "name": "Cable Seated Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Seated_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-seated-rear-lateral-raise.gif",
+    "name": "Cable Seated Rear Lateral Raise",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cable_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/cable-wrist-curl.gif",
+    "name": "Cable Wrist Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Calf_Press_On_The_Leg_Press_Machine.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/sled-calf-press-on-leg-press.gif",
+    "name": "Sled Calf Press On Leg Press",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Calf_Raise_On_A_Dumbbell.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/dumbbell-seated-calf-raise.gif",
+    "name": "Dumbbell Seated Calf Raise",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Carioca_Quick_Step.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/cardio/ski-step.gif",
+    "name": "Ski Step",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Chair_Leg_Extended_Stretch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/chair-leg-extended-stretch.gif",
+    "name": "Chair Leg Extended Stretch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Chair_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/smith-chair-squat.gif",
+    "name": "Smith Chair Squat",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Chin-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/chin-up.gif",
+    "name": "Chin Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Clean_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/power-clean.gif",
+    "name": "Power Clean",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_Barbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-close-grip-bench-press.gif",
+    "name": "Barbell Close Grip Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_Dumbbell_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-close-grip-press.gif",
+    "name": "Dumbbell Close Grip Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_EZ-Bar_Curl_with_Band.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/ez-bar-seated-close-grip-concentration-curl.gif",
+    "name": "Ez Bar Seated Close Grip Concentration Curl",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_EZ_Bar_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/ez-bar-seated-close-grip-concentration-curl.gif",
+    "name": "Ez Bar Seated Close Grip Concentration Curl",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_Front_Lat_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/band-close-grip-pulldown.gif",
+    "name": "Band Close Grip Pulldown",
+    "score": 0.25,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Close-Grip_Standing_Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-standing-close-grip-curl.gif",
+    "name": "Barbell Standing Close Grip Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Concentration_Curls.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/band-concentration-curl.gif",
+    "name": "Band Concentration Curl",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cross-Body_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cross-body-crunch.gif",
+    "name": "Cross Body Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Cross_Body_Hammer_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-cross-body-hammer-curl.gif",
+    "name": "Dumbbell Cross Body Hammer Curl",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Crunch_-_Hands_Overhead.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-hands-overhead.gif",
+    "name": "Crunch Hands Overhead",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Crunch_-_Legs_On_Exercise_Ball.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-on-stability-ball.gif",
+    "name": "Crunch On Stability Ball",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Crunches.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-floor.gif",
+    "name": "Crunch Floor",
+    "score": 0.65,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Deadlift_with_Bands.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-deadlift.gif",
+    "name": "Barbell Deadlift",
+    "score": 0.293,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Barbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-decline-bench-press.gif",
+    "name": "Barbell Decline Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Close-Grip_Bench_To_Skull_Crusher.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-decline-close-grip-to-skull-press.gif",
+    "name": "Barbell Decline Close Grip To Skull Press",
+    "score": 0.39,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/decline-crunch.gif",
+    "name": "Decline Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Dumbbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-decline-bench-press.gif",
+    "name": "Dumbbell Decline Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Dumbbell_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-decline-fly.gif",
+    "name": "Dumbbell Decline Fly",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_EZ_Bar_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/ez-barbell-decline-triceps-extension.gif",
+    "name": "Ez Barbell Decline Triceps Extension",
+    "score": 0.617,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Oblique_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/decline-crunch.gif",
+    "name": "Decline Crunch",
+    "score": 0.667,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Push-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/decline-push-up.gif",
+    "name": "Decline Push Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Reverse_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/decline-crunch.gif",
+    "name": "Decline Crunch",
+    "score": 0.577,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Decline_Smith_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/smith-decline-bench-press.gif",
+    "name": "Smith Decline Bench Press",
+    "score": 0.825,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dip_Machine.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/chest-dip.gif",
+    "name": "Chest Dip",
+    "score": 0.65,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dips_-_Chest_Version.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/chest-dip.gif",
+    "name": "Chest Dip",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dips_-_Triceps_Version.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/triceps-dip.gif",
+    "name": "Triceps Dip",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Downward_Facing_Balance.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/balance-board.gif",
+    "name": "Balance Board",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Drag_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-drag-curl.gif",
+    "name": "Barbell Drag Curl",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Alternate_Bicep_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-alternate-biceps-curl.gif",
+    "name": "Dumbbell Alternate Biceps Curl",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-bench-press.gif",
+    "name": "Dumbbell Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Bench_Press_with_Neutral_Grip.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-neutral-grip-bench-press.gif",
+    "name": "Dumbbell Neutral Grip Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Bicep_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-lunge-with-bicep-curl.gif",
+    "name": "Dumbbell Lunge With Bicep Curl",
+    "score": 0.825,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Clean.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-clean.gif",
+    "name": "Dumbbell Clean",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-fly.gif",
+    "name": "Dumbbell Fly",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Incline_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/dumbbell-incline-row.gif",
+    "name": "Dumbbell Incline Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Incline_Shoulder_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/serratus-anterior/dumbbell-incline-shoulder-raise.gif",
+    "name": "Dumbbell Incline Shoulder Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Lunges.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-lunge.gif",
+    "name": "Dumbbell Lunge",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-lying-one-arm-rear-lateral-raise.gif",
+    "name": "Dumbbell Lying One Arm Rear Lateral Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_One-Arm_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-one-arm-shoulder-press.gif",
+    "name": "Dumbbell One Arm Shoulder Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_One-Arm_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-one-arm-triceps-extension-on-bench.gif",
+    "name": "Dumbbell One Arm Triceps Extension On Bench",
+    "score": 0.883,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_One-Arm_Upright_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-one-arm-upright-row.gif",
+    "name": "Dumbbell One Arm Upright Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Prone_Incline_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-prone-incline-curl.gif",
+    "name": "Dumbbell Prone Incline Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Rear_Lunge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-rear-lunge.gif",
+    "name": "Dumbbell Rear Lunge",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Seated_One-Leg_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/dumbbell-seated-one-leg-calf-raise.gif",
+    "name": "Dumbbell Seated One Leg Calf Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-seated-shoulder-press.gif",
+    "name": "Dumbbell Seated Shoulder Press",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Shrug.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/traps/dumbbell-shrug.gif",
+    "name": "Dumbbell Shrug",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Side_Bend.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/dumbbell-side-bend.gif",
+    "name": "Dumbbell Side Bend",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Dumbbell_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-squat.gif",
+    "name": "Dumbbell Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "EZ-Bar_Skullcrusher.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/ez-bar-french-press-on-exercise-ball.gif",
+    "name": "Ez Bar French Press On Exercise Ball",
+    "score": 0.433,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Elevated_Back_Lunge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/lunge-with-twist.gif",
+    "name": "Lunge With Twist",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Exercise_Ball_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/crunch-on-stability-ball.gif",
+    "name": "Crunch On Stability Ball",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Extended_Range_One-Arm_Kettlebell_Floor_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/kettlebell-extended-range-one-arm-press-on-floor.gif",
+    "name": "Kettlebell Extended Range One Arm Press On Floor",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "External_Rotation.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-upright-shoulder-external-rotation.gif",
+    "name": "Dumbbell Upright Shoulder External Rotation",
+    "score": 0.49,
+    "source": "ExerciseGymGifsDB"
+  },
+  "External_Rotation_with_Cable.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-standing-shoulder-external-rotation.gif",
+    "name": "Cable Standing Shoulder External Rotation",
+    "score": 0.63,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Face_Pull.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/pull-up.gif",
+    "name": "Pull Up",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Farmers_Walk.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/farmers-walk.gif",
+    "name": "Farmers Walk",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Flat_Bench_Cable_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-bench-press.gif",
+    "name": "Cable Bench Press",
+    "score": 0.43,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Flat_Bench_Lying_Leg_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/lying-leg-raise-flat-bench.gif",
+    "name": "Lying Leg Raise Flat Bench",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Floor_Glute-Ham_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/glute-ham-raise.gif",
+    "name": "Glute Ham Raise",
+    "score": 0.75,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Flutter_Kicks.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/flutter-kicks.gif",
+    "name": "Flutter Kicks",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Frankenstein_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/frankenstein-squat.gif",
+    "name": "Frankenstein Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Barbell_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-front-squat.gif",
+    "name": "Barbell Front Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Barbell_Squat_To_A_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/barbell-bench-front-squat.gif",
+    "name": "Barbell Bench Front Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Cable_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-front-raise.gif",
+    "name": "Cable Front Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Dumbbell_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-front-raise.gif",
+    "name": "Dumbbell Front Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Incline_Dumbbell_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-front-raise.gif",
+    "name": "Dumbbell Front Raise",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Front_Raise_And_Pullover.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-front-raise-and-pullover.gif",
+    "name": "Barbell Front Raise And Pullover",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Full_Range-Of-Motion_Lat_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-lat-pulldown-full-range-of-motion.gif",
+    "name": "Cable Lat Pulldown Full Range Of Motion",
+    "score": 0.793,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Glute_Kickback.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/glute-bridge-march.gif",
+    "name": "Glute Bridge March",
+    "score": 0.325,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Good_Morning.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/barbell-good-morning.gif",
+    "name": "Barbell Good Morning",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Good_Morning_off_Pins.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/barbell-good-morning.gif",
+    "name": "Barbell Good Morning",
+    "score": 0.34,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Gorilla_Chin_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/gorilla-chin.gif",
+    "name": "Gorilla Chin",
+    "score": 0.667,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Groin_and_Back_Stretch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/back-pec-stretch.gif",
+    "name": "Back Pec Stretch",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Groiners.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/lever-seated-hip-abduction.gif",
+    "name": "Lever Seated Hip Abduction",
+    "score": 0,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hack_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-hack-squat.gif",
+    "name": "Barbell Hack Squat",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hammer_Grip_Incline_DB_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-incline-hammer-press.gif",
+    "name": "Dumbbell Incline Hammer Press",
+    "score": 0.44,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hanging_Bar_Good_Morning.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/barbell-good-morning.gif",
+    "name": "Barbell Good Morning",
+    "score": 0.34,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hanging_Leg_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/hanging-leg-raise.gif",
+    "name": "Hanging Leg Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hip_Extension_with_Bands.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/bench-hip-extension.gif",
+    "name": "Bench Hip Extension",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hip_Lift_with_Band.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/band-hip-lift.gif",
+    "name": "Band Hip Lift",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Hyperextensions_With_No_Hyperextension_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/spine/hyperextension-on-bench.gif",
+    "name": "Hyperextension On Bench",
+    "score": 0.5,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Barbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/ez-barbell-incline-triceps-extension.gif",
+    "name": "Ez Barbell Incline Triceps Extension",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Cable_Chest_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-incline-bench-press.gif",
+    "name": "Cable Incline Bench Press",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Cable_Flye.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-incline-pushdown.gif",
+    "name": "Cable Incline Pushdown",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Dumbbell_Bench_With_Palms_Facing_In.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-palms-in-incline-bench-press.gif",
+    "name": "Dumbbell Palms In Incline Bench Press",
+    "score": 0.707,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Dumbbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-incline-curl.gif",
+    "name": "Dumbbell Incline Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Dumbbell_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-incline-fly.gif",
+    "name": "Dumbbell Incline Fly",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Dumbbell_Flyes_-_With_A_Twist.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/dumbbell-incline-fly.gif",
+    "name": "Dumbbell Incline Fly",
+    "score": 0.75,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Incline_Push-Up_Close-Grip.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/incline-close-grip-push-up.gif",
+    "name": "Incline Close Grip Push Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Inverted_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/inverted-row.gif",
+    "name": "Inverted Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kettlebell_One-Legged_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/kettlebell-one-arm-jerk.gif",
+    "name": "Kettlebell One Arm Jerk",
+    "score": 0.383,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Knee_Across_The_Body.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/elbow-to-knee.gif",
+    "name": "Elbow To Knee",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kneeling_Cable_Crunch_With_Alternating_Oblique_Twists.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-kneeling-crunch.gif",
+    "name": "Cable Kneeling Crunch",
+    "score": 0.41,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kneeling_High_Pulley_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-high-row-kneeling.gif",
+    "name": "Cable High Row Kneeling",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kneeling_Jump_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/kneeling-jump-squat.gif",
+    "name": "Kneeling Jump Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kneeling_Single-Arm_High_Pulley_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-one-arm-straight-back-high-row-kneeling.gif",
+    "name": "Cable One Arm Straight Back High Row Kneeling",
+    "score": 0.549,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Kneeling_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/kneeling-jump-squat.gif",
+    "name": "Kneeling Jump Squat",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lateral_Bound.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/landmine-lateral-raise.gif",
+    "name": "Landmine Lateral Raise",
+    "score": 0.325,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leg_Extensions.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/lever-leg-extension.gif",
+    "name": "Lever Leg Extension",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leg_Lift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/reverse-plank-with-leg-lift.gif",
+    "name": "Reverse Plank With Leg Lift",
+    "score": 0.56,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leg_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-leg-press.gif",
+    "name": "Smith Leg Press",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leverage_Decline_Chest_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/lever-decline-chest-press.gif",
+    "name": "Lever Decline Chest Press",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leverage_High_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/lever-high-row.gif",
+    "name": "Lever High Row",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leverage_Iso_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/inverted-row.gif",
+    "name": "Inverted Row",
+    "score": 0.275,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Leverage_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/band-shoulder-press.gif",
+    "name": "Band Shoulder Press",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Low_Cable_Crossover.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/cable-low-fly.gif",
+    "name": "Cable Low Fly",
+    "score": 0.55,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lunge_Sprint.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-sprint-lunge.gif",
+    "name": "Smith Sprint Lunge",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Bent_Leg_Groin.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/bent-knee-lying-twist-male.gif",
+    "name": "Bent Knee Lying Twist Male",
+    "score": 0.35,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Cable_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-lying-bicep-curl.gif",
+    "name": "Cable Lying Bicep Curl",
+    "score": 0.825,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Cambered_Barbell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cambered-bar-lying-row.gif",
+    "name": "Cambered Bar Lying Row",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Close-Grip_Bar_Curl_On_High_Pulley.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-lying-close-grip-curl.gif",
+    "name": "Cable Lying Close Grip Curl",
+    "score": 0.36,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Close-Grip_Barbell_Triceps_Extension_Behind_The_Head.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-lying-close-grip-triceps-extension.gif",
+    "name": "Barbell Lying Close Grip Triceps Extension",
+    "score": 0.624,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Close-Grip_Barbell_Triceps_Press_To_Chin.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-lying-close-grip-press.gif",
+    "name": "Barbell Lying Close Grip Press",
+    "score": 0.667,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Dumbbell_Tricep_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-lying-triceps-extension.gif",
+    "name": "Dumbbell Lying Triceps Extension",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Glute.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/assisted-lying-glutes-stretch.gif",
+    "name": "Assisted Lying Glutes Stretch",
+    "score": 0.65,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Hamstring.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/lying-elbow-to-knee.gif",
+    "name": "Lying Elbow To Knee",
+    "score": 0.325,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_High_Bench_Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-lying-preacher-curl.gif",
+    "name": "Barbell Lying Preacher Curl",
+    "score": 0.44,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Leg_Curls.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/lever-lying-leg-curl.gif",
+    "name": "Lever Lying Leg Curl",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_Machine_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/sled-lying-squat.gif",
+    "name": "Sled Lying Squat",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_One-Arm_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-lying-one-arm-rear-lateral-raise.gif",
+    "name": "Dumbbell Lying One Arm Rear Lateral Raise",
+    "score": 0.62,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Lying_T-Bar_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cambered-bar-lying-row.gif",
+    "name": "Cambered Bar Lying Row",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Machine_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/band-bench-press.gif",
+    "name": "Band Bench Press",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Machine_Bicep_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/lever-bicep-curl.gif",
+    "name": "Lever Bicep Curl",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Machine_Shoulder_Military_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/band-shoulder-press.gif",
+    "name": "Band Shoulder Press",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Machine_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/lever-triceps-extension.gif",
+    "name": "Lever Triceps Extension",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Middle_Back_Shrug.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/traps/smith-back-shrug.gif",
+    "name": "Smith Back Shrug",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Mixed_Grip_Chin.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/mixed-grip-chin-up.gif",
+    "name": "Mixed Grip Chin Up",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Narrow_Stance_Leg_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-leg-press.gif",
+    "name": "Smith Leg Press",
+    "score": 0.34,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Dumbbell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-one-arm-upright-row.gif",
+    "name": "Dumbbell One Arm Upright Row",
+    "score": 0.86,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_High-Pulley_Cable_Side_Bends.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-one-arm-curl.gif",
+    "name": "Cable One Arm Curl",
+    "score": 0.301,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Incline_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-incline-one-arm-lateral-raise.gif",
+    "name": "Dumbbell Incline One Arm Lateral Raise",
+    "score": 0.793,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Kettlebell_Clean.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/kettlebell-one-arm-clean-and-jerk.gif",
+    "name": "Kettlebell One Arm Clean And Jerk",
+    "score": 0.86,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Kettlebell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/kettlebell-one-arm-row.gif",
+    "name": "Kettlebell One Arm Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Long_Bar_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/one-arm-towel-row.gif",
+    "name": "One Arm Towel Row",
+    "score": 0.53,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Overhead_Kettlebell_Squats.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/kettlebell-one-arm-jerk.gif",
+    "name": "Kettlebell One Arm Jerk",
+    "score": 0.44,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Arm_Side_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-one-arm-side-deadlift.gif",
+    "name": "Barbell One Arm Side Deadlift",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One-Legged_Cable_Kickback.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-kickback.gif",
+    "name": "Cable Kickback",
+    "score": 0.41,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Chin-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/one-arm-chin-up.gif",
+    "name": "One Arm Chin Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Dumbbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-one-arm-shoulder-press.gif",
+    "name": "Dumbbell One Arm Shoulder Press",
+    "score": 0.707,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Dumbbell_Preacher_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-one-arm-zottman-preacher-curl.gif",
+    "name": "Dumbbell One Arm Zottman Preacher Curl",
+    "score": 0.883,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Lat_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-one-arm-pulldown.gif",
+    "name": "Cable One Arm Pulldown",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Pronated_Dumbbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-lying-one-arm-pronated-triceps-extension.gif",
+    "name": "Dumbbell Lying One Arm Pronated Triceps Extension",
+    "score": 0.81,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Arm_Supinated_Dumbbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-lying-one-arm-supinated-triceps-extension.gif",
+    "name": "Dumbbell Lying One Arm Supinated Triceps Extension",
+    "score": 0.81,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Knee_To_Chest.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/medicine-ball-chest-push-single-response.gif",
+    "name": "Medicine Ball Chest Push Single Response",
+    "score": 0.4,
+    "source": "ExerciseGymGifsDB"
+  },
+  "One_Leg_Barbell_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/barbell-one-leg-squat.gif",
+    "name": "Barbell One Leg Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Overhead_Cable_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-overhead-curl.gif",
+    "name": "Cable Overhead Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Pallof_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/band-horizontal-pallof-press.gif",
+    "name": "Band Horizontal Pallof Press",
+    "score": 0.56,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Pallof_Press_With_Rotation.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/band-horizontal-pallof-press.gif",
+    "name": "Band Horizontal Pallof Press",
+    "score": 0.39,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Palms-Down_Dumbbell_Wrist_Curl_Over_A_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/dumbbell-over-bench-wrist-curl.gif",
+    "name": "Dumbbell Over Bench Wrist Curl",
+    "score": 0.714,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Palms-Down_Wrist_Curl_Over_A_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/barbell-palms-down-wrist-curl-over-a-bench.gif",
+    "name": "Barbell Palms Down Wrist Curl Over A Bench",
+    "score": 0.81,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Palms-Up_Barbell_Wrist_Curl_Over_A_Bench.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/barbell-palms-up-wrist-curl-over-a-bench.gif",
+    "name": "Barbell Palms Up Wrist Curl Over A Bench",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Physioball_Hip_Bridge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/side-bridge-hip-abduction.gif",
+    "name": "Side Bridge Hip Abduction",
+    "score": 0.39,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Piriformis-SMR.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/seated-piriformis-stretch.gif",
+    "name": "Seated Piriformis Stretch",
+    "score": 0.235,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Plank.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/power-point-plank.gif",
+    "name": "Power Point Plank",
+    "score": 0.533,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Plyo_Kettlebell_Pushups.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/kettlebell-plyo-push-up.gif",
+    "name": "Kettlebell Plyo Push Up",
+    "score": 0.48,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Preacher_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-preacher-curl.gif",
+    "name": "Barbell Preacher Curl",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Preacher_Hammer_Dumbbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-alternate-hammer-preacher-curl.gif",
+    "name": "Dumbbell Alternate Hammer Preacher Curl",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Press_Sit-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/barbell-press-sit-up.gif",
+    "name": "Barbell Press Sit Up",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Pull_Through.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/band-pull-through.gif",
+    "name": "Band Pull Through",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Pullups.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/pull-up.gif",
+    "name": "Lever Seated Hip Abduction",
+    "score": 0,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Pushups.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/push-up.gif",
+    "name": "Lever Seated Hip Abduction",
+    "score": 0,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Band_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/band-bench-press.gif",
+    "name": "Band Bench Press",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-reverse-curl.gif",
+    "name": "Barbell Reverse Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Barbell_Preacher_Curls.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-reverse-preacher-curl.gif",
+    "name": "Barbell Reverse Preacher Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Cable_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-reverse-curl.gif",
+    "name": "Cable Reverse Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/reverse-crunch.gif",
+    "name": "Reverse Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/band-reverse-fly.gif",
+    "name": "Band Reverse Fly",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Flyes_With_External_Rotation.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-rotation-reverse-fly.gif",
+    "name": "Dumbbell Rotation Reverse Fly",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Grip_Bent-Over_Rows.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/barbell-reverse-grip-bent-over-row.gif",
+    "name": "Barbell Reverse Grip Bent Over Row",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Grip_Triceps_Pushdown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-reverse-grip-triceps-pushdown-sz-bar-with-arm-blaster.gif",
+    "name": "Cable Reverse Grip Triceps Pushdown Sz Bar With Arm Blaster",
+    "score": 0.473,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Hyperextension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/lever-reverse-hyperextension.gif",
+    "name": "Lever Reverse Hyperextension",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Reverse_Machine_Flyes.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/band-reverse-fly.gif",
+    "name": "Band Reverse Fly",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Ring_Dips.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/ring-dips.gif",
+    "name": "Ring Dips",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Rocking_Standing_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/barbell-standing-rocking-leg-calf-raise.gif",
+    "name": "Barbell Standing Rocking Leg Calf Raise",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Romanian_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-romanian-deadlift.gif",
+    "name": "Barbell Romanian Deadlift",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Romanian_Deadlift_from_Deficit.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-romanian-deadlift.gif",
+    "name": "Barbell Romanian Deadlift",
+    "score": 0.34,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Rope_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-standing-crunch-with-rope-attachment.gif",
+    "name": "Cable Standing Crunch With Rope Attachment",
+    "score": 0.47,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Rope_Straight-Arm_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-straight-arm-pulldown-with-rope.gif",
+    "name": "Cable Straight Arm Pulldown With Rope",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Russian_Twist.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/russian-twist.gif",
+    "name": "Russian Twist",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Barbell_Military_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/barbell-seated-behind-head-military-press.gif",
+    "name": "Barbell Seated Behind Head Military Press",
+    "score": 0.677,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-seated-bent-over-triceps-extension.gif",
+    "name": "Dumbbell Seated Bent Over Triceps Extension",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Cable_Rows.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-seated-row.gif",
+    "name": "Cable Seated Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/barbell-seated-calf-raise.gif",
+    "name": "Barbell Seated Calf Raise",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Close-Grip_Concentration_Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-seated-close-grip-concentration-curl.gif",
+    "name": "Barbell Seated Close Grip Concentration Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Glute.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/seated-glute-stretch.gif",
+    "name": "Seated Glute Stretch",
+    "score": 0.767,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Leg_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/lever-seated-leg-curl.gif",
+    "name": "Lever Seated Leg Curl",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/dumbbell-one-arm-seated-neutral-wrist-curl.gif",
+    "name": "Dumbbell One Arm Seated Neutral Wrist Curl",
+    "score": 0.602,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/dumbbell-seated-palms-up-wrist-curl.gif",
+    "name": "Dumbbell Seated Palms Up Wrist Curl",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_One-arm_Cable_Pulley_Rows.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/cable-seated-one-arm-alternate-row.gif",
+    "name": "Cable Seated One Arm Alternate Row",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Palm-Up_Barbell_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/barbell-palms-up-wrist-curl-over-a-bench.gif",
+    "name": "Barbell Palms Up Wrist Curl Over A Bench",
+    "score": 0.421,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Side_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-seated-lateral-raise.gif",
+    "name": "Dumbbell Seated Lateral Raise",
+    "score": 0.465,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Seated_Two-Arm_Palms-Up_Low-Pulley_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/dumbbell-seated-palms-up-wrist-curl.gif",
+    "name": "Dumbbell Seated Palms Up Wrist Curl",
+    "score": 0.486,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Side_Lateral_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-lateral-raise.gif",
+    "name": "Landmine Lateral Raise",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Side_Leg_Raises.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/hanging-leg-raise.gif",
+    "name": "Hanging Leg Raise",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Single-Arm_Cable_Crossover.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-one-arm-curl.gif",
+    "name": "Cable One Arm Curl",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Single-Leg_High_Box_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/one-leg-squat.gif",
+    "name": "One Leg Squat",
+    "score": 0.6,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Single_Leg_Glute_Bridge.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/single-leg-bridge-with-outstretched-leg.gif",
+    "name": "Single Leg Bridge With Outstretched Leg",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Behind_the_Back_Shrug.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/traps/smith-back-shrug.gif",
+    "name": "Smith Back Shrug",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/smith-bench-press.gif",
+    "name": "Smith Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Bent_Over_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/smith-bent-over-row.gif",
+    "name": "Smith Bent Over Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/smith-reverse-calf-raises.gif",
+    "name": "Smith Reverse Calf Raises",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Close-Grip_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/smith-close-grip-bench-press.gif",
+    "name": "Smith Close Grip Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Incline_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/smith-incline-bench-press.gif",
+    "name": "Smith Incline Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Leg_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-leg-press.gif",
+    "name": "Smith Leg Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_One-Arm_Upright_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/smith-one-arm-row.gif",
+    "name": "Smith One Arm Row",
+    "score": 0.8,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Overhead_Shoulder_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/smith-shoulder-press.gif",
+    "name": "Smith Shoulder Press",
+    "score": 0.66,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Pistol_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-squat.gif",
+    "name": "Smith Squat",
+    "score": 0.667,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Reverse_Calf_Raises.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/smith-reverse-calf-raises.gif",
+    "name": "Smith Reverse Calf Raises",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-squat.gif",
+    "name": "Smith Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Stiff-Legged_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/smith-deadlift.gif",
+    "name": "Smith Deadlift",
+    "score": 0.5,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Machine_Upright_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/smith-upright-row.gif",
+    "name": "Smith Upright Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Smith_Single-Leg_Split_Squat.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/smith-single-leg-split-squat.gif",
+    "name": "Smith Single Leg Split Squat",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Split_Squat_with_Dumbbells.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/quads/dumbbell-step-up-split-squat.gif",
+    "name": "Dumbbell Step Up Split Squat",
+    "score": 0.72,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Alternating_Dumbbell_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-standing-alternating-tricep-kickback.gif",
+    "name": "Dumbbell Standing Alternating Tricep Kickback",
+    "score": 0.575,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Barbell_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/barbell-standing-calf-raise.gif",
+    "name": "Barbell Standing Calf Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-standing-bent-over-one-arm-triceps-extension.gif",
+    "name": "Dumbbell Standing Bent Over One Arm Triceps Extension",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Biceps_Cable_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-standing-inner-curl.gif",
+    "name": "Cable Standing Inner Curl",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Calf_Raises.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/bodyweight-standing-calf-raise.gif",
+    "name": "Bodyweight Standing Calf Raise",
+    "score": 0.825,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Concentration_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-standing-concentration-curl.gif",
+    "name": "Barbell Standing Concentration Curl",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Dumbbell_Calf_Raise.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/calves/dumbbell-standing-calf-raise.gif",
+    "name": "Dumbbell Standing Calf Raise",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Dumbbell_Reverse_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/dumbbell-standing-reverse-curl.gif",
+    "name": "Dumbbell Standing Reverse Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Front_Barbell_Raise_Over_Head.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/barbell-standing-front-raise-over-head.gif",
+    "name": "Barbell Standing Front Raise Over Head",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Hamstring_and_Calf_Stretch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/standing-hamstring-and-calf-stretch-with-strap.gif",
+    "name": "Standing Hamstring And Calf Stretch With Strap",
+    "score": 0.86,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Leg_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/hamstrings/standing-single-leg-curl.gif",
+    "name": "Standing Single Leg Curl",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Low-Pulley_One-Arm_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-standing-one-arm-triceps-extension.gif",
+    "name": "Cable Standing One Arm Triceps Extension",
+    "score": 0.562,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Military_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/smith-standing-military-press.gif",
+    "name": "Smith Standing Military Press",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_One-Arm_Cable_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/cable-one-arm-curl.gif",
+    "name": "Cable One Arm Curl",
+    "score": 0.71,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Overhead_Barbell_Triceps_Extension.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/barbell-standing-overhead-triceps-extension.gif",
+    "name": "Barbell Standing Overhead Triceps Extension",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Palm-In_One-Arm_Dumbbell_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/dumbbell-standing-one-arm-palm-in-press.gif",
+    "name": "Dumbbell Standing One Arm Palm In Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Palms-Up_Barbell_Behind_The_Back_Wrist_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/forearms/barbell-standing-back-wrist-curl.gif",
+    "name": "Barbell Standing Back Wrist Curl",
+    "score": 0.535,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Standing_Rope_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/cable-standing-crunch-with-rope-attachment.gif",
+    "name": "Cable Standing Crunch With Rope Attachment",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Stiff-Legged_Barbell_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/barbell-deadlift.gif",
+    "name": "Barbell Deadlift",
+    "score": 0.5,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Stiff-Legged_Dumbbell_Deadlift.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/glutes/dumbbell-stiff-leg-deadlift.gif",
+    "name": "Dumbbell Stiff Leg Deadlift",
+    "score": 0.645,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Straight-Arm_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-straight-arm-pulldown.gif",
+    "name": "Cable Straight Arm Pulldown",
+    "score": 0.735,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Suspended_Reverse_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/suspended-reverse-crunch.gif",
+    "name": "Suspended Reverse Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "T-Bar_Row_with_Handle.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/upper-back/lever-t-bar-row.gif",
+    "name": "Lever T Bar Row",
+    "score": 0.555,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Thigh_Abductor.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abductors/straight-leg-outer-hip-abductor.gif",
+    "name": "Straight Leg Outer Hip Abductor",
+    "score": 0.267,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Thigh_Adductor.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/adductors/assisted-side-lying-adductor-stretch.gif",
+    "name": "Assisted Side Lying Adductor Stretch",
+    "score": 0.087,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Tricep_Dumbbell_Kickback.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/dumbbell-tricep-kickback-with-stork-stance.gif",
+    "name": "Dumbbell Tricep Kickback With Stork Stance",
+    "score": 0.72,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Triceps_Overhead_Extension_with_Rope.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-overhead-triceps-extension-rope-attachment.gif",
+    "name": "Cable Overhead Triceps Extension Rope Attachment",
+    "score": 0.77,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Triceps_Pushdown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-triceps-pushdown-v-bar.gif",
+    "name": "Cable Triceps Pushdown V Bar",
+    "score": 0.49,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Triceps_Pushdown_-_Rope_Attachment.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/triceps/cable-pushdown-with-rope-attachment.gif",
+    "name": "Cable Pushdown With Rope Attachment",
+    "score": 0.46,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Tuck_Crunch.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/abs/tuck-crunch.gif",
+    "name": "Tuck Crunch",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Upright_Barbell_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/barbell-upright-row.gif",
+    "name": "Barbell Upright Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Upright_Cable_Row.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/delts/cable-upright-row.gif",
+    "name": "Cable Upright Row",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Wide-Grip_Barbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-wide-bench-press.gif",
+    "name": "Barbell Wide Bench Press",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Wide-Grip_Decline_Barbell_Bench_Press.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/pectorals/barbell-decline-wide-grip-press.gif",
+    "name": "Barbell Decline Wide Grip Press",
+    "score": 0.8,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Wide-Grip_Lat_Pulldown.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/cable-lat-pulldown-full-range-of-motion.gif",
+    "name": "Reverse Grip Machine Lat Pulldown",
+    "score": 0.37,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Wide-Grip_Rear_Pull-Up.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/lats/wide-grip-rear-pull-up.gif",
+    "name": "Wide Grip Rear Pull Up",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  },
+  "Wide-Grip_Standing_Barbell_Curl.jpg": {
+    "url": "https://cdn.jsdelivr.net/gh/JahelCuadrado/ExerciseGymGifsDB@v1.1.0/biceps/barbell-standing-wide-grip-curl.gif",
+    "name": "Barbell Standing Wide Grip Curl",
+    "score": 1,
+    "source": "ExerciseGymGifsDB"
+  }
+}

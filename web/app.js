@@ -9,6 +9,7 @@ const state = {
   query: '',
   group: 'Todos',
   library: [],
+  gifMap: {},
   workouts: [],
   history: [],
   profile: { name: '' },
@@ -153,6 +154,12 @@ function imageForExercise(name, group, explicitImg = null) {
   return imagePathToFile(themeForGroup(group).img);
 }
 
+function gifForExercise(name, group, explicitImg = null) {
+  const imagePath = explicitImg || imageForExercise(name, group);
+  const filename = String(imagePath).split('/').pop();
+  return state.gifMap[filename]?.url || '';
+}
+
 function workoutImage(workout) {
   const days = allDays(workout);
   const firstEx = days[0]?.exercises?.[0];
@@ -182,6 +189,22 @@ function photoBackdrop(imgUrl, group, alt = '') {
     <div class="visual-card-art" style="background:linear-gradient(135deg, ${theme.c1}, ${theme.c2})">
       <img class="media-photo" src="${esc(imgUrl)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
     </div>
+  `;
+}
+
+function exerciseGuide(gifUrl, name) {
+  if (!gifUrl) return '';
+  return `
+    <aside class="exercise-guide" aria-label="Apoio visual do movimento">
+      <div class="exercise-guide-copy">
+        <span class="exercise-guide-kicker">Apoio do movimento</span>
+        <strong>Veja a execução antes da próxima série</strong>
+        <small>GIF demonstrativo · fonte: ExerciseGymGifsDB</small>
+      </div>
+      <div class="exercise-guide-media">
+        <img src="${esc(gifUrl)}" alt="Demonstração animada de ${esc(name)}" loading="lazy" decoding="async" onerror="this.closest('.exercise-guide').remove()" />
+      </div>
+    </aside>
   `;
 }
 
@@ -275,9 +298,16 @@ function workoutExerciseCount(workout) {
 
 async function loadLibrary() {
   try {
-    const response = await fetch('./exercicios.json');
-    state.library = await response.json();
+    const libraryResponse = await fetch('./exercicios.json');
+    state.library = await libraryResponse.json();
+    try {
+      const gifResponse = await fetch('./exercise-gifs.json');
+      state.gifMap = await gifResponse.json();
+    } catch {
+      state.gifMap = {};
+    }
   } catch {
+    state.gifMap = {};
     state.library = [
       { id: '1', nome: 'Supino reto com barra', grupo_muscular: 'Peitoral', subgrupo: 'Médio' },
       { id: '58', nome: 'Puxada frontal aberta (pulley frente)', grupo_muscular: 'Costas', subgrupo: 'Dorsais' },
@@ -789,8 +819,10 @@ function trainView() {
   if (!session) return homeView();
   const activeIndex = Math.min(state.active, Math.max(0, session.exercises.length - 1));
   const exercise = session.exercises[activeIndex];
-  const group = exerciseById(exercise?.exerciseId)?.grupo_muscular || 'Peitoral';
-  const exPhoto = imageForExercise(exercise.name, group);
+  const info = exerciseById(exercise?.exerciseId);
+  const group = info?.grupo_muscular || 'Peitoral';
+  const exPhoto = imageForExercise(exercise.name, group, info?.imagem);
+  const exGif = gifForExercise(exercise.name, group, info?.imagem);
 
   const totalUnits = state.tracking ? currentSessionSets() : session.exercises.length;
   const doneUnits = state.tracking ? completedSets() : session.completedExercises.length;
@@ -855,6 +887,8 @@ function trainView() {
           </div>
         </div>
       </div>
+
+      ${exerciseGuide(exGif, exercise.name)}
 
       <div class="toggle-line">
         <div>
