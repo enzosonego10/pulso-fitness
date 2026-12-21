@@ -1,5 +1,6 @@
-/* PULSO Web: fluxo descobrir -> escolher -> iniciar com persistência local. */
+/* PULSO Web: fluxo descobrir -> escolher -> iniciar com imagens reais e persistência local. */
 const STORAGE_KEY = 'pulso-web:v1';
+const IMG_CDN = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
 const app = document.querySelector('#app');
 const toast = document.querySelector('#toast');
 
@@ -44,30 +45,115 @@ const icons = {
   back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   close: '<path d="M18 6 6 18M6 6l12 12"/>',
-  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   flame: '<path d="M12 22c4 0 7-2.6 7-6.8 0-3.1-1.6-5.4-4.4-8.2.1 2.3-1.1 3.5-2.2 4.2.2-3.5-1.7-6.2-4.2-8.2.2 3.3-3.2 5.5-3.2 9.5C5 18.9 8.1 22 12 22Z"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
   zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7Z"/>'
 };
 
 const GROUP_THEMES = {
-  Peitoral: { c1: '#4930a8', c2: '#1b1931', accent: '#9d82ff', icon: 'dumbbell' },
-  Costas: { c1: '#2e3c8f', c2: '#17192b', accent: '#7da2ff', icon: 'activity' },
-  Ombros: { c1: '#5d2d91', c2: '#1c182c', accent: '#c08dff', icon: 'zap' },
-  Bíceps: { c1: '#4834a6', c2: '#181929', accent: '#a896ff', icon: 'dumbbell' },
-  Antebraço: { c1: '#37367d', c2: '#171826', accent: '#9290ff', icon: 'dumbbell' },
-  Tríceps: { c1: '#572f8f', c2: '#1b1829', accent: '#b78cff', icon: 'zap' },
-  Quadríceps: { c1: '#2a507d', c2: '#151b28', accent: '#5ac8fa', icon: 'flame' },
-  'Posteriores de Coxa': { c1: '#295875', c2: '#151c26', accent: '#54d2c4', icon: 'flame' },
-  Adutores: { c1: '#2b576b', c2: '#151c25', accent: '#64d2ba', icon: 'target' },
-  Glúteos: { c1: '#6c2c7a', c2: '#1d1726', accent: '#e08cff', icon: 'flame' },
-  Panturrilha: { c1: '#275966', c2: '#151c23', accent: '#40d6a0', icon: 'activity' },
-  'Tibial anterior': { c1: '#2e4f6b', c2: '#161b24', accent: '#6ac4f0', icon: 'activity' },
-  'Abdômen e Core': { c1: '#54328e', c2: '#1a1829', accent: '#c5b8ff', icon: 'target' }
+  Peitoral: { c1: '#4930a8', c2: '#181728', accent: '#9d82ff', icon: 'dumbbell', img: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg' },
+  Costas: { c1: '#2e3c8f', c2: '#151828', accent: '#7da2ff', icon: 'activity', img: 'Wide-Grip_Lat_Pulldown/0.jpg' },
+  Ombros: { c1: '#5d2d91', c2: '#181626', accent: '#c08dff', icon: 'zap', img: 'Dumbbell_Shoulder_Press/0.jpg' },
+  Bíceps: { c1: '#4834a6', c2: '#161724', accent: '#a896ff', icon: 'dumbbell', img: 'Barbell_Curl/0.jpg' },
+  Antebraço: { c1: '#37367d', c2: '#151624', accent: '#9290ff', icon: 'dumbbell', img: 'Cable_Wrist_Curl/0.jpg' },
+  Tríceps: { c1: '#572f8f', c2: '#181624', accent: '#b78cff', icon: 'zap', img: 'Triceps_Pushdown/0.jpg' },
+  Quadríceps: { c1: '#2a507d', c2: '#141926', accent: '#5ac8fa', icon: 'flame', img: 'Barbell_Full_Squat/0.jpg' },
+  'Posteriores de Coxa': { c1: '#295875', c2: '#141a24', accent: '#54d2c4', icon: 'flame', img: 'Romanian_Deadlift/0.jpg' },
+  Adutores: { c1: '#2b576b', c2: '#141a22', accent: '#64d2ba', icon: 'target', img: 'Thigh_Adductor/0.jpg' },
+  Glúteos: { c1: '#6c2c7a', c2: '#1a1524', accent: '#e08cff', icon: 'flame', img: 'Barbell_Hip_Thrust/0.jpg' },
+  Panturrilha: { c1: '#275966', c2: '#141a20', accent: '#40d6a0', icon: 'activity', img: 'Standing_Calf_Raises/0.jpg' },
+  'Tibial anterior': { c1: '#2e4f6b', c2: '#151922', accent: '#6ac4f0', icon: 'activity', img: 'Anterior_Tibialis-SMR/0.jpg' },
+  'Abdômen e Core': { c1: '#54328e', c2: '#181626', accent: '#c5b8ff', icon: 'target', img: 'Plank/0.jpg' }
 };
 
+/* Mapeamento de palavras-chave em português para fotos reais verificadas (public domain free-exercise-db). */
+const EXERCISE_PHOTO_RULES = [
+  ['supino inclinado', 'Barbell_Incline_Bench_Press_-_Medium_Grip/0.jpg'],
+  ['supino declinado', 'Decline_Dumbbell_Flyes/0.jpg'],
+  ['supino fechado', 'Close-Grip_Barbell_Bench_Press/0.jpg'],
+  ['supino', 'Barbell_Bench_Press_-_Medium_Grip/0.jpg'],
+  ['crucifixo', 'Dumbbell_Flyes/0.jpg'],
+  ['crossover', 'Cable_Crossover/0.jpg'],
+  ['flexão', 'Pushups/0.jpg'],
+  ['mergulho', 'Dips_-_Chest_Version/0.jpg'],
+  ['puxada', 'Wide-Grip_Lat_Pulldown/0.jpg'],
+  ['barra fixa', 'Pullups/0.jpg'],
+  ['serrote', 'One-Arm_Dumbbell_Row/0.jpg'],
+  ['remada unilateral', 'One-Arm_Dumbbell_Row/0.jpg'],
+  ['remada baixa', 'Seated_Cable_Rows/0.jpg'],
+  ['remada alta', 'Upright_Barbell_Row/0.jpg'],
+  ['remada', 'Bent_Over_Barbell_Row/0.jpg'],
+  ['encolhimento', 'Barbell_Shrug/0.jpg'],
+  ['terra', 'Barbell_Deadlift/0.jpg'],
+  ['arnold', 'Arnold_Dumbbell_Press/0.jpg'],
+  ['desenvolvimento militar', 'Standing_Military_Press/0.jpg'],
+  ['desenvolvimento', 'Dumbbell_Shoulder_Press/0.jpg'],
+  ['elevação lateral', 'Seated_Side_Lateral_Raise/0.jpg'],
+  ['elevação frontal', 'Front_Dumbbell_Raise/0.jpg'],
+  ['face pull', 'Face_Pull/0.jpg'],
+  ['martelo', 'Alternate_Hammer_Curl/0.jpg'],
+  ['scott', 'Cable_Preacher_Curl/0.jpg'],
+  ['concentrada', 'Concentration_Curls/0.jpg'],
+  ['inclinada', 'Alternate_Incline_Dumbbell_Curl/0.jpg'],
+  ['rosca inversa', 'Reverse_Barbell_Curl/0.jpg'],
+  ['rosca punho', 'Cable_Wrist_Curl/0.jpg'],
+  ['rosca', 'Barbell_Curl/0.jpg'],
+  ['tríceps testa', 'EZ-Bar_Skullcrusher/0.jpg'],
+  ['testa', 'EZ-Bar_Skullcrusher/0.jpg'],
+  ['coice', 'Tricep_Dumbbell_Kickback/0.jpg'],
+  ['banco', 'Bench_Dips/0.jpg'],
+  ['pulley', 'Triceps_Pushdown/0.jpg'],
+  ['tríceps', 'Triceps_Pushdown/0.jpg'],
+  ['agachamento frontal', 'Front_Barbell_Squat/0.jpg'],
+  ['agachamento', 'Barbell_Full_Squat/0.jpg'],
+  ['hack', 'Barbell_Hack_Squat/0.jpg'],
+  ['leg press', 'Leg_Press/0.jpg'],
+  ['extensora', 'Leg_Extensions/0.jpg'],
+  ['afundo', 'Dumbbell_Lunges/0.jpg'],
+  ['passada', 'Dumbbell_Lunges/0.jpg'],
+  ['mesa flexora', 'Lying_Leg_Curls/0.jpg'],
+  ['flexora sentada', 'Seated_Leg_Curl/0.jpg'],
+  ['flexora', 'Lying_Leg_Curls/0.jpg'],
+  ['stiff', 'Stiff-Legged_Barbell_Deadlift/0.jpg'],
+  ['romeno', 'Romanian_Deadlift/0.jpg'],
+  ['adutora', 'Thigh_Adductor/0.jpg'],
+  ['elevação pélvica', 'Barbell_Hip_Thrust/0.jpg'],
+  ['hip thrust', 'Barbell_Hip_Thrust/0.jpg'],
+  ['ponte', 'Barbell_Glute_Bridge/0.jpg'],
+  ['coice', 'Glute_Kickback/0.jpg'],
+  ['panturrilha sentada', 'Barbell_Seated_Calf_Raise/0.jpg'],
+  ['panturrilha', 'Standing_Calf_Raises/0.jpg'],
+  ['tibial', 'Anterior_Tibialis-SMR/0.jpg'],
+  ['prancha', 'Plank/0.jpg'],
+  ['roda abdominal', 'Ab_Roller/0.jpg'],
+  ['russo', 'Cable_Russian_Twists/0.jpg'],
+  ['elevação de pernas', 'Hanging_Leg_Raise/0.jpg'],
+  ['abdominal', 'Crunches/0.jpg']
+];
+
 function themeForGroup(group) {
-  return GROUP_THEMES[group] || { c1: '#4b32a8', c2: '#181926', accent: '#9d82ff', icon: 'dumbbell' };
+  return GROUP_THEMES[group] || {
+    c1: '#4b32a8', c2: '#161724', accent: '#9d82ff', icon: 'dumbbell',
+    img: 'Barbell_Bench_Press_-_Medium_Grip/0.jpg'
+  };
+}
+
+function imageForExercise(name, group) {
+  const lower = String(name || '').toLowerCase();
+  for (const [keyword, path] of EXERCISE_PHOTO_RULES) {
+    if (lower.includes(keyword)) return IMG_CDN + path;
+  }
+  return IMG_CDN + themeForGroup(group).img;
+}
+
+function workoutImage(workout) {
+  const days = allDays(workout);
+  const firstEx = days[0]?.exercises?.[0];
+  if (firstEx) {
+    const info = exerciseById(firstEx.exerciseId);
+    return imageForExercise(firstEx.name || info?.nome, info?.grupo_muscular);
+  }
+  return IMG_CDN + themeForGroup(workoutPrimaryGroup(workout)).img;
 }
 
 function workoutPrimaryGroup(workout) {
@@ -83,24 +169,24 @@ function workoutPrimaryGroup(workout) {
   return top ? top[0] : 'Peitoral';
 }
 
-let artSeq = 0;
-
-function workoutArtworkSvg(group, seed = 0) {
+function photoBackdrop(imgUrl, group, alt = '') {
   const theme = themeForGroup(group);
-  const shift = (seed % 4) * 18;
-  const gradId = `pulso-grad-${++artSeq}`;
-  return `<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${theme.c1}" stop-opacity="0.85"/>
-        <stop offset="100%" stop-color="${theme.c2}" stop-opacity="1"/>
-      </linearGradient>
-    </defs>
-    <rect width="400" height="200" fill="url(#${gradId})"/>
-    <circle cx="${315 - shift}" cy="${48 + shift * 0.4}" r="94" fill="none" stroke="${theme.accent}" stroke-opacity="0.22" stroke-width="1.5"/>
-    <circle cx="${315 - shift}" cy="${48 + shift * 0.4}" r="58" fill="${theme.accent}" fill-opacity="0.1"/>
-    <path d="M-10 ${150 - shift * 0.5} Q 130 ${85 + shift * 0.5} 260 ${125 - shift * 0.4} T 420 ${70 + shift * 0.4}" fill="none" stroke="${theme.accent}" stroke-opacity="0.28" stroke-width="2"/>
-  </svg>`;
+  return `
+    <div class="visual-card-art" style="background:linear-gradient(135deg, ${theme.c1}, ${theme.c2})">
+      <img class="media-photo" src="${esc(imgUrl)}" alt="${esc(alt)}" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+    </div>
+  `;
+}
+
+function exerciseBadge(group, name = '') {
+  const theme = themeForGroup(group);
+  const imgUrl = imageForExercise(name, group);
+  return `
+    <span class="exercise-thumb" style="background:linear-gradient(145deg, ${theme.c1}, ${theme.c2}); color:${theme.accent}">
+      ${icon(theme.icon, 18)}
+      <img src="${esc(imgUrl)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+    </span>
+  `;
 }
 
 function icon(name, size = 18) {
@@ -231,7 +317,7 @@ function shell(content) {
       </nav>
     </aside>
     <main class="main">
-      ${content}
+      <div class="view-animate">${content}</div>
       <nav class="bottom-nav" aria-label="Navegação principal">
         ${navButton('home', 'Início', 'home')}
         ${navButton('workouts', 'Fichas', 'list')}
@@ -271,20 +357,15 @@ function input(label, value, action, placeholder = '', type = 'text', extra = ''
   `;
 }
 
-function exerciseBadge(group) {
-  const theme = themeForGroup(group);
-  return `<span class="exercise-thumb" style="background:linear-gradient(145deg, ${theme.c1}, ${theme.c2}); color:${theme.accent}">${icon(theme.icon, 20)}</span>`;
-}
-
-function ringSvg(percent, size = 96, stroke = 8, color = '#7549ff') {
+function ringSvg(percent, size = 90, stroke = 8, color = '#7549ff') {
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
   const clamped = Math.max(0, Math.min(100, percent));
   const offset = circumference - (clamped / 100) * circumference;
   return `
     <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">
-      <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="${stroke}"/>
-      <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+      <circle cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="${stroke}"/>
+      <circle class="ring-progress" cx="${size / 2}" cy="${size / 2}" r="${radius}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
     </svg>
   `;
 }
@@ -330,9 +411,9 @@ function activeSessionBanner() {
   if (!state.session) return '';
   const elapsed = formatTime(Math.floor((Date.now() - state.session.start) / 1000));
   return `
-    <div class="resume-banner">
+    <div class="resume-banner stagger-item" style="--i:0">
       <div class="resume-banner-info">
-        <strong>${esc(state.session.name)} em andamento</strong>
+        <strong><span class="live-dot" aria-hidden="true"></span>${esc(state.session.name)} em andamento</strong>
         <span class="tabular">${esc(state.session.dayLabel)} · ${elapsed}</span>
       </div>
       ${button(`${icon('play', 15)} Continuar`, 'go:train', 'primary')}
@@ -340,7 +421,7 @@ function activeSessionBanner() {
   `;
 }
 
-/* HOME VIEW: Descobrir -> Escolher -> Iniciar */
+/* HOME VIEW */
 function homeView() {
   const greeting = state.profile.name ? `Olá, ${state.profile.name}` : 'Olá, atleta';
   const topActions = `
@@ -354,8 +435,8 @@ function homeView() {
         const days = allDays(workout);
         const totalEx = workoutExerciseCount(workout);
         return `
-          <div class="visual-card" role="button" tabindex="0" data-action="start-workout:${index}">
-            <div class="visual-card-art">${workoutArtworkSvg(group, index + 1)}</div>
+          <div class="visual-card stagger-item" style="--i:${index}" role="button" tabindex="0" data-action="start-workout:${index}">
+            ${photoBackdrop(workoutImage(workout), group, workout.name)}
             <div class="visual-card-scrim"></div>
             <span class="visual-card-tag">${esc(group)}</span>
             <div class="visual-card-body">
@@ -369,8 +450,8 @@ function homeView() {
         `;
       }).join('')
     : `
-      <div class="visual-card">
-        <div class="visual-card-art">${workoutArtworkSvg('Peitoral', 1)}</div>
+      <div class="visual-card stagger-item" style="--i:0">
+        ${photoBackdrop(IMG_CDN + 'Barbell_Bench_Press_-_Medium_Grip/0.jpg', 'Peitoral', 'Supino reto com barra')}
         <div class="visual-card-scrim"></div>
         <span class="visual-card-tag">Comece agora</span>
         <div class="visual-card-body">
@@ -392,8 +473,8 @@ function homeView() {
     }
     const days = allDays(workout);
     return `
-      <div class="workout-banner">
-        <div class="workout-banner-bg">${workoutArtworkSvg(group, index + 10)}</div>
+      <div class="workout-banner stagger-item" style="--i:${Math.min(index, 8)}">
+        <div class="workout-banner-bg">${photoBackdrop(workoutImage(workout), group)}</div>
         <div class="workout-banner-scrim"></div>
         <button type="button" class="workout-banner-main" data-action="start-workout:${index}">
           <h3>${esc(workout.name)}</h3>
@@ -414,7 +495,10 @@ function homeView() {
       <section>
         <div class="section-head">
           <h2>${state.workouts.length ? 'Em destaque' : 'Seu primeiro treino'}</h2>
-          ${state.workouts.length ? `<button type="button" class="text-link" data-action="go:workouts">Ver todas ${icon('arrow', 14)}</button>` : `<button type="button" class="text-link" data-action="open-import">Importar texto ${icon('arrow', 14)}</button>`}
+          ${state.workouts.length
+            ? `<button type="button" class="text-link" data-action="go:workouts">Ver todas ${icon('arrow', 14)}</button>`
+            : `<button type="button" class="text-link" data-action="open-import">Importar texto ${icon('arrow', 14)}</button>`
+          }
         </div>
         <div class="featured-rail">${featuredCards}</div>
       </section>
@@ -440,8 +524,8 @@ function homeView() {
             ${exploreGroups.map((group, idx) => {
               const count = state.library.filter(item => item.grupo_muscular === group).length;
               return `
-                <div class="workout-banner">
-                  <div class="workout-banner-bg">${workoutArtworkSvg(group, idx + 20)}</div>
+                <div class="workout-banner stagger-item" style="--i:${idx}">
+                  <div class="workout-banner-bg">${photoBackdrop(IMG_CDN + themeForGroup(group).img, group, group)}</div>
                   <div class="workout-banner-scrim"></div>
                   <button type="button" class="workout-banner-main" data-action="explore-group:${esc(group)}">
                     <h3>${esc(group)}</h3>
@@ -471,8 +555,8 @@ function workoutsView() {
     const group = workoutPrimaryGroup(workout);
     const days = allDays(workout);
     return `
-      <div class="workout-banner">
-        <div class="workout-banner-bg">${workoutArtworkSvg(group, index + 30)}</div>
+      <div class="workout-banner stagger-item" style="--i:${Math.min(index, 8)}">
+        <div class="workout-banner-bg">${photoBackdrop(workoutImage(workout), group, workout.name)}</div>
         <div class="workout-banner-scrim"></div>
         <button type="button" class="workout-banner-main" data-action="start-workout:${index}">
           <h3>${esc(workout.name)}</h3>
@@ -509,8 +593,8 @@ function configuredExercise(id, editing = false, dayIndex = 0, exerciseIndex = 0
   const reps = editing ? (ex.reps ?? '') : configFor(id).reps;
   const prefix = editing ? `edit:${dayIndex}:${exerciseIndex}` : `manual:${id}`;
   return `
-    <div class="exercise-row">
-      ${exerciseBadge(group)}
+    <div class="exercise-row stagger-item" style="--i:${Math.min(exerciseIndex, 8)}">
+      ${exerciseBadge(group, ex.name || info?.nome || '')}
       <div class="exercise-main">
         <span class="exercise-name">${esc(ex.name || info?.nome || id)}</span>
         <span class="exercise-meta">${esc(group)}</span>
@@ -533,7 +617,7 @@ function exercisePickerHtml() {
     const selected = state.selected.includes(exercise.id);
     return `
       <div class="exercise-row">
-        ${exerciseBadge(exercise.grupo_muscular)}
+        ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
         <div class="exercise-main">
           <span class="exercise-name">${esc(exercise.nome)}</span>
           <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}${exercise.subgrupo ? ` · ${esc(exercise.subgrupo)}` : ''}</span>
@@ -548,7 +632,7 @@ function exercisePickerHtml() {
 }
 
 function createView() {
-  const selectedCards = state.selected.map(id => configuredExercise(id)).join('');
+  const selectedCards = state.selected.map((id, idx) => configuredExercise(id, false, 0, idx)).join('');
   return `
     ${topbar('Criar treino', 'Monte sua ficha com séries e repetições', button('Importar', 'open-import', 'secondary'))}
     <div class="content-grid">
@@ -610,7 +694,7 @@ function editView() {
   `;
 }
 
-/* CHOOSE / WORKOUT DETAIL VIEW (Gofit Screen 4 & 5) */
+/* CHOOSE / WORKOUT DETAIL VIEW */
 function chooseView() {
   const chosenIndex = state.chooseWorkout ?? 0;
   const chosen = state.workouts[chosenIndex];
@@ -624,7 +708,7 @@ function chooseView() {
   return `
     <div class="stack-lg" style="max-width:680px; margin:0 auto;">
       <div class="detail-hero">
-        <div class="visual-card-art">${workoutArtworkSvg(group, chosenIndex + 5)}</div>
+        ${photoBackdrop(workoutImage(chosen), group, chosen.name)}
         <div class="visual-card-scrim"></div>
         <div class="detail-hero-top">
           <button type="button" class="icon-button glass" data-action="go:workouts" aria-label="Voltar">${icon('back', 18)}</button>
@@ -670,13 +754,13 @@ function chooseView() {
           <span class="topbar-subtitle" style="margin:0">${activeDay.exercises.length} itens</span>
         </div>
         <div class="stack">
-          ${activeDay.exercises.map(ex => {
+          ${activeDay.exercises.map((ex, idx) => {
             const info = exerciseById(ex.exerciseId);
             const g = info?.grupo_muscular || group;
             const presc = `${ex.sets ? `${ex.sets} séries` : 'Séries livres'}${ex.reps ? ` · ${ex.reps} reps` : ''}`;
             return `
-              <div class="exercise-row">
-                ${exerciseBadge(g)}
+              <div class="exercise-row stagger-item" style="--i:${Math.min(idx, 8)}">
+                ${exerciseBadge(g, ex.name)}
                 <div class="exercise-main">
                   <span class="exercise-name">${esc(ex.name)}</span>
                   <span class="exercise-meta">${esc(presc)}</span>
@@ -692,13 +776,14 @@ function chooseView() {
   `;
 }
 
-/* TRAIN VIEW (Gofit Execution Player) */
+/* TRAIN VIEW */
 function trainView() {
   const session = state.session;
   if (!session) return homeView();
   const activeIndex = Math.min(state.active, Math.max(0, session.exercises.length - 1));
   const exercise = session.exercises[activeIndex];
   const group = exerciseById(exercise?.exerciseId)?.grupo_muscular || 'Peitoral';
+  const exPhoto = imageForExercise(exercise.name, group);
 
   const totalUnits = state.tracking ? currentSessionSets() : session.exercises.length;
   const doneUnits = state.tracking ? completedSets() : session.completedExercises.length;
@@ -712,7 +797,7 @@ function trainView() {
   const ringColor = ringPercent >= 100 ? '#3dd598' : '#7549ff';
 
   const setCards = exercise.sets.map((set, index) => `
-    <div class="set-card ${set.done ? 'done' : ''}">
+    <div class="set-card ${set.done ? 'done' : ''} stagger-item" style="--i:${index}">
       <div class="set-head">
         <span>Série ${set.setNumber}</span>
         <small>${exercise.reps ? `Meta: ${esc(exercise.reps)}` : 'Livre'}</small>
@@ -739,13 +824,13 @@ function trainView() {
           <div class="progress"><div style="width:${overallPercent}%"></div></div>
         </div>
         <div class="timer-pill" aria-label="Tempo de treino">
-          ${icon('clock', 14)}
+          <span class="live-dot" aria-hidden="true"></span>
           <span id="timer">${formatTime(Math.floor((Date.now() - session.start) / 1000))}</span>
         </div>
       </div>
 
       <div class="exercise-hero">
-        <div class="visual-card-bg workout-banner-bg">${workoutArtworkSvg(group, activeIndex + 40)}</div>
+        ${photoBackdrop(exPhoto, group, exercise.name)}
         <div class="workout-banner-scrim"></div>
         <div class="exercise-hero-info">
           <div class="exercise-hero-kicker">Exercício ${activeIndex + 1} de ${session.exercises.length} · ${esc(group)}</div>
@@ -756,7 +841,7 @@ function trainView() {
           </div>
         </div>
         <div class="ring-box">
-          ${ringSvg(ringPercent, 96, 8, ringColor)}
+          ${ringSvg(ringPercent, 90, 8, ringColor)}
           <div class="ring-label">
             <strong class="tabular">${state.tracking ? `${exDoneSets}/${exTotalSets}` : (session.completedExercises.includes(activeIndex) ? 'OK' : `${activeIndex + 1}/${session.exercises.length}`)}</strong>
             <span>${state.tracking ? 'séries' : 'etapa'}</span>
@@ -794,21 +879,21 @@ function trainView() {
   `;
 }
 
-/* SUMMARY / CONGRATULATIONS VIEW (Gofit Row 2 Screen 5) */
+/* SUMMARY VIEW */
 function summaryHtml(entry) {
   const totalDoneSets = entry.exercises.reduce((sum, ex) => sum + ex.sets.filter(s => s.done).length, 0);
   return `
     <div class="congrats-card">
       <div class="trophy-wrap" aria-hidden="true">
         <svg width="108" height="108" viewBox="0 0 108 108" fill="none">
-          <circle cx="54" cy="54" r="46" fill="rgba(117, 73, 255, 0.14)"/>
+          <circle cx="54" cy="54" r="44" fill="rgba(117, 73, 255, 0.14)"/>
           <path d="M36 28h36v18c0 11-8 20-18 20s-18-9-18-20V28Z" fill="#f5b841"/>
           <path d="M36 33H25c0 10 5 16 11 16M72 33h11c0 10-5 16-11 16" stroke="#f5b841" stroke-width="5" stroke-linecap="round"/>
           <path d="M54 66v14M40 80h28" stroke="#f5b841" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="22" cy="24" r="3" fill="#7549ff"/>
-          <circle cx="86" cy="26" r="3" fill="#3dd598"/>
-          <circle cx="88" cy="74" r="2.5" fill="#f5b841"/>
-          <circle cx="20" cy="70" r="2.5" fill="#c5b8ff"/>
+          <circle class="sparkle s1" cx="22" cy="24" r="3" fill="#7549ff"/>
+          <circle class="sparkle s2" cx="86" cy="26" r="3" fill="#3dd598"/>
+          <circle class="sparkle s3" cx="88" cy="74" r="2.5" fill="#f5b841"/>
+          <circle class="sparkle s4" cx="20" cy="70" r="2.5" fill="#c5b8ff"/>
         </svg>
       </div>
       <h1>Treino concluído!</h1>
@@ -835,7 +920,7 @@ function summaryHtml(entry) {
   `;
 }
 
-/* PROFILE / INSIGHT VIEW (Gofit Row 3 Screens 1 & 2) */
+/* PROFILE / INSIGHT VIEW */
 function profileView() {
   const totalWorkouts = state.history.length;
   const totalExercises = state.history.reduce((sum, entry) => sum + entry.exercises.length, 0);
@@ -864,7 +949,7 @@ function profileView() {
   return `
     ${topbar('Perfil', 'Seu ritmo e histórico de treinos')}
     <div class="stack-lg">
-      <div class="card">
+      <div class="card stagger-item" style="--i:0">
         <div class="profile-header">
           <div class="avatar-circle" aria-hidden="true">${esc(initials)}</div>
           <div class="profile-name-row">
@@ -874,7 +959,7 @@ function profileView() {
         </div>
       </div>
 
-      <div class="card">
+      <div class="card stagger-item" style="--i:1">
         <div class="section-head">
           <h2>Progresso</h2>
           <span class="pill">${totalWorkouts} ${totalWorkouts === 1 ? 'treino' : 'treinos'}</span>
@@ -882,22 +967,22 @@ function profileView() {
         <div class="week-strip">${weekHtml}</div>
         <div class="insight-rings">
           <div class="insight-ring-item">
-            <div class="ring-box" style="width:78px;height:78px">
-              ${ringSvg(Math.min(100, totalWorkouts * 20), 78, 7, '#7549ff')}
+            <div class="ring-box" style="width:76px;height:76px">
+              ${ringSvg(Math.min(100, totalWorkouts * 20), 76, 7, '#7549ff')}
               <div class="ring-label"><strong class="tabular" style="font-size:18px">${totalWorkouts}</strong></div>
             </div>
             <span>Treinos</span>
           </div>
           <div class="insight-ring-item">
-            <div class="ring-box" style="width:78px;height:78px">
-              ${ringSvg(Math.min(100, totalExercises * 5), 78, 7, '#f5b841')}
+            <div class="ring-box" style="width:76px;height:76px">
+              ${ringSvg(Math.min(100, totalExercises * 5), 76, 7, '#f5b841')}
               <div class="ring-label"><strong class="tabular" style="font-size:18px">${totalExercises}</strong></div>
             </div>
             <span>Exercícios</span>
           </div>
           <div class="insight-ring-item">
-            <div class="ring-box" style="width:78px;height:78px">
-              ${ringSvg(Math.min(100, totalSets * 2), 78, 7, '#3dd598')}
+            <div class="ring-box" style="width:76px;height:76px">
+              ${ringSvg(Math.min(100, totalSets * 2), 76, 7, '#3dd598')}
               <div class="ring-label"><strong class="tabular" style="font-size:18px">${totalSets}</strong></div>
             </div>
             <span>Séries</span>
@@ -905,7 +990,7 @@ function profileView() {
         </div>
       </div>
 
-      <section>
+      <section class="stagger-item" style="--i:2">
         <div class="section-head">
           <h2>Histórico</h2>
         </div>
@@ -926,12 +1011,12 @@ function profileView() {
   `;
 }
 
-/* EXERCISES VIEW (Gofit Discover / Search) */
+/* EXERCISES VIEW */
 function exercisesListHtml() {
   const list = filteredExercises();
-  return list.slice(0, 220).map(exercise => `
-    <div class="exercise-row">
-      ${exerciseBadge(exercise.grupo_muscular)}
+  return list.slice(0, 220).map((exercise, idx) => `
+    <div class="exercise-row ${idx < 12 ? 'stagger-item' : ''}" style="--i:${Math.min(idx, 10)}">
+      ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
       <div class="exercise-main">
         <span class="exercise-name">${esc(exercise.nome)}</span>
         <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}${exercise.subgrupo ? ` · ${esc(exercise.subgrupo)}` : ''}</span>
@@ -977,7 +1062,7 @@ function importModal() {
 function addEditListHtml() {
   return filteredExercises().slice(0, 160).map(exercise => `
     <div class="exercise-row">
-      ${exerciseBadge(exercise.grupo_muscular)}
+      ${exerciseBadge(exercise.grupo_muscular, exercise.nome)}
       <div class="exercise-main">
         <span class="exercise-name">${esc(exercise.nome)}</span>
         <span class="exercise-meta">${esc(exercise.grupo_muscular || '')}</span>
@@ -1100,11 +1185,9 @@ function deleteWorkout(index) {
 function startChoose(index) {
   const workout = state.workouts[index];
   if (!workout) return;
-  const days = allDays(workout);
   state.chooseWorkout = index;
   state.chooseDay = 0;
   state.tracking = true;
-  if (days.length > 1) state.chooseDay = 0;
   go('choose');
 }
 

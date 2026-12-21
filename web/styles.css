@@ -4,8 +4,8 @@
   --panel: #181a24;
   --surface: #1e202c;
   --raised: #262938;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
   --purple: #7549ff;
   --purple-hover: #865fff;
   --purple-soft: rgba(117, 73, 255, 0.16);
@@ -18,10 +18,12 @@
   --amber: #f5b841;
   --red: #f46b79;
   --red-soft: rgba(244, 107, 121, 0.14);
-  --shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
-  --radius-xl: 24px;
-  --radius-lg: 18px;
-  --radius-md: 14px;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+  --radius-xl: 12px;
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -37,7 +39,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 12% -6%, rgba(117, 73, 255, 0.16), transparent 32rem),
+    radial-gradient(circle at 12% -6%, rgba(117, 73, 255, 0.15), transparent 32rem),
     var(--bg);
   color: var(--text);
   font-family: Inter, system-ui, -apple-system, sans-serif;
@@ -89,6 +91,119 @@ p {
   font-variant-numeric: tabular-nums;
 }
 
+/* Keyframe Animations */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes itemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes setCompletePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.018);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkBounce {
+  0% {
+    transform: scale(0.8);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes progressShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes trophyFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sparklePulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.view-animate {
+  animation: viewEnter 0.36s var(--ease-out) both;
+}
+
+.stagger-item {
+  animation: itemEnter 0.38s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* App Shell */
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -101,7 +216,7 @@ p {
   top: 0;
   height: 100vh;
   padding: 26px 14px 22px;
-  background: rgba(24, 26, 36, 0.92);
+  background: rgba(24, 26, 36, 0.94);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
@@ -120,10 +235,10 @@ p {
   height: 36px;
   display: grid;
   place-items: center;
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   color: #fff;
   background: linear-gradient(145deg, #9170ff, var(--purple));
-  box-shadow: 0 8px 20px rgba(117, 73, 255, 0.34);
+  box-shadow: 0 8px 20px rgba(117, 73, 255, 0.32);
   flex-shrink: 0;
 }
 
@@ -134,7 +249,7 @@ p {
 
 .nav {
   display: grid;
-  gap: 6px;
+  gap: 5px;
 }
 
 .nav-button {
@@ -142,25 +257,26 @@ p {
   align-items: center;
   gap: 12px;
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 13px;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   text-align: left;
   font-weight: 500;
-  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
 }
 
 .nav-button:hover {
   color: var(--text);
   background: rgba(255, 255, 255, 0.04);
+  transform: translateX(2px);
 }
 
 .nav-button.active {
   color: var(--text);
   background: var(--purple-soft);
-  border-color: rgba(117, 73, 255, 0.35);
+  border-color: rgba(117, 73, 255, 0.38);
   font-weight: 600;
 }
 
@@ -177,7 +293,7 @@ p {
 
 .stack {
   display: grid;
-  gap: 14px;
+  gap: 12px;
 }
 
 .stack-lg {
@@ -188,7 +304,7 @@ p {
 .content-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
-  gap: 18px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -198,7 +314,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
 
 .topbar-left {
@@ -251,15 +367,17 @@ p {
   border: 0;
   font-size: 13px;
   font-weight: 600;
+  transition: color 0.16s ease, transform 0.16s ease;
 }
 
 .text-link:hover {
   color: #fff;
+  transform: translateX(2px);
 }
 
 /* Cards & Surfaces */
 .card {
-  padding: 20px;
+  padding: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
@@ -267,7 +385,7 @@ p {
 }
 
 .card.compact {
-  padding: 16px;
+  padding: 14px;
   border-radius: var(--radius-lg);
 }
 
@@ -287,14 +405,14 @@ p {
   gap: 8px;
   border: 1px solid transparent;
   font-weight: 600;
-  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  transition: transform 0.16s var(--ease-out), background 0.16s ease, border-color 0.16s ease, box-shadow 0.18s ease, opacity 0.16s ease;
 }
 
 .button {
-  min-height: 46px;
-  padding: 11px 20px;
+  min-height: 44px;
+  padding: 10px 18px;
   color: var(--text);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   font-size: 14px;
 }
 
@@ -308,14 +426,21 @@ p {
   transform: translateY(-1px);
 }
 
+.button:active:not(:disabled),
+.icon-button:active:not(:disabled),
+.circle-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
 .button.primary {
   background: var(--purple);
   color: #fff;
-  box-shadow: 0 10px 26px rgba(117, 73, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(117, 73, 255, 0.28);
 }
 
 .button.primary:hover:not(:disabled) {
   background: var(--purple-hover);
+  box-shadow: 0 12px 26px rgba(117, 73, 255, 0.38);
 }
 
 .button.secondary {
@@ -342,10 +467,10 @@ p {
 }
 
 .icon-button {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   background: var(--surface);
   border-color: var(--border);
   color: var(--muted);
@@ -362,17 +487,17 @@ p {
 }
 
 .icon-button.glass {
-  background: rgba(19, 20, 28, 0.65);
-  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(19, 20, 28, 0.72);
+  border-color: rgba(255, 255, 255, 0.16);
   color: #fff;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
 }
 
 .circle-btn {
   width: 40px;
   height: 40px;
   padding: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-md);
   background: var(--raised);
   border-color: var(--border);
   color: var(--text);
@@ -382,12 +507,13 @@ p {
 .circle-btn.primary {
   background: var(--purple);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(117, 73, 255, 0.34);
+  box-shadow: 0 6px 18px rgba(117, 73, 255, 0.34);
 }
 
 .circle-btn.done {
   background: var(--green);
   color: #0e1d16;
+  animation: checkBounce 0.3s var(--ease-out);
 }
 
 /* Filter Chips */
@@ -408,15 +534,15 @@ p {
   align-items: center;
   gap: 6px;
   flex: 0 0 auto;
-  min-height: 36px;
-  padding: 7px 15px;
-  border-radius: 999px;
+  min-height: 35px;
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.14s ease;
 }
 
 .chip:hover {
@@ -424,14 +550,31 @@ p {
   border-color: var(--border-strong);
 }
 
+.chip:active {
+  transform: scale(0.96);
+}
+
 .chip.active {
   background: var(--purple);
   border-color: var(--purple);
   color: #fff;
-  box-shadow: 0 6px 18px rgba(117, 73, 255, 0.28);
+  box-shadow: 0 6px 16px rgba(117, 73, 255, 0.28);
 }
 
-/* Featured & Visual Banner Cards (Gofit Inspired) */
+/* Exercise Media Photo Backdrop */
+.media-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  opacity: 0.72;
+  transition: transform 0.55s var(--ease-out), opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Featured & Visual Banner Cards */
 .featured-rail {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -441,8 +584,8 @@ p {
 .visual-card {
   position: relative;
   overflow: hidden;
-  min-height: 186px;
-  padding: 20px;
+  min-height: 192px;
+  padding: 18px;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -452,12 +595,18 @@ p {
   text-align: left;
   color: var(--text);
   box-shadow: var(--shadow);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  transition: transform 0.22s var(--ease-out), border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .visual-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(197, 184, 255, 0.28);
+  transform: translateY(-3px);
+  border-color: rgba(197, 184, 255, 0.35);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+}
+
+.visual-card:hover .media-photo {
+  transform: scale(1.06);
+  opacity: 0.85;
 }
 
 .visual-card-art {
@@ -466,16 +615,10 @@ p {
   pointer-events: none;
 }
 
-.visual-card-art svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
 .visual-card-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(19, 20, 28, 0.12) 0%, rgba(19, 20, 28, 0.55) 48%, rgba(19, 20, 28, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(19, 20, 28, 0.14) 0%, rgba(19, 20, 28, 0.52) 45%, rgba(19, 20, 28, 0.94) 100%);
   pointer-events: none;
 }
 
@@ -489,25 +632,25 @@ p {
 }
 
 .visual-card-title {
-  font: 700 21px/1.15 'Space Grotesk', sans-serif;
+  font: 700 20px/1.15 'Space Grotesk', sans-serif;
   letter-spacing: -0.02em;
 }
 
 .visual-card-meta {
-  margin-top: 6px;
+  margin-top: 5px;
   color: #cfd2e3;
   font-size: 13px;
 }
 
 .visual-card-tag {
   position: absolute;
-  top: 16px;
-  left: 16px;
+  top: 14px;
+  left: 14px;
   z-index: 1;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(19, 20, 28, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(19, 20, 28, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   color: var(--lavender);
   font-size: 11px;
   font-weight: 700;
@@ -522,36 +665,35 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: 98px;
-  padding: 16px 18px;
-  border-radius: 20px;
+  min-height: 92px;
+  padding: 14px 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: transform 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.2s var(--ease-out), border-color 0.18s ease, box-shadow 0.2s ease;
 }
 
 .workout-banner:hover {
-  transform: translateY(-1px);
-  border-color: rgba(197, 184, 255, 0.28);
+  transform: translateY(-2px);
+  border-color: rgba(197, 184, 255, 0.34);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.workout-banner:hover .media-photo {
+  transform: scale(1.05);
+  opacity: 0.85;
 }
 
 .workout-banner-bg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.9;
-}
-
-.workout-banner-bg svg {
-  width: 100%;
-  height: 100%;
-  display: block;
 }
 
 .workout-banner-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(24, 26, 36, 0.95) 0%, rgba(24, 26, 36, 0.82) 55%, rgba(24, 26, 36, 0.45) 100%);
+  background: linear-gradient(90deg, rgba(20, 22, 30, 0.96) 0%, rgba(20, 22, 30, 0.82) 56%, rgba(20, 22, 30, 0.36) 100%);
   pointer-events: none;
 }
 
@@ -568,14 +710,14 @@ p {
 }
 
 .workout-banner-main h3 {
-  font-size: 18px;
+  font-size: 17px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .workout-banner-meta {
-  margin-top: 5px;
+  margin-top: 4px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -595,8 +737,8 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 18px;
-  border-radius: 18px;
+  padding: 13px 16px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(135deg, rgba(117, 73, 255, 0.24), rgba(30, 32, 44, 0.96));
   border: 1px solid rgba(197, 184, 255, 0.3);
 }
@@ -606,7 +748,9 @@ p {
 }
 
 .resume-banner-info strong {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
   white-space: nowrap;
   overflow: hidden;
@@ -621,6 +765,15 @@ p {
   font-weight: 600;
 }
 
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+  animation: livePulse 1.5s ease-in-out infinite;
+}
+
 /* Search & Form Fields */
 .search-bar {
   position: relative;
@@ -630,7 +783,7 @@ p {
 
 .search-bar-icon {
   position: absolute;
-  left: 14px;
+  left: 13px;
   color: var(--muted);
   pointer-events: none;
   display: grid;
@@ -638,20 +791,20 @@ p {
 }
 
 .search-bar .field {
-  padding-left: 42px;
+  padding-left: 40px;
   padding-right: 40px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--surface);
 }
 
 .search-clear {
   position: absolute;
-  right: 8px;
-  width: 30px;
-  height: 30px;
+  right: 7px;
+  width: 28px;
+  height: 28px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
   color: var(--muted);
@@ -664,7 +817,7 @@ p {
 
 .label {
   display: block;
-  margin: 0 0 7px;
+  margin: 0 0 6px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 600;
@@ -676,19 +829,19 @@ p {
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 13px;
-  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  padding: 11px 13px;
   transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .field:focus,
 .textarea:focus {
-  border-color: rgba(117, 73, 255, 0.7);
+  border-color: rgba(117, 73, 255, 0.75);
   background: var(--surface);
 }
 
 .textarea {
-  min-height: 150px;
+  min-height: 144px;
   resize: vertical;
   line-height: 1.5;
 }
@@ -700,10 +853,10 @@ p {
 
 .field-wrap {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
-/* Exercise List & Square Thumbnail Badges */
+/* Exercise List & Photo Thumbnails */
 .exercise-list {
   display: grid;
   gap: 8px;
@@ -716,27 +869,45 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 9px 11px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s var(--ease-out);
 }
 
 .exercise-row:hover {
   border-color: var(--border-strong);
   background: var(--surface);
+  transform: translateX(2px);
 }
 
 .exercise-thumb {
-  width: 48px;
-  height: 48px;
-  border-radius: 13px;
+  position: relative;
+  overflow: hidden;
+  width: 56px;
+  height: 52px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
   flex-shrink: 0;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #232634;
+}
+
+.exercise-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.exercise-row:hover .exercise-thumb img {
+  transform: scale(1.08);
 }
 
 .exercise-main {
@@ -768,21 +939,21 @@ p {
   display: grid;
   grid-template-columns: 92px minmax(96px, 1fr);
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 9px;
 }
 
 .exercise-config .field {
   padding: 8px 10px;
   font-size: 13px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 /* Workout Detail Hero (Choose View) */
 .detail-hero {
   position: relative;
   overflow: hidden;
-  min-height: 190px;
-  padding: 20px;
+  min-height: 210px;
+  padding: 18px;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   display: flex;
@@ -803,7 +974,7 @@ p {
 .detail-hero-bottom {
   position: relative;
   z-index: 1;
-  margin-top: 28px;
+  margin-top: 36px;
 }
 
 .detail-hero-bottom h1 {
@@ -821,12 +992,12 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 26px;
-  padding: 4px 10px;
+  min-height: 25px;
+  padding: 3px 9px;
   color: var(--lavender);
-  background: rgba(19, 20, 28, 0.72);
+  background: rgba(19, 20, 28, 0.78);
   border: 1px solid rgba(197, 184, 255, 0.25);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: 12px;
   font-weight: 600;
 }
@@ -837,10 +1008,10 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 16px;
+  padding: 13px 15px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 
 .toggle-line strong {
@@ -857,13 +1028,13 @@ p {
 
 .toggle {
   position: relative;
-  width: 48px;
-  height: 28px;
+  width: 46px;
+  height: 26px;
   flex: 0 0 auto;
   padding: 0;
   background: var(--raised);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -872,11 +1043,11 @@ p {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   background: var(--muted);
-  border-radius: 50%;
-  transition: transform 0.2s ease, background 0.2s ease;
+  border-radius: 4px;
+  transition: transform 0.22s var(--ease-out), background 0.2s ease;
 }
 
 .toggle.on {
@@ -889,13 +1060,13 @@ p {
   background: #fff;
 }
 
-/* Train View (Gofit Player + Ring) */
+/* Train View */
 .train-topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .train-progress-wrap {
@@ -914,28 +1085,30 @@ p {
 }
 
 .progress {
-  height: 7px;
+  height: 6px;
   overflow: hidden;
   background: var(--raised);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .progress > div {
   height: 100%;
-  background: linear-gradient(90deg, var(--purple), var(--green));
+  background: linear-gradient(90deg, var(--purple), #9e7cff, var(--green));
+  background-size: 200% 100%;
   border-radius: inherit;
-  transition: width 0.3s ease;
+  transition: width 0.4s var(--ease-out);
+  animation: progressShimmer 3.2s linear infinite;
 }
 
 .timer-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 13px;
-  border-radius: 999px;
+  padding: 7px 11px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border);
-  font: 700 14px/1 'Space Grotesk', sans-serif;
+  font: 700 13px/1 'Space Grotesk', sans-serif;
   color: var(--lavender);
   font-variant-numeric: tabular-nums;
 }
@@ -943,7 +1116,7 @@ p {
 .train-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 14px;
   max-width: 680px;
   margin: 0 auto;
 }
@@ -951,14 +1124,20 @@ p {
 .exercise-hero {
   position: relative;
   overflow: hidden;
+  min-height: 184px;
   padding: 20px;
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   background: var(--surface);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+  box-shadow: var(--shadow);
+}
+
+.exercise-hero .workout-banner-scrim {
+  background: linear-gradient(180deg, rgba(19, 20, 28, 0.25) 0%, rgba(19, 20, 28, 0.78) 65%, rgba(19, 20, 28, 0.96) 100%);
 }
 
 .exercise-hero-info {
@@ -970,7 +1149,7 @@ p {
 
 .exercise-hero-kicker {
   color: var(--lavender);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -978,21 +1157,21 @@ p {
 
 .exercise-hero-info h2 {
   margin-top: 6px;
-  font-size: clamp(20px, 3.2vw, 28px);
+  font-size: clamp(20px, 3.2vw, 27px);
 }
 
 .exercise-hero-meta {
-  margin-top: 8px;
-  color: var(--muted);
+  margin-top: 7px;
+  color: #cfd2e3;
   font-size: 13px;
 }
 
-/* Circular Progress Ring (Gofit Signature) */
+/* Circular Progress Ring (kept circular for clean geometry) */
 .ring-box {
   position: relative;
   z-index: 1;
-  width: 96px;
-  height: 96px;
+  width: 90px;
+  height: 90px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -1000,6 +1179,10 @@ p {
 
 .ring-box svg {
   transform: rotate(-90deg);
+}
+
+.ring-box .ring-progress {
+  transition: stroke-dashoffset 0.55s var(--ease-out), stroke 0.3s ease;
 }
 
 .ring-label {
@@ -1011,7 +1194,7 @@ p {
 }
 
 .ring-label strong {
-  font: 700 22px/1 'Space Grotesk', sans-serif;
+  font: 700 20px/1 'Space Grotesk', sans-serif;
   color: var(--text);
 }
 
@@ -1026,16 +1209,17 @@ p {
 
 /* Set Rows */
 .set-card {
-  padding: 12px 14px;
+  padding: 12px 13px;
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  border-radius: var(--radius-lg);
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.2s var(--ease-out);
 }
 
 .set-card.done {
-  background: rgba(61, 213, 152, 0.12);
+  background: rgba(61, 213, 152, 0.13);
   border-color: rgba(61, 213, 152, 0.45);
+  animation: setCompletePop 0.28s var(--ease-out);
 }
 
 .set-head {
@@ -1054,9 +1238,9 @@ p {
 
 .set-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 46px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 9px;
   align-items: center;
 }
 
@@ -1064,27 +1248,33 @@ p {
   background: var(--surface);
   padding: 10px 12px;
   font-size: 14px;
+  border-radius: var(--radius-sm);
 }
 
 .check-button {
-  width: 46px;
-  height: 44px;
+  width: 44px;
+  height: 42px;
   display: grid;
   place-items: center;
   color: #fff;
   background: var(--purple);
   border: 0;
-  border-radius: 12px;
-  transition: background 0.18s ease, transform 0.16s ease;
+  border-radius: var(--radius-md);
+  transition: background 0.18s ease, transform 0.16s var(--ease-out);
 }
 
 .check-button:hover {
   background: var(--purple-hover);
 }
 
+.check-button:active {
+  transform: scale(0.92);
+}
+
 .set-card.done .check-button {
   background: var(--green);
   color: #0e1d16;
+  animation: checkBounce 0.3s var(--ease-out);
 }
 
 .exercise-nav {
@@ -1092,32 +1282,43 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 /* Summary / Congratulations View */
 .congrats-card {
   max-width: 520px;
   margin: 12px auto 0;
-  padding: 32px 24px;
+  padding: 30px 22px;
   text-align: center;
   background: linear-gradient(180deg, rgba(117, 73, 255, 0.14), var(--surface) 45%);
   border: 1px solid var(--border);
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
 }
 
 .trophy-wrap {
   width: 112px;
   height: 112px;
-  margin: 0 auto 18px;
+  margin: 0 auto 16px;
   display: grid;
   place-items: center;
+  animation: trophyFloat 2.8s ease-in-out infinite;
 }
+
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sparklePulse 1.8s ease-in-out infinite;
+}
+
+.sparkle.s2 { animation-delay: 0.4s; }
+.sparkle.s3 { animation-delay: 0.8s; }
+.sparkle.s4 { animation-delay: 1.2s; }
 
 .congrats-card h1 {
   color: var(--lavender);
-  font-size: 32px;
+  font-size: 30px;
 }
 
 .congrats-sub {
@@ -1130,8 +1331,8 @@ p {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 24px 0;
-  padding: 16px 10px;
+  margin: 22px 0;
+  padding: 16px 8px;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1148,18 +1349,18 @@ p {
   font-size: 12px;
 }
 
-/* Profile & Insight (Gofit Row 3) */
+/* Profile & Insight */
 .profile-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
 .avatar-circle {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-lg);
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, #9170ff, var(--purple));
@@ -1184,19 +1385,24 @@ p {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .day-dot {
   display: grid;
   justify-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 8px 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: var(--panel);
   border: 1px solid var(--border);
   font-size: 11px;
   color: var(--muted);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.day-dot:hover {
+  transform: translateY(-2px);
 }
 
 .day-dot strong {
@@ -1221,15 +1427,15 @@ p {
 .insight-rings {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .insight-ring-item {
   display: grid;
   justify-items: center;
   gap: 8px;
-  padding: 14px 8px;
-  border-radius: 18px;
+  padding: 13px 8px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
   border: 1px solid var(--border);
   text-align: center;
@@ -1243,7 +1449,7 @@ p {
 
 .history-list {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .history-item {
@@ -1251,10 +1457,16 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px;
-  border-radius: 16px;
+  padding: 13px 15px;
+  border-radius: var(--radius-lg);
   background: var(--panel);
   border: 1px solid var(--border);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.history-item:hover {
+  border-color: var(--border-strong);
+  transform: translateX(2px);
 }
 
 .history-item strong {
@@ -1271,10 +1483,10 @@ p {
 
 /* Empty & Notices */
 .empty {
-  padding: 28px 18px;
+  padding: 26px 18px;
   color: var(--muted);
   border: 1px dashed var(--border-strong);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   text-align: center;
   font-size: 14px;
   line-height: 1.5;
@@ -1285,7 +1497,7 @@ p {
   color: var(--amber);
   background: rgba(245, 184, 65, 0.1);
   border: 1px solid rgba(245, 184, 65, 0.28);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -1297,18 +1509,18 @@ p {
   right: 20px;
   bottom: 24px;
   max-width: min(340px, calc(100vw - 40px));
-  padding: 13px 16px;
+  padding: 12px 15px;
   color: var(--text);
   background: #2b2e3d;
   border: 1px solid var(--border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow);
   font-size: 13px;
   font-weight: 500;
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
 }
 
 .toast.show {
@@ -1323,19 +1535,21 @@ p {
   display: grid;
   place-items: center;
   padding: 18px;
-  background: rgba(10, 11, 16, 0.76);
+  background: rgba(10, 11, 16, 0.78);
   backdrop-filter: blur(8px);
+  animation: fadeIn 0.2s ease both;
 }
 
 .modal {
   width: min(500px, 100%);
   max-height: min(680px, 90vh);
   overflow: auto;
-  padding: 22px;
+  padding: 20px;
   background: var(--surface);
   border: 1px solid var(--border-strong);
-  border-radius: 24px;
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow);
+  animation: modalIn 0.26s var(--ease-out) both;
 }
 
 .modal-head {
@@ -1343,11 +1557,11 @@ p {
   align-items: start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .modal-head p {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
@@ -1364,7 +1578,7 @@ p {
   }
 
   .main {
-    padding: 16px 16px 96px;
+    padding: 16px 14px 92px;
   }
 
   .topbar-brand {
@@ -1378,46 +1592,50 @@ p {
   }
 
   .content-grid > * + * {
-    margin-top: 16px;
+    margin-top: 14px;
   }
 
   .bottom-nav {
     position: fixed;
     z-index: 15;
-    left: 12px;
-    right: 12px;
-    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 10px;
+    right: 10px;
+    bottom: max(8px, env(safe-area-inset-bottom));
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    padding: 6px 4px;
-    background: rgba(24, 26, 36, 0.95);
+    padding: 5px 4px;
+    background: rgba(24, 26, 36, 0.96);
     border: 1px solid var(--border-strong);
-    border-radius: 20px;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     backdrop-filter: blur(16px);
   }
 
   .bottom-nav .nav-button {
     display: grid;
     justify-items: center;
-    gap: 4px;
+    gap: 3px;
     padding: 7px 2px;
-    border-radius: 14px;
+    border-radius: var(--radius-sm);
     font-size: 10px;
     text-align: center;
     border: 0;
     background: transparent;
   }
 
+  .bottom-nav .nav-button:hover {
+    transform: none;
+  }
+
   .bottom-nav .nav-button.active {
-    background: transparent;
+    background: var(--purple-soft);
     color: var(--lavender);
   }
 
   .toast {
-    bottom: 84px;
-    left: 16px;
-    right: 16px;
+    bottom: 82px;
+    left: 14px;
+    right: 14px;
     max-width: none;
     text-align: center;
   }
@@ -1434,7 +1652,7 @@ p {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    gap: 12px;
+    gap: 10px;
     padding-bottom: 4px;
     scrollbar-width: none;
   }
@@ -1454,7 +1672,7 @@ p {
   }
 
   .ring-box {
-    align-self: center;
+    align-self: flex-end;
   }
 
   .set-grid {
@@ -1463,5 +1681,13 @@ p {
 
   .insight-rings {
     gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
